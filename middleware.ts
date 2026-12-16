@@ -48,12 +48,24 @@ function getRequiredRole(pathname: string): UserRole | null {
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  if (pathname === "/") {
+    // Permanent, so search engines treat /home as the home page
+    return NextResponse.redirect(new URL("/home", request.url), 308);
+  }
+  if (!isPublicRoute(pathname) && !isDashboardRoute(pathname) && !isAuthRoute(pathname)) {
+    return NextResponse.redirect(new URL("/home", request.url));
+  }
+  // Public pages never wait on Supabase, so the site stays up if Supabase is slow or paused
+  if (!isDashboardRoute(pathname) && !isAuthRoute(pathname)) return NextResponse.next();
+
   // Create Supabase client with cookie handling
   const response = NextResponse.next();
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
+      // Fail fast instead of hitting Vercel's middleware timeout (504) when Supabase doesn't answer
+      global: { fetch: (input, init) => fetch(input, { ...init, signal: AbortSignal.timeout(8000) }) },
       cookies: {
         getAll() {
           return request.cookies.getAll();
@@ -70,14 +82,9 @@ export async function middleware(request: NextRequest) {
   // Get authenticated user
   const { data: { user } } = await supabase.auth.getUser();
 
-  if (pathname === "/") {
-    // Permanent, so search engines treat /home as the home page
-    return NextResponse.redirect(new URL("/home", request.url), 308);
-  }
-
-  // Role and status, only where a redirect depends on them
+  // Role and status, for the redirects below
   const { data: profile } =
-    user && (isAuthRoute(pathname) || isDashboardRoute(pathname))
+    user
       ? await supabase.from("users").select("role, is_active").eq("id", user.id).single()
       : { data: null };
 
@@ -104,10 +111,6 @@ export async function middleware(request: NextRequest) {
       const correctDashboard = ROLE_DASHBOARD_PATHS[profile.role as UserRole] || "/home";
       return NextResponse.redirect(new URL(correctDashboard, request.url));
     }
-  }
-
-  if (!isPublicRoute(pathname) && !isDashboardRoute(pathname) && !isAuthRoute(pathname)) {
-    return NextResponse.redirect(new URL("/home", request.url));
   }
 
   return response;

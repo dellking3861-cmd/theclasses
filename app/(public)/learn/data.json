@@ -476,8 +476,45 @@
   ]
  },
  {
-  "title": "Interactive past-paper walkthroughs",
+  "title": "Interactive walkthroughs",
   "groups": [
+   {
+    "title": "Class IX Physics (Sindh Board)",
+    "links": [
+     [
+      "Unit 1: Physical Quantities and Measurement",
+      "/walkthroughs/IX_PHY_U1_Walkthrough.html"
+     ],
+     [
+      "Unit 2: Kinematics",
+      "/walkthroughs/IX_PHY_U2_Walkthrough.html"
+     ],
+     [
+      "Unit 3: Dynamics",
+      "/walkthroughs/IX_PHY_U3_Walkthrough.html"
+     ],
+     [
+      "Unit 4: Turning Effect of Forces",
+      "/walkthroughs/IX_PHY_U4_Walkthrough.html"
+     ],
+     [
+      "Unit 5: Forces and Matter",
+      "/walkthroughs/IX_PHY_U5_Walkthrough.html"
+     ],
+     [
+      "Unit 6: Gravitation",
+      "/walkthroughs/IX_PHY_U6_Walkthrough.html"
+     ],
+     [
+      "Unit 7: Properties of Matter",
+      "/walkthroughs/IX_PHY_U7_Walkthrough.html"
+     ],
+     [
+      "Unit 8: Energy Sources and Transfer",
+      "/walkthroughs/IX_PHY_U8_Walkthrough.html"
+     ]
+    ]
+   },
    {
     "title": "A Level Chemistry (WCH11 Unit 1)",
     "links": [

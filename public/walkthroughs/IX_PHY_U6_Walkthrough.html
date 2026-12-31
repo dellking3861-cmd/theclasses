@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Class IX Physics Unit 6: Gravitation | The Classes</title>
+<style>body{font:16px/1.55 system-ui,sans-serif;margin:0 auto;max-width:640px;padding:14px;color:#14213d;background:#fff}h1{font-size:1.3rem}h2{font-size:1.1rem;margin-top:28px}.card{border:1px solid #dbe2ec;border-radius:10px;padding:12px;margin:10px 0}svg{width:100%;height:auto}input[type=range]{width:100%;height:32px}button{font:inherit;text-align:left;width:100%;margin:4px 0;padding:10px;border:1px solid #94a3b8;border-radius:8px;background:#fff;color:inherit;cursor:pointer}button.ok{background:#d1fae5;border-color:#059669}button.no{background:#fee2e2;border-color:#dc2626}</style></head><body>
+<p><b>The Classes</b> · Class IX Physics (Sindh Board)</p><h1>Unit 6: Gravitation</h1>
+<h2>1. Concept samjhein</h2><div class="card"><b>Law of gravitation:</b> F = G m₁m₂ / r². G = 6.67 x 10⁻¹¹ N m²/kg².</div><div class="card">g = GMe / Re². Height barhne se g kam hota hai.</div><div class="card">Orbital speed v = √(GMe / (Re + h)). Zyada height, kam speed.</div>
+<div class="card"><p>Satellite ki height badlein: orbital speed dekhein.</p><svg id="v" viewBox="0 0 400 190" role="img" aria-label="Satellite ki height badlein: orbital speed dekhein."></svg><input id="r" type="range" min="200" max="36000" value="400" aria-label="slider"></div>
+<h2>2. MCQs</h2><p id="score" aria-live="polite"></p><div id="m"></div>
+<h2>3. Numericals: pehle khud hal karein</h2><div id="n"></div>
+<script>
+const draw=v=>{const h=v*1000,s=Math.sqrt(6.67e-11*6e24/(6.4e6+h)),r=45+v/36000*40;return `<circle cx='200' cy='90' r='30' fill='#0f8b8d'/><circle cx='200' cy='90' r='${r}' fill='none' stroke='#94a3b8' stroke-dasharray='4'/><g><circle cx='${200+r}' cy='90' r='6' fill='#c2410c'/><animateTransform attributeName='transform' type='rotate' from='0 200 90' to='360 200 90' dur='${(2+v/4000).toFixed(1)}s' repeatCount='indefinite'/></g><text x='10' y='175' font-size='14'>h = ${v} km, v = ${(s/1000).toFixed(2)} km/s</text>`};
+const r=document.getElementById('r'),svg=document.getElementById('v');r.oninput=()=>svg.innerHTML=draw(+r.value);r.oninput();
+const MC=[{"q": "Faasla double ho to gravitational force?", "o": ["Chauthai", "Aadhi", "Double", "Char guna"], "w": "Inverse square."}, {"q": "Satellite ki orbital speed kis par depend nahi karti?", "o": ["Satellite ke mass", "Height", "Earth ke mass", "Radius"], "w": "m cancel ho jata hai."}, {"q": "Chand par kya badalta hai?", "o": ["Weight", "Mass", "Dono", "Kuch nahi"], "w": "g kam hai, mass wohi."}, {"q": "Zyada height par g?", "o": ["Kam", "Zyada", "Same", "Zero foran"], "w": "r bara, g chota."}],NU=[{"q": "h = 400 km par orbital speed? (GMe = 4.0 x 10¹⁴, Re = 6.4 x 10⁶ m)", "s": ["r = 6.4 x 10⁶ + 0.4 x 10⁶ = 6.8 x 10⁶ m", "v = √(4.0 x 10¹⁴ / 6.8 x 10⁶)", "v ≈ <b>7.67 x 10³ m/s</b>"]}];let done=0,right=0;
+const el=(t,h,p)=>{const e=document.createElement(t);e.innerHTML=h;p.appendChild(e);return e};
+MC.forEach((q,i)=>{const d=el('div','<b>Q'+(i+1)+'.</b> '+q.q,document.getElementById('m'));d.className='card';
+ const order=q.o.map((_,k)=>(k+i+1)%4),fb=el('p','',null||d);let tried=false;fb.setAttribute('aria-live','polite');
+ order.forEach(k=>{const b=el('button',q.o[k],d);b.onclick=()=>{b.className=k?'no':'ok';fb.innerHTML=(k?'Dobara koshish karein. ':'Sahi! ')+(k?'':q.w);
+  if(!tried){tried=true;done++;if(!k)right++;document.getElementById('score').textContent='Pehli koshish: '+right+' / '+done+' sahi';}}});d.appendChild(fb);});
+NU.forEach((q,i)=>{const d=el('div','<b>N'+(i+1)+'.</b> '+q.q,document.getElementById('n'));d.className='card';let k=0;const b=el('button','Agla step dikhayein',d);
+ b.onclick=()=>{const p=el('p',q.s[k++],d);d.insertBefore(p,b);if(k===q.s.length)b.remove();};});
+</script></body></html>

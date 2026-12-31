@@ -3,13 +3,13 @@ import data from "./data.json";
 
 export const metadata = pageMetadata({
   title: "Free video lessons and walkthroughs | The Classes",
-  description: "Free Sindh Board Class 9 and 10 video lessons and interactive A Level past-paper walkthroughs from The Classes.",
+  description: "Sindh Board Class 9 and 10 video lessons and interactive exam walkthroughs from The Classes.",
   path: "/learn",
 });
 
 export default function LearnPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10">
+    <main className="mx-auto max-w-3xl px-4 py-10">
       <h1 className="text-3xl font-bold">Learn</h1>
       <p className="mt-2">Open a subject, then pick a lesson. Free, no login needed.</p>
       {data.map((section) => (
@@ -29,6 +29,6 @@ export default function LearnPage() {
           ))}
         </section>
       ))}
-    </div>
+    </main>
   );
 }

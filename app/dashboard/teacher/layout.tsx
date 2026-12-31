@@ -7,6 +7,7 @@ const teacherNav = [
   { href: "/dashboard/teacher/notes", label: "Notes & Past Papers", icon: "Upload" },
   { href: "/dashboard/teacher/assignments", label: "Assignments", icon: "PenTool" },
   { href: "/dashboard/teacher/attendance", label: "Mark Attendance", icon: "ClipboardCheck" },
+  { href: "/dashboard/teacher/exams", label: "Exam Marks", icon: "FileText" },
   { href: "/dashboard/teacher/grading", label: "Grade Work", icon: "PenTool" },
   { href: "/dashboard/teacher/lectures", label: "Video Lectures", icon: "Video" },
   { href: "/dashboard/teacher/quizzes", label: "Quiz Generator", icon: "Brain" },

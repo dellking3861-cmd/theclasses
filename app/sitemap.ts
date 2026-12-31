@@ -11,6 +11,7 @@ const pages: { path: string; priority: number; changeFrequency: "weekly" | "mont
   { path: "/contact", priority: 0.8, changeFrequency: "monthly" },
   { path: "/about", priority: 0.7, changeFrequency: "monthly" },
   { path: "/about/sir-wasi", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/learn", priority: 0.6, changeFrequency: "weekly" },
   { path: "/ai-learning-programs", priority: 0.6, changeFrequency: "monthly" },
   { path: "/blog", priority: 0.6, changeFrequency: "weekly" },
 ];

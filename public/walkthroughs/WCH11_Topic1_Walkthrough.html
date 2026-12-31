@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WCH11 Unit 1 Past-Paper Walkthrough | The Classes</title>
+<style>
+:root{--navy:#14213d;--teal:#0f8b8d;--teal2:#e3f4f4;--amber:#f4a259;--amb2:#fdf1e4;--red:#c0392b;--red2:#fbeaea;--green:#2e8b57;--green2:#e7f5ec;--ink:#1d2433;--mute:#5d6678;--line:#dde2ea;--bg:#f5f7fa}
+*{box-sizing:border-box}
+body{overflow-wrap:anywhere;margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.55}
+header{background:var(--navy);color:#fff;padding:10px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header .brand{font-weight:700;letter-spacing:.3px}
+header .brand small{font-weight:400;opacity:.75;margin-left:8px}
+header .sp{flex:1}
+.clock{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.1);padding:4px 10px;border-radius:6px;font-size:15px}
+.clock b{font-size:17px}
+.clock.over b{color:#ff8a7a}
+.ctrl{display:flex;align-items:center;gap:8px;font-size:14px}
+.ctrl select,.ctrl button{font:inherit;font-size:14px}
+.wrap{display:grid;grid-template-columns:230px 1fr;gap:22px;max-width:1180px;margin:20px auto;padding:0 18px}
+nav{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;align-self:start;position:sticky;top:70px}
+nav h4{margin:4px 6px 8px;font-size:13px;text-transform:uppercase;color:var(--mute);letter-spacing:.6px}
+nav button{display:flex;width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:6px;cursor:pointer;font:inherit;font-size:14px;gap:8px;align-items:center;color:var(--ink)}
+nav button:hover{background:var(--bg)}
+nav button.cur{background:var(--teal2);font-weight:600}
+nav .dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+nav .dot.done{background:var(--green)}
+nav .dot.part{background:var(--amber)}
+nav .mk{margin-left:auto;color:var(--mute);font-size:12px}
+main{min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin-bottom:18px}
+.qhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.tag{background:var(--teal2);color:var(--teal);font-weight:600;font-size:13px;padding:3px 10px;border-radius:20px}
+.tag.m{background:var(--amb2);color:#a85d12}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:21px;margin:0}
+h3{font-size:17px;margin:18px 0 8px;color:var(--teal)}
+.qtext p{margin:8px 0}
+.qtext .pt{display:flex;gap:10px;margin:10px 0}
+.qtext .pt .l{font-weight:700;min-width:26px}
+.qtext .pt .mks{margin-left:auto;color:var(--mute);white-space:nowrap}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button.b{font:inherit;font-size:15px;border-radius:8px;padding:9px 16px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+button.b:hover{border-color:var(--teal)}
+button.b.pri{background:var(--teal);color:#fff;border-color:var(--teal)}
+button.b.pri:hover{background:#0c7476}
+button.b.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+.hint{background:var(--amb2);border-left:4px solid var(--amber);padding:10px 14px;border-radius:6px;margin-top:12px}
+.hint b{color:#a85d12}
+.step{border-left:4px solid var(--teal);background:#fbfdfd;padding:10px 14px;margin:10px 0;border-radius:6px;display:flex;gap:12px;align-items:flex-start}
+.step .txt{flex:1}
+.step .code{background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:5px;white-space:nowrap;margin-top:3px}
+.step.tip{border-left-color:var(--amber);background:var(--amb2)}
+.step.tip .code{background:var(--amber)}
+.check{border:2px dashed var(--teal);border-radius:10px;padding:12px 16px;margin:12px 0}
+.new{animation:fade .35s}
+.check .cq{font-weight:600;margin-bottom:8px}
+.check .ck{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal);font-weight:700;margin-bottom:4px}
+.qdone{background:var(--green2);border-radius:8px;padding:10px 14px;width:100%}
+.opt{display:block;width:100%;text-align:left;font:inherit;margin:6px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.opt:hover{border-color:var(--teal)}
+.opt.ok{background:var(--green2);border-color:var(--green)}
+.opt.no{background:var(--red2);border-color:var(--red)}
+.fb{margin-top:6px;padding:8px 12px;border-radius:6px;font-size:15px}
+.fb.ok{background:var(--green2)}
+.fb.no{background:var(--red2)}
+.marks label{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:6px;cursor:pointer}
+.marks label:hover{background:var(--bg)}
+.marks .code{background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:5px;margin-top:3px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}
+.legend .code{background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:5px;justify-self:start}
+.note{font-size:14px;color:var(--mute)}
+.src{background:var(--teal2);border-radius:8px;padding:10px 14px;margin:6px 0 12px}
+.src .lab{font-weight:700;color:var(--teal)}
+.src .open{margin-top:4px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.rt{border-top:1.5px solid currentColor;padding:0 2px;margin-left:1px}
+sup{font-size:.72em}
+.timerbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px}
+.timerbar div{height:100%;background:var(--teal);width:0;transition:width .5s}
+.timerbar.over div{background:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+th{color:var(--mute);font-weight:600;font-size:13px;text-transform:uppercase}
+.big{font-size:44px;font-weight:700;color:var(--teal);line-height:1}
+.pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:13px;font-weight:600}
+.pill.g{background:var(--green2);color:var(--green)}
+.pill.a{background:var(--amb2);color:#a85d12}
+.pill.r{background:var(--red2);color:var(--red)}
+input[type=text]{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;width:260px}
+svg.sk{display:block;margin:8px 0;background:#fff;border:1px solid var(--line);border-radius:8px}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}nav{position:static}}
+:root{--acc:#1f6fb2}
+header{background:var(--acc);position:static}
+.tabs{position:sticky;top:0;z-index:6;display:flex;gap:6px;background:#fff;border-bottom:1px solid var(--line);padding:8px 18px;justify-content:center}
+.tabs button{font:inherit;font-weight:600;border:0;background:none;padding:8px 16px;border-radius:20px;cursor:pointer;color:var(--mute)}
+.tabs button.cur{background:var(--acc);color:#fff}.tabs small{font-weight:400;opacity:.85}
+nav{top:72px;max-height:calc(100vh - 90px);overflow:auto}nav h4{margin:12px 0 4px}nav button small{opacity:.7}
+body:not([data-view=""]) nav{display:none}body:not([data-view=""]) .wrap{grid-template-columns:minmax(0,760px);justify-content:center}
+button:focus-visible,a:focus-visible,.node:focus-visible,input:focus-visible+span{outline:3px solid #f4a259;outline-offset:2px}
+details.concept{border-left:5px solid var(--acc)}details.concept summary{cursor:pointer;font-weight:700;color:var(--acc)}
+details.concept th,details.concept td{border:1px solid #d5dbe5;padding:5px 8px}
+.trap{background:#fdecea;border-left:4px solid var(--red);padding:8px 10px;border-radius:0 6px 6px 0}
+.trick{background:#fff7d6;border:2px dashed #e5b800;border-radius:12px;padding:12px 14px;margin:14px 0}.trick span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#7a5b00}
+.viz{background:#eef6fc;border-radius:14px;padding:14px 16px;margin:14px 0;text-align:center}.viz svg{width:100%;max-width:420px;height:auto;overflow:hidden}
+.viz .vt{margin:0 0 8px;font-weight:600}.viz .vout{min-height:1.6em;margin:8px 0 0}.viz .veq{font-size:19px;margin:10px 0}.viz label{display:block;margin:8px 0;font-size:15px}.viz input[type=range]{width:100%;max-width:420px;display:block;margin:4px auto}
+.vbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.vbtns .b{padding:6px 12px}.vbtns .b[aria-pressed=true]{background:var(--acc);color:#fff}
+.win{color:var(--green);display:inline-block;animation:pop .45s}.op{background:var(--acc);color:#fff;border-radius:6px;padding:1px 8px}
+.ln{stroke:#a9c8e2;stroke-width:3;stroke-dasharray:6 6;animation:dash 1.2s linear infinite}.hub{fill:var(--acc)}.ht{fill:#fff;font-weight:700;font-size:15px;text-anchor:middle}
+.node{cursor:pointer}.node rect{fill:#fff;stroke:var(--acc);stroke-width:2;transition:fill .2s}.node text{text-anchor:middle;font-weight:600;fill:var(--ink)}.node.on rect{fill:#ffe38a}.ball{fill:#e4572e}
+.aeb{height:34px;border-radius:17px;background:#f0b8ae;overflow:hidden;margin:8px 0}.aeb .use{height:100%;width:0;background:var(--green);transition:width .9s cubic-bezier(.3,1.3,.5,1)}
+.stp{display:inline-flex;align-items:center;gap:4px;margin:0 3px}.stp .b{width:36px;height:36px;padding:0;font-size:18px}
+.arow{display:grid;grid-template-columns:24px 1fr 64px 1fr;gap:6px;align-items:center;padding:6px 8px;border-radius:8px;margin:4px 0;background:#fbeaea;transition:background .3s;font-size:14px}.arow.eq{background:#d8f1e1}.arow span{overflow-wrap:anywhere;color:var(--acc);letter-spacing:1px}.arow span:nth-child(3){color:var(--ink);font-weight:700}
+.beak{position:relative;height:130px;max-width:240px;margin:0 auto;border:3px solid #7fa8c9;border-top:0;border-radius:0 0 18px 18px;background:linear-gradient(#fff 12%,#cfe8f8 12%)}.dots{position:absolute;inset:24px 10px 10px}.dots i{position:absolute;width:7px;height:7px;border-radius:50%;background:#e4572e;transition:opacity .3s;animation:bob 2.4s ease-in-out infinite}
+.rhyme{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.rhyme span{padding:5px 12px;border-radius:16px;background:#fff;color:var(--mute);transition:.3s;font-size:14px}.rhyme span.on{background:#ffe38a;color:var(--ink);font-weight:700}
+.eft{margin:10px 0}.eft td{font-size:14px}.mols i{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font-style:normal;font-size:13px;font-weight:700;color:#fff;animation:pop .45s both;margin:1px}.aC{background:#333}.aH{background:#6b8fb0}.aO{background:#d43c2c}
+.cyl{fill:#fff;stroke:#7fa8c9;stroke-width:4}.pis{transition:transform .35s}.pis rect{fill:#5d6678}.gas{fill:#e4572e}
+.arm{transition:transform .8s cubic-bezier(.3,1.4,.5,1)}.arm line{stroke:#5d6678;stroke-width:5}.arm .end circle{fill:#fff;stroke:var(--acc);stroke-width:3}.al{text-anchor:middle;dominant-baseline:central;font-weight:700;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}.lp ellipse{fill:#ffe38a;stroke:#e5b800}.lp circle{fill:#333}.arm line,.arm .end,.arm .lp{transition:opacity .4s}
+.arm[data-t=b] .lp,.arm[data-t=l] .end,.arm[data-t=l] line,.arm[data-t=x]>*{opacity:0}.cen{fill:var(--acc)}.ct{fill:#fff;text-anchor:middle;font-weight:700;font-size:18px}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.flip{height:112px;border:0;background:none;padding:0;cursor:pointer;font:inherit;font-size:15px;perspective:700px}.flip .in{display:block;position:relative;height:100%;transition:transform .55s;transform-style:preserve-3d}.flip.on .in{transform:rotateY(180deg)}
+.fa,.ba{position:absolute;inset:0;display:grid;place-items:center;padding:10px;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden}.fa{background:var(--acc);color:#fff}.ba{background:#ffe38a;color:var(--ink);transform:rotateY(180deg);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips input{position:absolute;opacity:0}.chips label{cursor:pointer;position:relative}.chips label>span{display:block;padding:8px 14px;border:2px solid var(--line);border-radius:20px;background:#fff;font-size:15px}.chips input:checked+span{border-color:var(--acc);background:#e6f1fa;font-weight:600}.chips i{font-style:normal}
+.qq{font-size:20px;margin:18px 0}.quit{margin-left:auto}.opt:disabled{cursor:default;color:var(--ink)}#ta{width:200px}a.b{text-decoration:none;display:inline-block;font-size:15px;border-radius:8px;padding:9px 16px;background:var(--teal);color:#fff}a.send{background:#157a43}
+.opt.no{animation:shake .4s}.pop,.new{animation:pop .4s}.step .code{animation:pop .5s}
+.ring{--p:0;width:150px;height:150px;border-radius:50%;margin:14px auto;display:grid;place-content:center;text-align:center;background:radial-gradient(#fff 60%,transparent 61%),conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);animation:pop .6s}.ring b{font-size:32px;line-height:1}
+.g{--c:#2e8b57}.a{--c:#f4a259}.r{--c:#c0392b}.z{--c:#dde2ea}
+.mrow{display:grid;grid-template-columns:minmax(120px,240px) 1fr 52px;gap:10px;align-items:center;margin:8px 0;font-size:15px}.mbar{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.mbar div{height:100%;width:var(--w);background:var(--c);animation:grow .8s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-size:14px}.stats div{background:#eef6fc;border-radius:12px;padding:12px 4px}.stats b{display:block;font-size:28px;color:var(--acc)}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;height:170px}.days div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;min-width:0}.days i{display:block;width:100%;max-width:30px;height:calc(var(--h)*.75);background:var(--c);border-radius:5px 5px 0 0;transform-origin:bottom;animation:rise .7s}.days small{font-size:11px;color:var(--mute)}
+@keyframes pop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.04)}100%{transform:none;opacity:1}}@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}@keyframes bob{50%{transform:translateY(-7px)}}@keyframes dash{to{stroke-dashoffset:-12}}@keyframes grow{from{width:0}}@keyframes rise{from{transform:scaleY(0)}}
+.step .lb{flex:none;width:118px;font-weight:700;color:var(--acc);font-size:14px;padding-top:2px}
+.set{margin:10px 0;border:1px solid #cfe0ee;border-radius:10px;overflow:hidden;background:#fff}.set>div{display:grid;grid-template-columns:112px 1fr;gap:10px;padding:9px 12px;align-items:center;border-top:1px solid #e6eef5}.set>div:first-child{border-top:0}.set>div>b:first-child{color:var(--acc);font-size:14px}.set .ans{background:#e7f5ec}
+.why{margin-top:8px}.why summary{cursor:pointer;font-weight:600}.olist>div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:8px 12px;margin:6px 0;border-radius:8px;background:#fbeaea}.olist>div.ok{background:#e7f5ec}.olist>div>b{font-size:13px;color:#a8281b}.olist>.ok>b{color:#1c6b40}
+.cmp{border-top:2px solid var(--line);margin-top:16px}.ex{border:2px solid var(--line);border-radius:12px;margin:10px 0;padding:12px 14px;background:#fff}.ex summary{cursor:pointer;list-style:none;display:grid;gap:6px}.ex summary::-webkit-details-marker{display:none}.exa{background:#fffdf3;border-left:4px solid #e5b800;padding:8px 12px;line-height:2}.tapme{font-size:14px;color:var(--acc);font-weight:600}.ex[open] .tapme{display:none}
+.verdict{display:inline-block;margin:10px 0 4px;padding:4px 14px;border-radius:16px;font-weight:700;color:#fff;animation:pop .4s}.ex.best .verdict{background:#1c6b40}.ex.middle .verdict{background:#9a5a0c}.ex.worst .verdict{background:#a8281b}.ex.best[open]{border-color:#2e8b57}.ex.middle[open]{border-color:#f4a259}.ex.worst[open]{border-color:#c0392b}
+.ex ul{list-style:none;padding:0;margin:6px 0}.ex li{padding:4px 0 4px 28px;position:relative}.ex li::before{position:absolute;left:4px;font-weight:700}.ex .y::before{content:"✓";color:#1c6b40}.ex .n::before{content:"✗";color:#a8281b}
+.topics{font-size:14px;display:flex;gap:4px;align-items:center}.topics a,.topics b{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;color:#fff;text-decoration:none}.topics a{background:rgba(255,255,255,.2)}.topics b{background:#fff;color:var(--acc)}
+.orb{fill:none;stroke:#b9c9d8;stroke-dasharray:3 4}.spin{animation:spin linear infinite}.nuc{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle}.sm{font-size:12px;text-anchor:middle;fill:var(--ink)}.gl{stroke:var(--acc);stroke-width:2.5}
+.orbs{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin:10px 0}.obx{display:flex;align-items:center;gap:3px}.obx i{width:30px;height:30px;display:inline-grid;place-items:center;border:2px solid var(--acc);border-radius:5px;background:#fff;font-style:normal;letter-spacing:-1px}
+.acc{fill:var(--acc)}.accs{stroke:var(--acc);stroke-width:4;fill:none}.org{fill:#e4572e}.orgs{stroke:#e4572e;stroke-width:3;fill:none}.grs{stroke:#5d6678;stroke-width:4;fill:none}.tx{font-size:16px;font-weight:700;text-anchor:middle;fill:var(--ink)}.txw{font-size:15px;font-weight:700;text-anchor:middle;fill:#fff}.draw{stroke-dasharray:200;animation:draw 1s both}.slide{transition:transform .8s}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes draw{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
+@media (max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);margin:12px auto;padding:0 10px;gap:12px}.card{padding:16px}
+nav{display:flex;overflow-x:auto;gap:4px;padding:6px;max-height:none}nav h4,nav button small{display:none}nav button{width:auto;flex:none}.tabs{padding:6px 4px;gap:2px}.tabs button{padding:8px 10px;font-size:15px}.tabs small{display:none}.stats{grid-template-columns:repeat(2,1fr)}.mrow{grid-template-columns:1fr 50px}.mrow span{grid-column:1/-1}.step{flex-wrap:wrap}.step .lb{width:100%;padding:0}.set>div,.olist>div{grid-template-columns:1fr;gap:2px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">The Classes<small>WCH11 Chemistry Unit 1 &middot; Topic 1 Walkthrough</small></div>
+  <div class="sp"></div>
+  <div class="ctrl">
+    <label><input type="checkbox" id="voiceOn" checked> Voice</label>
+    <select id="rate" title="Speaking speed"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Fast</option></select>
+    <button class="b" id="stopBtn" style="padding:4px 10px">Stop voice</button>
+  </div>
+</header>
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<script>
+"use strict";
+/* WCH11/01 June 2025. Answers follow the official mark scheme. Questions are paraphrased; the student reads them in the paper. */
+const T=(t,m)=>({t,m:m?"1 mark":""});
+const M=t=>T(t,1);
+const TIP=tip=>({tip});
+const SVG=svg=>({svg});
+const CK=(k,q,o)=>({c:{k,q,o}});
+const Q=(n,page,topic,marks,about,hints,steps)=>({n,page,topic,marks,about,src:"Jun 2025 · Q"+n,hints,steps,
+ q:'<div class="src"><div><span class="lab">Jun 2025 · WCH11/01 · Q'+n+' · '+marks+' mark'+(marks>1?"s":"")+'</span></div><div class="open">Open the <b>June 2025 question paper</b> at <b>page '+page+'</b> and read Question '+n+'.</div></div><p>'+about+'</p>'});
+/* MCQ: options stay in paper order A to D; fb[i] explains option i. */
+const MCQ=(n,page,topic,about,hint,opts,ans,fb,method)=>Q(n,page,topic,1,about,[hint],
+ [CK(topic,"Which option is correct?",opts.map((o,i)=>["<b>"+"ABCD"[i]+"</b>&nbsp; "+o,"ABCD"[i]===ans?1:0,fb[i]])),...method]);
+
+const JUN=[
+MCQ("1",2,"Sub-atomic particles","Neutrons and electrons in a bromide ion, <sup>79</sup>Br<sup>−</sup>.","Neutrons = mass number − atomic number. A 1− ion has one extra electron.",
+ ["44 neutrons, 35 electrons","44 neutrons, 36 electrons","46 neutrons, 35 electrons","46 neutrons, 36 electrons"],"B",
+ ["35 electrons is the neutral atom. The ion has gained one.","79 − 35 = 44 neutrons, and 35 + 1 = 36 electrons.","46 would be 81 − 35.","46 neutrons belongs to the 81 isotope."],
+ [M("Br has atomic number 35: neutrons 79 − 35 = 44; electrons 35 + 1 = <b>36</b>")]),
+MCQ("2",2,"Moles and gas volumes","Volume of SO<sub>2</sub> that reacts with 50 cm<sup>3</sup> of 0.12 mol dm<sup>−3</sup> NaOH.","Moles of NaOH first, then look at the 1 : 2 ratio.",
+ ["0.072 dm<sup>3</sup>","0.144 dm<sup>3</sup>","0.288 dm<sup>3</sup>","72 dm<sup>3</sup>"],"A",
+ ["Yes: half as many moles of SO<sub>2</sub> as NaOH.","You did not halve for the 1 : 2 ratio.","You multiplied by 2 instead of dividing.","50 cm<sup>3</sup> must be divided by 1000."],
+ [T("n(NaOH) = 0.12 × 50 ÷ 1000 = 0.0060 mol"),T("n(SO<sub>2</sub>) = 0.0060 ÷ 2 = 0.0030 mol"),M("V = 0.0030 × 24 = <b>0.072 dm<sup>3</sup></b>")]),
+MCQ("3",3,"Mass and moles","Which amount does <b>not</b> have a mass of about 6 g?","mass = moles × Mr. Work out all four.",
+ ["0.33 mol water","0.25 mol magnesium","0.033 mol glucose","0.025 mol copper(II) sulfate"],"D",
+ ["0.33 × 18 = 5.94 g, about 6 g.","0.25 × 24.3 = 6.08 g, about 6 g.","0.033 × 180 = 5.94 g, about 6 g.","0.025 × 159.6 = 3.99 g. This is the odd one out."],
+ [M("Only CuSO<sub>4</sub> gives about 4 g")]),
+MCQ("4",3,"Avogadro constant","Molecules in one drop (0.050 cm<sup>3</sup>) of water, density 1 g cm<sup>−3</sup>.","Volume to mass to moles to molecules.",
+ ["2.17 × 10<sup>26</sup>","6.69 × 10<sup>23</sup>","1.67 × 10<sup>22</sup>","1.67 × 10<sup>21</sup>"],"D",
+ ["You turned the mole calculation upside down.","That divides L by the moles. Multiply instead.","You used 0.5 g. The mass is 0.05 g.","Correct."],
+ [T("mass = 0.050 g; n = 0.050 ÷ 18 = 2.78 × 10<sup>−3</sup> mol"),M("N = 2.78 × 10<sup>−3</sup> × 6.02 × 10<sup>23</sup> = <b>1.67 × 10<sup>21</sup></b>")]),
+MCQ("5",3,"Percentage by mass","Which fertiliser sample contains 467 g of nitrogen?","mass of N = (mass of N in one mole ÷ Mr) × sample mass. Count every N atom.",
+ ["2 kg NaNO<sub>3</sub>","1 kg urea","1 kg NH<sub>4</sub>NO<sub>3</sub>","1 kg (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>"],"B",
+ ["That gives 329 g.","Urea has 2 N: 28 ÷ 60 × 1000 = 467 g.","That gives 350 g.","That gives 212 g."],
+ [M("28 ÷ 60 × 1000 = <b>467 g</b>")]),
+MCQ("6",3,"Mass spectrometry","The order of the stages in a mass spectrometer.","A sample must be a gas before it can be turned into ions.",
+ ["deflection, detection, ionisation, vaporisation","vaporisation, ionisation, deflection, detection","ionisation, vaporisation, deflection, detection","vaporisation, deflection, ionisation, detection"],"B",
+ ["Deflection is third, not first.","Gas, then ions, then bend them, then detect.","Vaporise before you ionise.","Only ions can be deflected, so ionise first."],
+ [M("<b>Vaporisation → ionisation → deflection → detection</b>")]),
+MCQ("7",4,"Molecular polarity","Which of HCl, BeCl<sub>2</sub> and BCl<sub>3</sub> are polar?","Bonds can be polar while the molecule is not. Check the shape for symmetry.",
+ ["I only (HCl)","II and III","I and III","I, II and III"],"A",
+ ["HCl has one polar bond and nothing to cancel it.","BeCl<sub>2</sub> is linear: its dipoles cancel.","BCl<sub>3</sub> is trigonal planar: its dipoles cancel.","Only HCl has dipoles that do not cancel."],
+ [M("Symmetrical shapes cancel their bond dipoles, so only <b>HCl</b> is polar")]),
+MCQ("8",4,"Giant and simple structures","Which substance is <b>not</b> a giant lattice?","One of these is made of separate molecules.",
+ ["silver","sodium chloride","graphite","buckminsterfullerene, C<sub>60</sub>"],"D",
+ ["Silver is a giant metallic lattice.","NaCl is a giant ionic lattice.","Graphite is a giant covalent lattice.","C<sub>60</sub> is a simple molecule of 60 atoms."],
+ [M("<b>C<sub>60</sub></b> is molecular")]),
+MCQ("9",4,"Atom economy","Which way of making hydrogen has the highest atom economy by mass?","atom economy = mass of H<sub>2</sub> ÷ total mass of products × 100. Include the mole numbers.",
+ ["2H<sub>2</sub>O → 2H<sub>2</sub> + O<sub>2</sub>","CH<sub>4</sub> + H<sub>2</sub>O → 3H<sub>2</sub> + CO","CO + H<sub>2</sub>O → H<sub>2</sub> + CO<sub>2</sub>","CH<sub>3</sub>OH + H<sub>2</sub>O → 3H<sub>2</sub> + CO<sub>2</sub>"],"B",
+ ["11.1%.","6 ÷ 34 × 100 = 17.6%, the highest.","4.3%.","12.0%."],
+ [M("B gives <b>17.6%</b>")]),
+MCQ("10",5,"Atom economy","Which reaction making Cu(NO<sub>3</sub>)<sub>2</sub> has an atom economy of 46.5%?","187.5 × (number of moles of Cu(NO<sub>3</sub>)<sub>2</sub>) ÷ total mass of reactants.",
+ ["Cu + 4HNO<sub>3</sub> route","2Cu + Pt(NO<sub>3</sub>)<sub>4</sub> route","Cu + 2AgNO<sub>3</sub> route","CuO + 2HNO<sub>3</sub> route"],"C",
+ ["59.4%.","65.8%.","187.5 ÷ (63.5 + 2 × 169.9) × 100 = 46.5%.","91.2%."],
+ [M("Option <b>C</b> gives 46.5%")]),
+MCQ("11",5,"Reacting gas volumes","Most butane that burns completely in 130 cm<sup>3</sup> of O<sub>2</sub>.","For gases at the same conditions, volume ratio = mole ratio.",
+ ["10 cm<sup>3</sup>","15 cm<sup>3</sup>","20 cm<sup>3</sup>","40 cm<sup>3</sup>"],"C",
+ ["Half of what could burn.","Three quarters of what could burn.","130 ÷ 6.5 = 20.","Double: that needs 260 cm<sup>3</sup> of oxygen."],
+ [M("130 ÷ 6.5 = <b>20 cm<sup>3</sup></b>")]),
+MCQ("12",5,"Empirical formula","3.50 g of a compound burns to 5.15 g CO<sub>2</sub> and 2.11 g H<sub>2</sub>O.","Find C from CO<sub>2</sub> and H from water. Oxygen is whatever mass is left.",
+ ["CH<sub>2</sub>O","CH<sub>3</sub>O","C<sub>2</sub>HO","CH<sub>2</sub>O<sub>2</sub>"],"A",
+ ["C : H : O = 1 : 2 : 1.","Too much hydrogen.","Too much carbon.","Too much oxygen."],
+ [T("n(C) = 5.15 ÷ 44 = 0.117; n(H) = 2 × 2.11 ÷ 18 = 0.234"),T("mass O = 3.50 − (0.117 × 12) − 0.234 = 1.86 g, so n(O) = 0.116"),M("Ratio 1 : 2 : 1, so <b>CH<sub>2</sub>O</b>")]),
+MCQ("13",5,"Cracking","The type of reaction when an alkane is cracked.","Cracking uses heat to break a long chain.",
+ ["combustion","hydrolysis","neutralisation","thermal decomposition"],"D",
+ ["Nothing is burned.","No water splits the molecule.","No acid or base is involved.","Heat breaks one compound into smaller ones."],
+ [M("<b>Thermal decomposition</b>")]),
+Q("14",6,"Hazards and risk",2,"(a) Hazard symbols for hydrogen peroxide (page 6). (b) How to reduce the risk when measuring its rate of decomposition (page 7).",
+ ["(a) Match each bullet to one symbol: eye damage, harmful, oxidising.","(b) The experiment is about hydrogen peroxide itself. Can you swap it out?"],
+ [CK("Hazard symbols","(a) Which row is correct?",[["<b>A</b>&nbsp; corrosive, exclamation mark, oxidising",1,"Eye damage = corrosive, harmful = !, oxidising = flame over a circle."],["<b>B</b>&nbsp; flammable, toxic, corrosive",0,"It is neither flammable nor concentrated enough to be toxic."],["<b>C</b>&nbsp; corrosive, exclamation mark, flammable",0,"A plain flame means flammable. Oxidising has a circle under the flame."],["<b>D</b>&nbsp; toxic, oxidising, exclamation mark",0,"It is not toxic at this strength."]]),
+  M("(a) <b>A</b>"),
+  CK("Reducing risk","(b) Which measures work here? (I) less hazardous materials, (II) smaller scale, (III) precautions specific to the hazard",[["<b>A</b>&nbsp; I only",0,"You are measuring this substance's decomposition, so you cannot replace it."],["<b>B</b>&nbsp; III only",0,"A smaller scale also reduces the risk."],["<b>C</b>&nbsp; II and III",1,"Use less of it, and protect against its hazards."],["<b>D</b>&nbsp; I, II and III",0,"I would change the experiment."]]),
+  M("(b) <b>C</b>")]),
+MCQ("15",7,"Cracking equations","A hydrocarbon cracks into 2 ethene, 2 propene and 1 propane.","Add up all the carbons and hydrogens in the products.",
+ ["C<sub>8</sub>H<sub>18</sub>","C<sub>10</sub>H<sub>22</sub>","C<sub>11</sub>H<sub>24</sub>","C<sub>13</sub>H<sub>28</sub>"],"D",
+ ["The products hold more carbon than this.","The products hold more carbon than this.","The products hold more carbon than this.","4 + 6 + 3 = 13 C and 8 + 12 + 8 = 28 H."],
+ [M("<b>C<sub>13</sub>H<sub>28</sub></b>")]),
+MCQ("16",7,"Avogadro constant","Hydrogen <b>atoms</b> in 14 g of methane.","Each CH<sub>4</sub> molecule has 4 H atoms.",
+ ["5.268 × 10<sup>23</sup>","6.880 × 10<sup>23</sup>","2.107 × 10<sup>24</sup>","2.752 × 10<sup>24</sup>"],"C",
+ ["That is the number of molecules, not H atoms.","The moles of methane are wrong.","14 ÷ 16 × 6.02 × 10<sup>23</sup> × 4.","The moles of methane are wrong."],
+ [T("n(CH<sub>4</sub>) = 14 ÷ 16 = 0.875 mol"),M("H atoms = 0.875 × 6.02 × 10<sup>23</sup> × 4 = <b>2.107 × 10<sup>24</sup></b>")]),
+MCQ("17",8,"Structural isomers","Which pair of skeletal formulae are isomers?","Isomers have the same molecular formula. Count carbons at every end and corner.",
+ ["pair A","pair B","pair C","pair D"],"A",
+ ["Both are C<sub>6</sub>H<sub>14</sub>: 2-methylpentane and 2,3-dimethylbutane.","C<sub>5</sub> and C<sub>6</sub>.","C<sub>5</sub> and C<sub>6</sub>.","C<sub>5</sub> and C<sub>4</sub>."],
+ [M("Only pair <b>A</b> has the same formula")]),
+MCQ("18",8,"Geometric isomers","Which alkene has a geometric (E/Z) isomer?","Each carbon of the C=C needs two <b>different</b> groups.",
+ ["structure A","structure B","structure C","structure D"],"D",
+ ["One C=C carbon has two methyl groups.","One C=C carbon has two methyl groups.","Both C=C carbons have two methyl groups.","Both C=C carbons carry a hydrogen and an alkyl group."],
+ [M("<b>D</b> shows E/Z isomerism")]),
+MCQ("19",9,"Electrophilic addition","The correct mechanism for HBr adding to pent-1-ene.","A curly arrow starts at a pair of electrons and points to where they go.",
+ ["mechanism A","mechanism B","mechanism C","mechanism D"],"B",
+ ["The last arrow goes from the carbocation to Br<sup>−</sup>. It must start at the lone pair.","Arrow from C=C to H, from the H−Br bond to Br, then from the Br<sup>−</sup> lone pair to C<sup>+</sup>.","The first arrow starts at H<sup>δ+</sup>. Electrons come from the double bond.","A bromide ion has a full 1− charge, not δ−."],
+ [M("<b>B</b>"),TIP("The secondary carbocation is more stable than a primary one, so 2-bromopentane is the major product.")]),
+
+Q("20(a)",10,"Ideal gas equation",4,"Moles of CO<sub>2</sub> in 1.00 m<sup>3</sup> of air at 20.0 °C and 101 kPa, with 415 ppm CO<sub>2</sub> by volume.",
+ ["415 ppm means 415 parts in every million, so 415 cm<sup>3</sup> in 1 m<sup>3</sup>.","pV = nRT needs Pa, m<sup>3</sup> and K."],
+ [M("T = 20 + 273 = 293 K"),M("p = 101 000 Pa and V(CO<sub>2</sub>) = 415 ÷ 1 000 000 = 4.15 × 10<sup>−4</sup> m<sup>3</sup>"),
+  CK("Using pV = nRT","Rearranged for n:",[["n = RT ÷ pV",0,"Upside down."],["n = pV ÷ RT",1,"Yes: divide both sides by RT."],["n = pR ÷ VT",0,"R and V are on the wrong sides."]]),
+  M("n = (101000 × 4.15 × 10<sup>−4</sup>) ÷ (8.31 × 293)"),M("n = <b>0.0172 mol</b>"),TIP("The whole 1.00 m<sup>3</sup> is air. Only the CO<sub>2</sub> volume goes into the equation.")]),
+Q("20(b)(i)-(ii)",11,"Combustion",3,"State what complete combustion means, and write the equation for dodecane, C<sub>12</sub>H<sub>26</sub>, with state symbols.",
+ ["Complete combustion is about the amount of oxygen.","Balance C, then H, then O last."],
+ [M("Burned in <b>excess</b> (sufficient) oxygen"),
+  CK("Balancing combustion","How many O<sub>2</sub> are needed for one C<sub>12</sub>H<sub>26</sub>?",[["12.5",0,"Count the oxygen in 13 water molecules too."],["18.5",1,"12 CO<sub>2</sub> has 24 O, 13 H<sub>2</sub>O has 13 O: 37 ÷ 2."],["37",0,"37 is the number of O atoms. Halve it for O<sub>2</sub>."]]),
+  M("C<sub>12</sub>H<sub>26</sub> + 18.5O<sub>2</sub> → 12CO<sub>2</sub> + 13H<sub>2</sub>O"),M("State symbols: C<sub>12</sub>H<sub>26</sub>(l), O<sub>2</sub>(g), CO<sub>2</sub>(g), H<sub>2</sub>O(l)")]),
+Q("20(b)(iii)",11,"Multi-step mole calculation",6,"Mass of CO<sub>2</sub> in kg per passenger: 800 passengers, 11 400 dm<sup>3</sup> of fuel per hour, 9 hours 15 minutes, density 0.749 g cm<sup>−3</sup>.",
+ ["9 hours 15 minutes is 9.25 hours, not 9.15.","Route: litres, then grams, then moles of fuel, then moles of CO<sub>2</sub>, then grams, then per passenger."],
+ [M("Fuel = 11 400 × 9.25 = 105 450 dm<sup>3</sup>"),M("Mass = 105 450 × 1000 × 0.749 = 7.898 × 10<sup>7</sup> g"),M("n(fuel) = 7.898 × 10<sup>7</sup> ÷ 170 = 4.646 × 10<sup>5</sup> mol"),
+  CK("Mole ratios","Moles of CO<sub>2</sub> from 1 mole of C<sub>12</sub>H<sub>26</sub>:",[["1",0,"Each fuel molecule has 12 carbons."],["12",1,"From the balanced equation."],["18.5",0,"That is the oxygen."]]),
+  M("n(CO<sub>2</sub>) = 4.646 × 10<sup>5</sup> × 12 = 5.575 × 10<sup>6</sup> mol"),M("Mass = 5.575 × 10<sup>6</sup> × 44 = 2.453 × 10<sup>8</sup> g"),M("Per passenger: ÷ 800 ÷ 1000 = <b>307 kg</b> (3 s.f.)")]),
+Q("20(b)(iv)",12,"Skeletal formulae",2,"Four diethyloctanes are named. Draw the skeletal formulae of the other two.",
+ ["Ethyl groups sit on carbons of an 8-carbon chain. Listed: 3,3 / 3,4 / 3,5 / 3,6.","Which positions leave carbon 3 free of ethyl groups?"],
+ [M("<b>4,4-diethyloctane</b>: an 8-carbon zigzag with two ethyl branches on carbon 4"),M("<b>4,5-diethyloctane</b>: one ethyl on carbon 4 and one on carbon 5"),
+  TIP("2,x-diethyl names do not exist: an ethyl on carbon 2 makes the longest chain longer.")]),
+Q("21(a)",13,"Ionisation energy equations",3,"Equation for the <b>third</b> ionisation energy of calcium, with state symbols.",
+ ["Third means you start with an ion that has already lost two electrons."],
+ [CK("Successive ionisation","The species on the left is:",[["Ca(g)",0,"That is for the first ionisation."],["Ca<sup>2+</sup>(g)",1,"Two electrons are already gone."],["Ca<sup>3+</sup>(g)",0,"That is the product."]]),
+  M("Ca<sup>2+</sup> becomes Ca<sup>3+</sup>"),M("One electron is released: Ca<sup>2+</sup> → Ca<sup>3+</sup> + e<sup>−</sup>"),M("State symbols: <b>Ca<sup>2+</sup>(g) → Ca<sup>3+</sup>(g) + e<sup>−</sup></b>")]),
+Q("21(b)",13,"Ionisation energy trends",3,"(i) Name the Period 3 element from its first seven ionisation energies, with a reason. (ii) State the trend in first ionisation energy across Period 3.",
+ ["Find the biggest jump between neighbouring values."],
+ [CK("Big jumps","The huge jump is between the 6th and 7th values. So the atom has:",[["6 outer electrons",1,"The 7th comes from an inner shell."],["7 outer electrons",0,"Then the jump would come after the 7th."],["1 outer electron",0,"Then the jump would be between the 1st and 2nd."]]),
+  M("(i) Biggest jump is between the 6th (8496) and 7th (27107) ionisation energies"),M("So the element is <b>sulfur</b>"),M("(ii) First ionisation energy generally <b>increases</b> across Period 3")]),
+Q("21(c)(i)",14,"Plotting a graph",3,"Plot the first ionisation energies of Li to Ne on the grid.",
+ ["Label both axes, give units on the y axis, and fill more than half the grid."],
+ [M("Axes labelled: element (x) and first ionisation energy / kJ mol<sup>−1</sup> (y)"),M("A sensible scale, with points covering at least half of the grid each way"),M("All eight points plotted to within one small square"),SVG("ie"),T("Your graph should have this shape, with dips at B and at O.")]),
+Q("21(c)(ii)-(iii)",15,"Explaining ionisation energy",4,"Explain the Be to B difference, and the C to N difference.",
+ ["Write the electron configurations of Be, B, C and N.","One answer is about sub-shells, the other about protons."],
+ [CK("Sub-shells","Why is boron's first ionisation energy lower than beryllium's?",[["Boron's electron is in a 2p orbital, which is higher in energy than 2s",1,"Higher energy, so easier to remove."],["Boron has fewer protons",0,"Boron has one more."],["Boron's electron is in a new shell",0,"Both are in shell 2."]]),
+  M("(ii) Be loses a 2s electron, B loses a 2p electron"),M("The 2p sub-shell is higher in energy (more shielded)"),M("(iii) C and N both lose a 2p electron"),M("N has one more proton, so a greater nuclear charge"),
+  TIP("Do not write about paired electrons for C to N. Pairing explains N to O.")]),
+Q("22(a)-(b)",16,"Free-radical substitution",6,"Name the reaction of alkanes with halogens. For chlorine and butane give initiation, the first two propagation steps, and a termination step that makes an alkane.",
+ ["Initiation splits Cl<sub>2</sub> evenly: two half-headed (fish hook) arrows.","A radical goes in and a radical comes out of each propagation step."],
+ [M("(a) <b>Free-radical substitution</b>"),M("(b)(i) Cl<sub>2</sub> → 2Cl•"),M("Two fish hooks from the Cl−Cl bond, one to each Cl. No charges."),
+  CK("Propagation","The first propagation step makes:",[["C<sub>4</sub>H<sub>9</sub>Cl + H•",0,"H• is not formed."],["C<sub>4</sub>H<sub>9</sub>• + HCl",1,"Cl• takes an H atom."],["C<sub>4</sub>H<sub>10</sub>Cl•",0,"The H is pulled off."]]),
+  M("(ii) C<sub>4</sub>H<sub>10</sub> + Cl• → C<sub>4</sub>H<sub>9</sub>• + HCl"),M("C<sub>4</sub>H<sub>9</sub>• + Cl<sub>2</sub> → C<sub>4</sub>H<sub>9</sub>Cl + Cl•"),M("(iii) C<sub>4</sub>H<sub>9</sub>• + C<sub>4</sub>H<sub>9</sub>• → C<sub>8</sub>H<sub>18</sub>")]),
+Q("22(c)",17,"Percentage yield",3,"1.00 g of trichlorobutane is made from 10.0 g of butane: C<sub>4</sub>H<sub>10</sub> + 3Cl<sub>2</sub> → C<sub>4</sub>H<sub>7</sub>Cl<sub>3</sub> + 3HCl.",
+ ["Mr of butane is 58. Work out Mr of C<sub>4</sub>H<sub>7</sub>Cl<sub>3</sub>."],
+ [M("n(butane) = 10.0 ÷ 58 = 0.1724 mol"),M("Theoretical mass = 0.1724 × 161.5 = 27.84 g"),
+  CK("Percentage yield","Percentage yield is:",[["actual ÷ theoretical × 100",1,"What you got over what you could get."],["theoretical ÷ actual × 100",0,"That gives more than 100%."],["actual mass ÷ reactant mass × 100",0,"Compare product with product."]]),
+  M("Yield = 1.00 ÷ 27.84 × 100 = <b>3.59%</b>")]),
+Q("22(d)",17,"Isotopic patterns",2,"Draw the molecular ion peaks for Cl<sub>2</sub> (<sup>35</sup>Cl 75%, <sup>37</sup>Cl 25%).",
+ ["The molecule has two atoms. Which mass totals are possible?","Multiply probabilities: 3/4 and 1/4."],
+ [CK("Isotope combinations","The 72 peak comes from:",[["one combination only",0,"35-37 and 37-35 both give 72."],["two combinations",1,"So it is 2 × 3/4 × 1/4."],["no combination",0,"35 + 37 = 72."]]),
+  M("Lines at m/z 70, 72 and 74 only"),M("Heights in the ratio <b>9 : 6 : 1</b>"),SVG("ms")]),
+Q("23(a)(i)-(ii)",18,"Ionic bonding",3,"Describe ionic bonding, and explain why it is stronger in MgF<sub>2</sub> than in NaF.",
+ ["Compare the two positive ions: charge and size."],
+ [M("(i) Electrostatic attraction between <b>oppositely charged ions</b>"),
+  CK("Charge and radius","Compared with Na<sup>+</sup>, the Mg<sup>2+</sup> ion is:",[["more charged and smaller",1,"Both make the attraction stronger."],["more charged and larger",0,"More protons pull the same number of electrons closer."],["less charged and smaller",0,"It is 2+ against 1+."]]),
+  M("(ii) Mg<sup>2+</sup> has a higher charge"),M("Mg<sup>2+</sup> has a smaller ionic radius"),TIP("Never mention intermolecular forces or covalent bonds here. It costs a mark.")]),
+Q("23(a)(iii)-(iv)",18,"Ionic diagrams and lattices",4,"Dot-and-cross diagram of the ions in sodium oxide (page 18), and the sodium chloride lattice with at least nine ions (page 19).",
+ ["Sodium oxide is Na<sub>2</sub>O.","In a lattice, neighbours always have opposite charges."],
+ [M("(iii) Two Na<sup>+</sup> ions, each with 8 outer electrons (2,8) or an empty outer shell"),M("One O<sup>2−</sup> ion with 8 outer electrons: 6 of one symbol and 2 of the other"),
+  M("(iv) At least nine ions, each labelled Na<sup>+</sup> or Cl<sup>−</sup>"),M("Positive and negative ions <b>alternate</b> in rows or a 3D cube")]),
+Q("23(b)(i)-(ii)",19,"Covalent bonding",4,"Describe covalent bonding (page 19), then draw dot-and-cross diagrams for CH<sub>4</sub>, NH<sub>3</sub> and H<sub>2</sub>O (page 20).",
+ ["Say what is attracted to what.","Count the lone pairs on each central atom."],
+ [M("(i) Attraction between a <b>shared pair of electrons</b> and the <b>nuclei</b>"),M("(ii) CH<sub>4</sub>: four shared pairs, no lone pairs"),M("NH<sub>3</sub>: three shared pairs and one lone pair"),M("H<sub>2</sub>O: two shared pairs and two lone pairs")]),
+Q("23(b)(iii)-(iv)",21,"Shapes and bond angles",5,"Shapes and angles of CH<sub>4</sub>, NH<sub>3</sub> and H<sub>2</sub>O, then explain the NH<sub>3</sub> and H<sub>2</sub>O difference.",
+ ["All three have four electron pairs around the centre."],
+ [M("CH<sub>4</sub>: tetrahedral, 109.5°"),M("NH<sub>3</sub>: trigonal pyramidal, 107°"),M("H<sub>2</sub>O: bent (V-shaped), 104.5°"),
+  CK("Electron pair repulsion","Which pairs repel most?",[["bonding pair and bonding pair",0,"These repel least."],["lone pair and lone pair",1,"Lone pairs sit closer to the nucleus and push harder."],["all pairs repel equally",0,"Then every angle would be 109.5°."]]),
+  M("(iv) NH<sub>3</sub> has one lone pair, H<sub>2</sub>O has two"),M("Lone pairs repel more than bonding pairs")]),
+Q("23(b)(v)",22,"Melting temperature",2,"Why does poly(ethene) melt at a much higher temperature than ethene?",
+ ["Melting a molecular substance overcomes forces <b>between</b> molecules.","The mark scheme has four points; you need all four for both marks."],
+ [T("Ethene is a simple molecule"),T("It has weak intermolecular (London) forces"),T("Poly(ethene) is a very large polymer molecule"),
+  M("So its intermolecular forces are much stronger"),M("All four points = 2 marks; two or three points = 1 mark"),TIP("No covalent bonds break on melting. Saying they do loses the marks.")]),
+Q("23(c)",22,"Metallic bonding",3,"Describe metallic bonding, and explain with a diagram why solid copper conducts.",
+ ["What is free to move in a solid metal?"],
+ [M("(i) Attraction between <b>positive metal ions</b> and <b>delocalised electrons</b>"),
+  CK("Conduction","What carries the charge in solid copper?",[["Copper ions",0,"Ions are fixed in the lattice."],["Delocalised electrons",1,"They are free to move."],["Copper atoms vibrating",0,"Vibration does not carry charge."]]),
+  M("(ii) Delocalised electrons <b>move</b> through the lattice and carry the charge"),M("Diagram: a lattice of Cu<sup>2+</sup> ions with about twice as many electrons scattered between them")])
+];
+
+/* Helpers shared by every topic file. */
+const G=(n,page,group,session,marks,about,hints,steps)=>({n,page,group,topic:session,marks,src:session,hints,steps,
+ q:'<div class="src"><div><span class="lab">'+n+' · '+session+' · '+marks+' mark'+(marks>1?"s":"")+'</span></div><div class="open">Open your <b>Study Guide</b> at <b>page '+page+'</b>, question <b>'+n+'</b>.</div></div><p>'+about+'</p>'});
+const GM=(n,page,group,session,about,hint,opts,ans,fb,method)=>G(n,page,group,session,1,about,[hint],
+ [CK(group,"Which option is correct?",opts.map((o,i)=>["<b>"+"ABCD"[i]+"</b>&nbsp; "+o,"ABCD"[i]===ans?1:0,fb[i]])),...method,{cmp:{opts,ans,fb}}]);
+const FS=(l,t,m)=>({l,t,m:m?"1 mark":""});
+/* sample answers: [verdict, marks, out of, what the student wrote, [[1 or 0, why]...]] marked from the official scheme */
+const CMP=(...cards)=>({cmp:{cards}});
+/* a June 2025 question already written in wch11_paper.js (JUN), re-used under its study-guide number */
+const JQ=(n,page,group,jn,extra=[],about)=>{const j=JUN.find(q=>q.n===jn),c=j.steps[0].c,one=j.marks===1&&c&&c.o.length===4;
+ return G(n,page,group,"June 2025 · Q"+jn.replace(/\(.*/,""),j.marks,about||j.about,j.hints,[...j.steps,...(one?[{cmp:{list:c.o}}]:[]),...extra]);};
+
+/* concept notes sit above the questions of their group; open on the first one */
+const CONCEPT=i=>{const g=PAPER[i].group,first=i===0||PAPER[i-1].group!==g,ns=PAPER.filter(q=>q.group===g).map(q=>q.n);
+ return '<details class="card concept"'+(first&&S.q[i].phase==="attempt"?" open":"")+'><summary>Concept notes: '+g+' <span class="note">(for '+ns.join(", ")+')</span></summary>'+playTop(g)+CONCEPTS[g]+(SETOUT[g]?'<h3>How to set it out</h3>'+SETOUT[g]:'')+playEnd(g)+'</details>';};
+
+/* ---------- visuals ---------- */
+const btnRow=(names,on)=>'<div class="vbtns">'+names.map((n,i)=>`<button class="b" data-v="${i}" aria-pressed="${i===on}">${n}</button>`).join("")+'</div>';
+const onRow=(el,fn)=>{const bs=[...el.querySelectorAll(".vbtns .b")];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute("aria-pressed",x===b));fn(+b.dataset.v);});};
+/* tap buttons, show a picture and a line of text: items = [button, svg inner html, text] */
+const showViz=(el,title,items,box="0 0 400 200",start=0)=>{el.innerHTML=`<p class="vt">${title}</p>${btnRow(items.map(x=>x[0]),start)}<svg viewBox="${box}" role="img"></svg><p class="vout" aria-live="polite"></p>`;
+ const go=i=>{el.querySelector("svg").innerHTML=items[i][1];el.querySelector(".vout").innerHTML=items[i][2];};onRow(el,go);go(start);};
+/* molecule sketch: item = [name, shape, angle, centre, outer, [[degrees, b|l]...], pairs in words] */
+function shapeViz(el,title,m,start){
+  el.innerHTML=`<p class="vt">${title}</p>${btnRow(m.map(x=>x[0]),start)}<svg viewBox="-110 -105 220 210" aria-label="Molecule sketch">${Array.from({length:6},()=>'<g class="arm"><line x1="22" y1="0" x2="62" y2="0"/><g class="end"><circle cx="78" cy="0" r="17"/><text class="al"></text></g><g class="lp"><ellipse cx="46" cy="0" rx="22" ry="15"/><circle cx="46" cy="-5" r="3.5"/><circle cx="46" cy="5" r="3.5"/></g></g>').join("")}<circle r="24" class="cen"/><text class="ct" y="6"></text></svg><p class="vout" aria-live="polite"></p><p class="note">Flat sketch: most real molecules are 3D.</p>`;
+  const arms=[...el.querySelectorAll(".arm")];
+  const go=i=>{const x=m[i];el.querySelector(".ct").textContent=x[3];arms.forEach((a,k)=>{const [d,t]=x[5][k]||[90,"x"];a.style.transform=`rotate(${d}deg)`;a.dataset.t=t;const l=a.querySelector(".al");l.textContent=x[4];l.style.transform=`translate(78px,0) rotate(${-d}deg)`;});
+    el.querySelector(".vout").innerHTML=`<b>${x[0]}</b>: ${x[6]} → ${x[1]}, <b class="win">${x[2]}</b>`;};
+  onRow(el,go);go(start);
+}
+/* step player: steps = [label, html] */
+function stepViz(el,title,steps,draw){let k=0;
+  el.innerHTML=`<p class="vt">${title}</p><div class="rhyme">${steps.map(s=>`<span>${s[0]}</span>`).join("")}</div><div class="stage"></div><p class="vout" aria-live="polite"></p><button class="b pri">Next step</button>`;
+  const go=()=>{el.querySelectorAll(".rhyme span").forEach((s,i)=>s.className=i===k?"on":"");el.querySelector(".stage").innerHTML=draw(k);el.querySelector(".vout").innerHTML=steps[k][1];el.querySelector("button").textContent=k===steps.length-1?"Play again":"Next step";};
+  el.querySelector("button").onclick=()=>{k=(k+1)%steps.length;go();};go();}
+
+/* ---------- quiz question generators ----------
+   num(question, answer, unit, [[wrong value, why]...], working)   txt(question, answer, [[wrong, why]...], working) */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const mix=a=>a.slice().sort(()=>Math.random()-.5);
+const fmt=x=>{if(x===0)return "0";const a=Math.abs(x);if(a>=.01&&a<1000)return String(x.toPrecision(3));let e=Math.floor(Math.log10(a)),m=(x/10**e).toPrecision(3);if(+m>=10){e++;m=(x/10**e).toPrecision(3);}return `${m} × 10<sup>${String(e).replace("-","−")}</sup>`;};
+const num=(q,a,unit,w,sol)=>({q,num:a,unit,a:fmt(a)+unit,w:w.map(([v,y])=>[fmt(v)+unit,y]),vals:[a,...w.map(x=>x[0])],sol});
+const txt=(q,a,w,sol)=>({q,a,w,sol});
+/* fixed-wording bank: rows of [question, answer, [wrong or [wrong, why]...], reason] */
+const BANK=rows=>()=>{const [q,a,w,s]=pick(rows);return txt(q,a,mix(w).slice(0,3).map(x=>Array.isArray(x)?x:[x,""]),s);};
+const L=6.02e23;
+const sb=n=>n===1?"":`<sub>${n}</sub>`;
+const alkane=n=>`C${sb(n)}H${sb(2*n+2)}`,alkene=n=>`C${sb(n)}H${sb(2*n)}`;
+/* Topic 1 of the WCH11 Study Guide. Questions and marking points are the guide's; notes are in our own words.
+   Helpers T, M, TIP, CK and MCQ-style options come from wch11_paper.js (added by build_chem.py). */
+const MOL="Moles, solutions and gases",AE="Atom economy and yield",BAL="Balancing equations",PPM="Concentration in ppm",EF="Empirical and molecular formulae",PV="Ideal gas equation and identifying X",BOND="Dot-and-cross and bond angle";
+
+const CONCEPTS={
+[MOL]:`<p>A <b>mole</b> is the amount of substance containing 6.02 × 10<sup>23</sup> particles (the Avogadro constant, L). Every amount question is solved by getting to moles first.</p>
+<table><tr><th>You are given</th><th>Moles</th><th>Watch the units</th></tr>
+<tr><td>a mass</td><td>n = ${FR("m","M")}</td><td>m in g, M in g mol<sup>−1</sup></td></tr>
+<tr><td>particles</td><td>n = ${FR("N","L")}</td><td>count atoms or ions per formula if asked</td></tr>
+<tr><td>a solution</td><td>n = c × V</td><td>V in dm<sup>3</sup> (cm<sup>3</sup> ÷ 1000)</td></tr>
+<tr><td>a gas at room conditions</td><td>n = ${FR("V","24")}</td><td>V in dm<sup>3</sup></td></tr></table>
+<p><b>Method:</b> 1. balanced equation. 2. moles of what you know. 3. use the mole ratio. 4. turn into what is asked (× M for mass, × 24 for gas volume). 5. round to the data's significant figures.</p>
+<p><b>Example:</b> 25.0 cm<sup>3</sup> of 0.200 mol dm<sup>−3</sup> HCl holds 0.0250 × 0.200 = 5.00 × 10<sup>−3</sup> mol.</p>
+<p class="trap"><b>Trap:</b> using the ratio upside down. Write "1 mol SO<sub>2</sub> reacts with 2 mol NaOH" in words before you divide.</p>`,
+[AE]:`<p><b>Atom economy</b> = ${FR("mass of useful product","mass of <b>all</b> products")} × 100, using the numbers in the balanced equation.</p>
+<p><b>Percentage yield</b> = ${FR("actual yield","theoretical yield")} × 100.</p>
+<p>Atom economy comes from the <b>equation</b>. Yield comes from the <b>experiment</b> (losses, side reactions). A reaction with only one product has 100% atom economy.</p>
+<p>Because mass is conserved, total mass of products = total mass of reactants, so either can go on the bottom.</p>
+<p class="trap"><b>Trap:</b> forgetting the big numbers. 2AgNO<sub>3</sub> means two lots of 169.9.</p>`,
+[BAL]:`<p>A balanced equation has the same number of each atom on both sides. Change only the numbers in front, never the formulae.</p>
+<p><b>Order that works:</b> balance the element that appears in only one substance on each side first (P, C), then H, and leave O until last because it is usually spread across several substances.</p>
+<p class="trap"><b>MCQ shortcut:</b> test each option against one element at a time and cross out the failures.</p>`,
+[PPM]:`<p><b>ppm</b> means parts per million: ${FR("mass of solute","mass of solution")} × 10<sup>6</sup> (by volume for gases).</p>
+<p>Rearranged: mass of solute = ${FR("ppm × mass of solution","10<sup>6</sup>")}.</p>
+<p>Handy: 1 ppm = 1 mg in 1 kg = 1 g in 1 tonne.</p>
+<p class="trap"><b>Trap:</b> dividing by 1000 instead of 1 000 000, or giving the answer in kg when grams are asked.</p>`,
+[EF]:`<p><b>Empirical formula</b>: the simplest whole-number ratio of atoms. <b>Molecular formula</b>: the actual number of each atom in a molecule.</p>
+<p><b>Method:</b> 1. write each % (or mass). 2. divide by that element's A<sub>r</sub>. 3. divide all by the smallest. 4. if you get .5 or .33, multiply up. 5. molecular formula = empirical formula × (M<sub>r</sub> ÷ empirical mass).</p>
+<p><b>Missing element:</b> percentages add to 100, so subtract to find it.</p>
+<p><b>Water of crystallisation:</b> %water = ${FR("18x","M of dry salt + 18x")} × 100. Solve for x, or treat salt and water like two elements: divide each % by its molar mass.</p>
+<p><b>From combustion:</b> C comes from CO<sub>2</sub> (1 per molecule), H from H<sub>2</sub>O (2 per molecule), O is the mass left over.</p>
+<p class="trap"><b>Trap:</b> rounding too early. Keep 3 significant figures until the ratio step. Show the division by A<sub>r</sub>: it earns a mark even if the end goes wrong.</p>`,
+[PV]:`<p><b>pV = nRT</b>, with R = 8.31 J mol<sup>−1</sup> K<sup>−1</sup>. It only works in SI units:</p>
+<table><tr><th>Quantity</th><th>Unit</th><th>Convert</th></tr><tr><td>p</td><td>Pa</td><td>kPa × 1000</td></tr><tr><td>V</td><td>m<sup>3</sup></td><td>dm<sup>3</sup> ÷ 1000; cm<sup>3</sup> ÷ 1 000 000</td></tr><tr><td>T</td><td>K</td><td>°C + 273</td></tr></table>
+<p>n = ${FR("pV","RT")}, then M<sub>r</sub> = ${FR("mass","n")}. With the empirical formula this gives the molecular formula.</p>
+<p><b>Testing for C=C:</b> an alkene decolourises acidified potassium manganate(VII) (purple to colourless) and bromine water. If it stays purple there is no C=C, so a C<sub>n</sub>H<sub>2n</sub> compound must be a <b>cycloalkane</b>. Alkenes and cycloalkanes with the same formula are structural isomers.</p>
+<p class="trap"><b>Trap:</b> leaving V in dm<sup>3</sup>, or adding 273 to a temperature already in K.</p>`,
+[BOND]:`<p>A <b>covalent bond</b> is a shared pair of electrons. A dot-and-cross diagram shows every outer electron, dots for one atom and crosses for the other.</p>
+<p><b>Shapes:</b> electron pairs around the central atom repel and get as far apart as possible. Lone pairs repel more than bonding pairs.</p>
+<table><tr><th>Pairs on centre</th><th>Shape</th><th>Angle</th></tr><tr><td>2 bonding</td><td>linear</td><td>180°</td></tr><tr><td>3 bonding</td><td>trigonal planar</td><td>120°</td></tr><tr><td>4 bonding</td><td>tetrahedral</td><td>109.5°</td></tr><tr><td>3 bonding + 1 lone</td><td>pyramidal</td><td>107°</td></tr><tr><td>2 bonding + 2 lone</td><td>bent</td><td>104.5°</td></tr></table>
+<p>Boron has only 3 outer electrons, so it makes 3 bonds and has no lone pair.</p>
+<p class="trap"><b>Trap:</b> saying "bonds repel". Write "pairs of electrons repel to a position of minimum repulsion".</p>`};
+
+const E3="× 10<sup>−3</sup>";
+const PAPER=[
+GM("1.1",9,MOL,"June 2025 · Q2","Volume of SO<sub>2</sub> that reacts with a measured volume of NaOH solution.","Moles of NaOH first, then the 1 : 2 ratio.",
+ ["0.072 dm<sup>3</sup>","0.144 dm<sup>3</sup>","0.288 dm<sup>3</sup>","72 dm<sup>3</sup>"],"A",
+ ["Half as many moles of SO<sub>2</sub> as NaOH.","Forgot to divide by 2 for the ratio.","Multiplied by 2 instead of dividing.","Did not change cm<sup>3</sup> to dm<sup>3</sup> (÷ 1000)."],
+ [FS("Moles of NaOH",`n = c × V = 0.12 × ${FR("50","1000")} = 6.0 ${E3} mol`),FS("Ratio",`2 NaOH : 1 SO<sub>2</sub>, so n(SO<sub>2</sub>) = ${FR("6.0 "+E3,"2")} = 3.0 ${E3} mol`),FS("Volume",`V = n × 24 = 3.0 ${E3} × 24 = <b>0.072 dm<sup>3</sup></b>`,1)]),
+GM("1.2",9,AE,"June 2025 · Q10","Which way of making copper(II) nitrate has an atom economy of 46.5%.","187.5 × (moles of it made) ÷ total mass of products.",
+ ["Cu + 4HNO<sub>3</sub>","2Cu + Pt(NO<sub>3</sub>)<sub>4</sub>","Cu + 2AgNO<sub>3</sub>","CuO + 2HNO<sub>3</sub>"],"C",
+ ["This one is 59.4%.","This one is 65.8%.","The two heavy silver atoms are the waste, which gives 46.5%.","This one is 91.2%."],
+ [FS("Formula",`atom economy = ${FR("mass of useful product","mass of all products")} × 100`),FS("Masses","Cu(NO<sub>3</sub>)<sub>2</sub> = 187.5 and 2Ag = 2 × 107.9 = 215.8"),FS("Put in",`${FR("187.5","187.5 + 215.8")} × 100 = <b>46.5%</b>, option <b>C</b>`,1)]),
+GM("1.7",13,BAL,"October 2024 · Q5","Balance the reaction of diphosphane, P<sub>2</sub>H<sub>4</sub>, with oxygen.","Balance P, then H, then O.",
+ ["x = 1, y = 6, z = 2","x = 2, y = 6, z = 2","x = 2, y = 7, z = 4","x = 4, y = 9, z = 8"],"C",
+ ["Phosphorus fails: x must be 2 to give 4 P.","Hydrogen fails: 8 H need z = 4.","4 P, 8 H and 14 O on both sides.","Phosphorus fails: x = 4 gives 8 P, not 4."],
+ [FS("Phosphorus","4 P on the right, 2 P in each P<sub>2</sub>H<sub>4</sub>, so x = 2"),FS("Hydrogen",`2 × 4 = 8 H, and 2 H in each water, so z = ${FR("8","2")} = 4`),FS("Oxygen",`10 + 4 = 14 O, so y = ${FR("14","2")} = 7. Answer <b>C</b>`,1)]),
+GM("1.4",10,PPM,"January 2025 · Q6","Mass of solute in 1 kg of a 95 ppm solution.","Work in grams: 1 kg = 1000 g.",
+ ["95 g","0.95 g","0.095 g","0.000095 g"],"C",
+ ["Divided by 1000 instead of 1 000 000.","Ten times too big.","95 parts in every million parts.","That is the mass in kg, not g."],
+ [FS("Formula",`mass of solute = ${FR("ppm × mass of solution","10<sup>6</sup>")}`),FS("Convert","1 kg = 1000 g"),FS("Put in",`${FR("95 × 1000","1 000 000")} = <b>0.095 g</b>`,1)]),
+GM("1.3",9,EF,"June 2025 · Q12","Empirical formula from the CO<sub>2</sub> and water made on combustion.","Find C and H first; oxygen is what is left.",
+ ["CH<sub>2</sub>O","CH<sub>3</sub>O","C<sub>2</sub>HO","CH<sub>2</sub>O<sub>2</sub>"],"A",
+ ["C : H : O = 1 : 2 : 1.","Too much hydrogen.","Too much carbon.","Too much oxygen."],
+ [FS("Mass of C",`5.15 × ${FR("12","44")} = 1.40 g`),FS("Mass of H",`2.11 × ${FR("2","18")} = 0.234 g`),FS("Mass of O","3.50 − 1.40 − 0.234 = 1.87 g"),FS("Moles",`C ${FR("1.40","12")} = 0.117 &nbsp; H ${FR("0.234","1")} = 0.234 &nbsp; O ${FR("1.87","16")} = 0.117`),FS("Ratio","÷ 0.117 gives 1 : 2 : 1, so <b>CH<sub>2</sub>O</b>",1)]),
+GM("1.5",10,EF,"January 2025 · Q7","Formula of a hydrated magnesium sulfate that is 43% water.","MgSO<sub>4</sub> has molar mass 120.4. Compare moles of water with moles of salt.",
+ ["MgSO<sub>4</sub>·9H<sub>2</sub>O","MgSO<sub>4</sub>·5H<sub>2</sub>O","MgSO<sub>4</sub>·2.5H<sub>2</sub>O","MgSO<sub>4</sub>·1.25H<sub>2</sub>O"],"B",
+ ["That is 57% water: it mixes up the salt and water percentages.","90 ÷ 210.4 = 43%.","That is 27% water.","That is 16% water."],
+ [FS("Moles of water",`${FR("43","18")} = 2.39`),FS("Moles of salt",`100 − 43 = 57% salt, so ${FR("57","120.4")} = 0.473`),FS("Ratio",`${FR("2.39","0.473")} = 5, so <b>MgSO<sub>4</sub>·5H<sub>2</sub>O</b>`,1)]),
+G("1.8(a)",14,EF,"January 2024 · Q21",4,"Show that boric acid (17.48% B, 77.67% O, rest H, molar mass 61.8) is H<sub>3</sub>BO<sub>3</sub>.",
+ ["One percentage is not given. Find it first.","'Show that' means every line of working must be there."],
+ [FS("Missing %","H = 100 − 17.48 − 77.67 = 4.85%",1),FS("Moles",`B ${FR("17.48","10.8")} = 1.6185 &nbsp; O ${FR("77.67","16")} = 4.854 &nbsp; H ${FR("4.85","1")} = 4.85`,1),
+  CK(EF,"Divide by the smallest. The ratio B : O : H is:",[["1 : 3 : 3",1,"4.854 ÷ 1.6185 = 3.00 and 4.85 ÷ 1.6185 = 3.00."],["3 : 1 : 1",0,"Divide by the smallest, which is boron."],["1 : 5 : 5",0,"4.85 ÷ 1.62 is 3, not 5."]]),
+  FS("Ratio",`${FR("1.6185","1.6185")} : ${FR("4.854","1.6185")} : ${FR("4.85","1.6185")} = 1 : 3 : 3, so H<sub>3</sub>BO<sub>3</sub>`,1),FS("Check M<sub>r</sub>","(3 × 1) + 10.8 + (3 × 16) = 61.8. This matches, so it is also the <b>molecular</b> formula",1),
+  CMP(["Middle",3,4,"H = 4.85%<br>B 1.6185, O 4.854, H 4.85<br>Ratio 1 : 3 : 3, so H<sub>3</sub>BO<sub>3</sub>",[[1,"Found the hydrogen %"],[1,"Moles of all three"],[1,"Divided by the smallest"],[0,"Never compared with 61.8, so only the empirical formula is shown"]]],
+   ["Best",4,4,"H = 100 − 17.48 − 77.67 = 4.85%<br>B 1.6185, O 4.854, H 4.85<br>Ratio 1 : 3 : 3, so H<sub>3</sub>BO<sub>3</sub><br>3 + 10.8 + 48 = 61.8 = molar mass",[[1,"Hydrogen %"],[1,"Moles"],[1,"Ratio"],[1,"M<sub>r</sub> check links it to the molecular formula"]]],
+   ["Worst",1,4,"B 17.48 ÷ 10.8 = 1.6185<br>O 77.67 ÷ 16 = 4.854<br>Ratio 1 : 3, so H<sub>3</sub>BO<sub>3</sub>",[[0,"Hydrogen left out"],[1,"The scheme gives one mark in total for moles and ratio when only B and O are used"],[0,"Hydrogen's 3 was copied from the question"],[0,"No M<sub>r</sub> check"]]])]),
+G("1.6(a)(i)-(ii)",11,PV,"January 2025 · Q24",5,"Moles, then M<sub>r</sub>, of volatile liquid X from its vapour (473 K, 110 000 Pa, 3.50 g, 1.79 dm<sup>3</sup>).",
+ ["Rearrange before substituting.","Which unit is wrong for pV = nRT?"],
+ [FS("Formula",`pV = nRT, so n = ${FR("pV","RT")}`,1),
+  CK(PV,"1.79 dm<sup>3</sup> in m<sup>3</sup> is:",[["1.79 × 10<sup>−3</sup> m<sup>3</sup>",1,"Divide dm<sup>3</sup> by 1000."],["1.79 × 10<sup>−6</sup> m<sup>3</sup>",0,"That is the conversion from cm<sup>3</sup>."],["1790 m<sup>3</sup>",0,"A cubic metre is bigger than a dm<sup>3</sup>."]]),
+  FS("Convert",`V = ${FR("1.79","1000")} = 0.00179 m<sup>3</sup>. p is already in Pa and T is already in K`,1),FS("Put in",`n = ${FR("110 000 × 0.00179","8.31 × 473")} = ${FR("196.9","3930.6")}`,1),FS("Answer (i)","n = <b>0.0501 mol</b>",1),FS("Answer (ii)",`M<sub>r</sub> = ${FR("mass","moles")} = ${FR("3.50","0.0501")} = <b>70</b>`,1),
+  CMP(["Worst",1,5,`n = ${FR("RT","pV")} = ${FR("8.31 × 473","110 000 × 0.00179")} = 20.0 mol<br>M<sub>r</sub> = 3.50 ÷ 20.0 = 0.175`,[[0,"Rearranged upside down"],[1,"Volume converted correctly"],[0,"Substituted into a wrong rearrangement"],[0,"So the value scores nothing"],[0,"An M<sub>r</sub> below 1 is impossible and gets no follow-through mark"]]],
+   ["Best",5,5,`n = ${FR("pV","RT")}<br>V = 1.79 ÷ 1000 = 0.00179 m<sup>3</sup><br>n = ${FR("110 000 × 0.00179","8.31 × 473")} = 0.0501 mol<br>M<sub>r</sub> = 3.50 ÷ 0.0501 = 70`,[[1,"Rearranged"],[1,"Converted"],[1,"Substituted"],[1,"Value of n"],[1,"M<sub>r</sub>"]]],
+   ["Middle",3,5,`n = ${FR("pV","RT")} = ${FR("110 000 × 1.79","8.31 × 473")} = 50.1 mol<br>M<sub>r</sub> = 3.50 ÷ 50.1 = 0.070`,[[1,"Rearranged"],[0,"Left V in dm<sup>3</sup>"],[1,"Substitution allowed: the error is carried forward"],[1,"Value follows correctly from the slip"],[0,"M<sub>r</sub> is less than 1, so no mark. That answer should ring an alarm"]]])]),
+G("1.6(a)(iii)-(iv)",11,PV,"January 2025 · Q24",3,"X is 85.7% carbon and 14.3% hydrogen. Find the empirical, then the molecular formula.",
+ ["Divide each percentage by its A<sub>r</sub>.","Compare the empirical mass with M<sub>r</sub> = 70."],
+ [FS("Moles",`C ${FR("85.7","12")} = 7.14 &nbsp; H ${FR("14.3","1")} = 14.3`,1),FS("Ratio",`${FR("7.14","7.14")} : ${FR("14.3","7.14")} = 1 : 2, so <b>CH<sub>2</sub></b>`,1),
+  CK(PV,"CH<sub>2</sub> has mass 14 and M<sub>r</sub> is 70. The molecular formula is:",[["C<sub>5</sub>H<sub>10</sub>",1,"70 ÷ 14 = 5."],["C<sub>5</sub>H<sub>12</sub>",0,"Keep the 1 : 2 ratio."],["CH<sub>2</sub>",0,"That has mass 14, not 70."]]),
+  FS("Multiply up",`${FR("M<sub>r</sub>","empirical mass")} = ${FR("70","14")} = 5, so <b>C<sub>5</sub>H<sub>10</sub></b>`,1),
+  CMP(["Best",3,3,"C 85.7 ÷ 12 = 7.14, H 14.3 ÷ 1 = 14.3<br>1 : 2, so CH<sub>2</sub><br>70 ÷ 14 = 5, so C<sub>5</sub>H<sub>10</sub>",[[1,"Both moles"],[1,"Ratio and empirical formula"],[1,"Molecular formula"]]],
+   ["Worst",0,3,"85.7 ÷ 14.3 = 6<br>so C<sub>6</sub>H",[[0,"Compared percentages without dividing by A<sub>r</sub>"],[0,"Wrong ratio"],[0,"No molecular formula"]]],
+   ["Middle",2,3,"C 7.14, H 14.3<br>1 : 2, so CH<sub>2</sub>",[[1,"Both moles"],[1,"Empirical formula"],[0,"Stopped there: part (iv) wants the molecular formula"]]])]),
+G("1.6(b)-(c)",12,PV,"January 2025 · Q24",3,"Acidified manganate(VII) stays purple with X. What does that show, and name two isomers it could be.",
+ ["What would a C=C do to manganate(VII)?","C<sub>5</sub>H<sub>10</sub> without a double bond needs a ring."],
+ [M("(b) X has <b>no C=C</b> double bond (it is saturated)"),
+  CK(PV,"So X is:",[["an alkene",0,"An alkene would decolourise it."],["a cycloalkane",1,"C<sub>n</sub>H<sub>2n</sub> with no C=C means a ring."],["an alcohol",0,"X contains only C and H."]]),
+  M("(c) One of: cyclopentane, methylcyclobutane, ethylcyclopropane, 1,1- or 1,2-dimethylcyclopropane"),M("A second one from the same list"),
+  CMP(["Worst",1,3,"(b) X is an alkene.<br>(c) pent-1-ene and pent-2-ene",[[0,"An alkene would turn it colourless"],[1,"The scheme allows one mark for two correct alkenes that follow from the slip"],[0,"But not both marks"]]],
+   ["Middle",2,3,"(b) X has no C=C bond.<br>(c) cyclopentane and pent-1-ene",[[1,"Correct deduction"],[1,"Cyclopentane fits"],[0,"Pent-1-ene has a C=C, which contradicts part (b)"]]],
+   ["Best",3,3,"(b) There are no C=C double bonds, so X is saturated.<br>(c) cyclopentane and methylcyclobutane",[[1,"Clear statement about C=C"],[1,"First isomer"],[1,"Second isomer"]]])]),
+G("1.8(b)",14,BOND,"January 2024 · Q21",5,"Boric acid written as B(OH)<sub>3</sub>: dot-and-cross diagram, then the O−B−O bond angle with a reason.",
+ ["Boron has 3 outer electrons; oxygen has 6.","Count the electron pairs around boron only."],
+ [M("(i) Around B: three shared pairs, no lone pair"),M("Around each O: one pair with B, one pair with H, two lone pairs"),M("Each H: one shared pair"),
+  CK(BOND,"The O−B−O angle is:",[["109.5°",0,"That needs four pairs around B."],["120°",1,"Three pairs spread out in a flat triangle."],["107°",0,"That needs a lone pair on B."]]),
+  M("(ii) <b>120°</b>"),M("Three bonding pairs around B take positions of minimum repulsion (maximum separation)"),
+  CMP(["Middle",4,5,"(i) Correct diagram<br>(ii) 120°, because the bonds repel each other",[[1,"Electrons around B"],[1,"Electrons around each O"],[1,"Electrons around each H"],[1,"120°"],[0,"Said bonds. The scheme insists on <b>pairs of electrons</b>"]]],
+   ["Worst",0,5,"(i) B<sup>3+</sup> with three OH<sup>−</sup> ions<br>(ii) 120°",[[0,"Anything ionic scores 0"],[0,"Oxygen mark lost too"],[0,"Hydrogen mark lost too"],[0,"The scheme gives 0 for part (ii) after an ionic diagram"],[0,"No reason given"]]],
+   ["Best",5,5,"(i) Correct diagram<br>(ii) 120°. Boron has three bonding pairs of electrons, which take up positions of minimum repulsion",[[1,"B"],[1,"O"],[1,"H"],[1,"120°"],[1,"Pairs of electrons and minimum repulsion"]]])])
+];
+
+/* Topic 1: memory tricks, flashcards, moving visuals and quiz question generators, one entry per concept. */
+const TRICKS={
+[MOL]:`<b>"Mass over Molar, Conc times Vol, Gas over 24."</b> All roads lead to moles. If you are stuck, find moles first.`,
+[AE]:`<b>Economy = Equation. Yield = You.</b> Atom economy is fixed by the equation. Yield depends on how well you did the experiment.`,
+[BAL]:`<b>"Oxygen last."</b> C, then H, then O. Oxygen sits in lots of places, so leave it to the end.`,
+[PPM]:`<b>Million = Milligrams.</b> ppm is just mg in every kg. 95 ppm is 95 mg in 1 kg.`,
+[EF]:`Say it as a rhyme: <b>"Percent to mass, mass to mole, divide by small, multiply till whole."</b>`,
+[PV]:`<b>PaKistan's Main city:</b> <b>Pa</b> for pressure, <b>K</b> for temperature, <b>m³</b> for volume. No other units get in.`,
+[BOND]:`<b>Each lone pair squeezes the angle by about 2.5°:</b> 109.5 → 107 → 104.5. Lone pairs are greedy for space.`};
+
+const FLIPS={
+[MOL]:[["Moles from a solution?","n = c × V<br>V in dm³ (cm³ ÷ 1000)"],["Gas volume at room conditions?","V = n × 24 dm³"],["Atoms in 1 mol of CO₂?","3 × 6.02 × 10²³"]],
+[AE]:[["Atom economy?","useful product ÷ all products × 100"],["Percentage yield?","actual ÷ theoretical × 100"],["Which reactions have 100% atom economy?","Addition: only one product"]],
+[BAL]:[["Order for balancing?","C, then H, then O last"],["Can you change a formula to balance?","Never. Only the big numbers in front"],["Products of complete combustion?","CO₂ and H₂O"]],
+[PPM]:[["ppm formula?","mass of solute ÷ mass of solution × 10⁶"],["1 ppm in everyday units?","1 mg in 1 kg"],["1 kg in grams?","1000 g"]],
+[EF]:[["First step from percentages?","Divide each % by its Aᵣ"],["Got a ratio 1 : 1.5?","Multiply everything by 2"],["Molecular from empirical?","Multiply by Mᵣ ÷ empirical mass"]],
+[PV]:[["dm³ to m³?","÷ 1000"],["cm³ to m³?","÷ 1 000 000"],["°C to K?","+ 273"]],
+[BOND]:[["3 bonding pairs, 0 lone?","Trigonal planar, 120°"],["3 bonding pairs, 1 lone?","Pyramidal, 107°"],["2 bonding pairs, 2 lone?","Bent, 104.5°"]]};
+
+/* model layout for each kind of calculation */
+const SETOUT={
+[MOL]:`<p>What volume of H₂ forms when 0.486 g of Mg reacts with excess acid? Mg + 2HCl → MgCl₂ + H₂</p>`+SET([["Formula","n = "+FR("m","M")],["Put in","n(Mg) = "+FR("0.486","24.3")+" = 0.0200 mol"],["Ratio","1 Mg : 1 H₂, so n(H₂) = 0.0200 mol"],["Formula","V = n × 24"],["Answer","V = 0.0200 × 24 = <b>0.480 dm³</b>"]]),
+[AE]:`<p>Atom economy for making H₂: CH₄ + H₂O → 3H₂ + CO</p>`+SET([["Formula","atom economy = "+FR("mass of useful product","mass of all products")+" × 100"],["Masses","3H₂ = 3 × 2 = 6 and CO = 28"],["Put in",FR("6","6 + 28")+" × 100"],["Answer","<b>17.6%</b>"]]),
+[BAL]:`<p>Balance ethane burning: C₂H₆ + O₂ → CO₂ + H₂O</p>`+SET([["Carbon","2 C, so 2CO₂"],["Hydrogen","6 H, so 3H₂O"],["Oxygen","4 + 3 = 7 O, so "+FR("7","2")+" = 3.5 O₂"],["Answer","<b>C₂H₆ + 3.5O₂ → 2CO₂ + 3H₂O</b>"]]),
+[PPM]:`<p>What mass of solute is in 5 kg of a 40 ppm solution?</p>`+SET([["Formula","mass of solute = "+FR("ppm × mass of solution","10<sup>6</sup>")],["Convert","5 kg = 5000 g"],["Put in",FR("40 × 5000","1 000 000")],["Answer","<b>0.200 g</b>"]]),
+[EF]:`<p>40.0% C, 6.7% H, 53.3% O and Mᵣ = 180. Find the molecular formula.</p>`+SET([["Moles","C "+FR("40.0","12")+" = 3.33 &nbsp; H "+FR("6.7","1")+" = 6.7 &nbsp; O "+FR("53.3","16")+" = 3.33"],["Ratio","÷ 3.33 gives 1 : 2 : 1, so CH₂O (mass 30)"],["Multiply up",FR("180","30")+" = 6"],["Answer","<b>C₆H₁₂O₆</b>"]]),
+[PV]:`<p>0.150 g of a liquid gives 62.0 cm³ of vapour at 101 kPa and 100 °C. Find M.</p>`+SET([["Formula","pV = nRT, so n = "+FR("pV","RT")],["Convert","p = 101 000 Pa &nbsp; V = 62.0 × 10<sup>−6</sup> m³ &nbsp; T = 373 K"],["Put in","n = "+FR("101 000 × 62.0 × 10<sup>−6</sup>","8.31 × 373")+" = 2.02 × 10<sup>−3</sup> mol (keep the full value in your calculator)"],["Formula","M = "+FR("mass","n")],["Answer","<b>74.2 g mol<sup>−1</sup></b>"]])};
+
+/* ---------- moving visuals ---------- */
+const VIZ={
+[MOL](el){
+  const nd=[["Mass",70,45,"÷ M","× M"],["Particles",330,45,"÷ L","× L"],["Solution",70,195,"× V (c × V)","÷ V"],["Gas",330,195,"÷ 24","× 24"]];
+  el.innerHTML=`<p class="vt">Mole map: tap what you <b>have</b>, then what you <b>want</b>.</p><svg viewBox="0 0 400 240" role="group" aria-label="Mole map">${nd.map(n=>`<line x1="${n[1]}" y1="${n[2]}" x2="200" y2="120" class="ln"/>`).join("")}
+  <circle cx="200" cy="120" r="38" class="hub"/><text x="200" y="126" class="ht">MOLES</text>${nd.map((n,i)=>`<g class="node" data-i="${i}" tabindex="0" role="button" aria-label="${n[0]}"><rect x="${n[1]-55}" y="${n[2]-22}" width="110" height="44" rx="22"/><text x="${n[1]}" y="${n[2]+6}">${n[0]}</text></g>`).join("")}<circle r="9" class="ball" cx="0" cy="0" opacity="0"/></svg><p class="vout" aria-live="polite">Try Mass, then Gas.</p>`;
+  let from=null;const out=el.querySelector(".vout"),ball=el.querySelector(".ball"),gs=[...el.querySelectorAll(".node")];
+  const tap=i=>{gs.forEach(g=>g.classList.remove("on"));
+    if(from===null){from=i;gs[i].classList.add("on");out.innerHTML=`You have <b>${nd[i][0].toLowerCase()}</b>. Now tap what you want.`;return;}
+    if(from===i){from=null;out.textContent="Pick two different ones.";return;}
+    const a=nd[from],b=nd[i];gs[from].classList.add("on");gs[i].classList.add("on");from=null;
+    const at=n=>`translate(${n[1]}px,${n[2]}px)`,hub="translate(200px,120px)";
+    if(ball.animate)ball.animate([{transform:at(a),opacity:1},{transform:hub,opacity:1,offset:.45},{transform:hub,opacity:1,offset:.55},{transform:at(b),opacity:1}],{duration:CALM?1:1600,easing:"ease-in-out"});
+    out.innerHTML=`${a[0]} <b class="op">${a[3]}</b> → moles → (use the ratio) <b class="op">${b[4]}</b> → ${b[0].toLowerCase()}`;};
+  gs.forEach((g,i)=>{g.onclick=()=>tap(i);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tap(i);}};});
+},
+[AE](el){
+  const r=[["Methane + steam","CH₄ + H₂O → <b>3H₂</b> + CO",17.6],["Heating limestone","CaCO₃ → <b>CaO</b> + CO₂",56],["Copper + silver nitrate","Cu + 2AgNO₃ → <b>Cu(NO₃)₂</b> + 2Ag",46.5],["Ethene + steam","C₂H₄ + H₂O → <b>C₂H₅OH</b>",100]];
+  el.innerHTML=`<p class="vt">Where do the atoms go? Tap a reaction.</p>${btnRow(r.map(x=>x[0]),0)}<p class="veq"></p><div class="aeb"><div class="use"></div></div><p class="vout" aria-live="polite"></p>`;
+  const go=i=>{el.querySelector(".veq").innerHTML=r[i][1];el.querySelector(".use").style.width=r[i][2]+"%";el.querySelector(".vout").innerHTML=`<b>${r[i][2]}%</b> useful, ${(100-r[i][2]).toFixed(1).replace(".0","")}% waste${r[i][2]===100?": one product, nothing wasted":""}`;};
+  onRow(el,go);setTimeout(()=>go(0),60);
+},
+[BAL](el){
+  const v=[1,1,1];
+  el.innerHTML=`<p class="vt">Balance propane burning. Use + and − until every row is green.</p><p class="veq">C₃H₈ + <span class="stp" data-k="0"></span>O₂ → <span class="stp" data-k="1"></span>CO₂ + <span class="stp" data-k="2"></span>H₂O</p><div class="atoms"></div><p class="vout" aria-live="polite"></p>`;
+  const draw=()=>{const [o,c,h]=v,rows=[["C",3,c],["H",8,2*h],["O",2*o,2*c+h]];
+    el.querySelectorAll(".stp").forEach(s=>{const k=+s.dataset.k;s.innerHTML=`<button class="b" aria-label="less">−</button><b>${v[k]}</b><button class="b" aria-label="more">+</button>`;const [m,p]=s.querySelectorAll("button");m.onclick=()=>{v[k]=Math.max(1,v[k]-1);draw();};p.onclick=()=>{v[k]=Math.min(9,v[k]+1);draw();};});
+    el.querySelector(".atoms").innerHTML=rows.map(([e,a,b])=>`<div class="arow ${a===b?"eq":""}"><b>${e}</b><span>${"●".repeat(a)}</span><span>${a} ${a===b?"=":"≠"} ${b}</span><span>${"●".repeat(b)}</span></div>`).join("");
+    const ok=rows.every(x=>x[1]===x[2]);el.querySelector(".vout").innerHTML=ok?"<b class='win'>Balanced!</b> C first, H next, O last.":"Hint: fix C first, then H. O last.";};
+  draw();
+},
+[PPM](el){
+  el.innerHTML=`<p class="vt">Slide to change how much is dissolved in 1 kg of water.</p><div class="beak"><div class="dots"></div></div><input type="range" min="10" max="1000" step="10" value="95" aria-label="ppm"><p class="vout" aria-live="polite"></p>`;
+  const r=el.querySelector("input"),d=el.querySelector(".dots");d.innerHTML=Array.from({length:50},(_,i)=>`<i style="left:${(i*37)%97}%;top:${(i*53)%91}%;animation-delay:${-(i%9)*.4}s"></i>`).join("");
+  const go=()=>{const p=+r.value;[...d.children].forEach((x,i)=>x.style.opacity=i<p/20?1:0);el.querySelector(".vout").innerHTML=`<b>${p} ppm</b> = ${p} mg in 1 kg = <b>${+(p/1000).toFixed(3)} g</b> in 1 kg`;};
+  r.oninput=go;go();
+},
+[EF](el){
+  const st=["Percent to mass","Mass to mole","Divide by small","Multiply till whole"],rows=[["C","52.2 g","52.2 ÷ 12 = 4.35","4.35 ÷ 2.18 ≈ 2","2"],["H","13.0 g","13.0 ÷ 1 = 13.0","13.0 ÷ 2.18 ≈ 6","6"],["O","34.8 g","34.8 ÷ 16 = 2.18","2.18 ÷ 2.18 = 1","1"]];let k=0;
+  el.innerHTML=`<p class="vt">52.2% C, 13.0% H, 34.8% O. Play the rhyme one step at a time.</p><div class="rhyme">${st.map(s=>`<span>${s}</span>`).join("")}</div><table class="eft"><tbody></tbody></table><p class="vout" aria-live="polite"></p><button class="b pri">Next step</button>`;
+  const go=()=>{el.querySelectorAll(".rhyme span").forEach((s,i)=>s.className=i<k?"on":"");el.querySelector("tbody").innerHTML=rows.map(r=>`<tr>${r.slice(0,k+1).map((c,i)=>`<td class="${i===k&&k?"new":""}">${c}</td>`).join("")}</tr>`).join("");
+    el.querySelector(".vout").innerHTML=k===4?`Already whole: <b class="win">C₂H₆O</b> <span class="mols">${"CCHHHHHHO".split("").map((a,i)=>`<i class="a${a}" style="animation-delay:${i*.07}s">${a}</i>`).join("")}</span>`:k?`Step ${k}: <b>${st[k-1]}</b>`:"Pretend you have 100 g, so % becomes grams.";
+    el.querySelector("button").textContent=k===4?"Play again":"Next step";};
+  el.querySelector("button").onclick=()=>{k=k===4?0:k+1;go();};go();
+},
+[PV](el){
+  el.innerHTML=`<p class="vt">0.050 mol of gas under a piston. Heat it, then squeeze it.</p><svg viewBox="0 0 300 210" aria-label="Gas in a cylinder"><rect x="60" y="8" width="180" height="194" class="cyl"/><g class="pis"><rect x="62" y="0" width="176" height="10" rx="3"/><rect x="145" y="-40" width="10" height="40"/></g>${Array.from({length:18},()=>'<circle r="5" class="gas"/>').join("")}</svg>
+  <label>Temperature <b class="tv"></b><input type="range" class="t" min="250" max="600" step="10" value="300"></label><label>Pressure <b class="pv"></b><input type="range" class="p" min="50" max="200" step="5" value="100"></label><p class="vout" aria-live="polite"></p>`;
+  const T=el.querySelector(".t"),P=el.querySelector(".p"),pis=el.querySelector(".pis"),gs=[...el.querySelectorAll(".gas")].map(c=>({c,x:70+Math.random()*160,y:Math.random(),a:Math.random()*6.28}));let top=100;
+  const go=()=>{const t=+T.value,p=+P.value,V=.05*8.31*t/(p*1000);top=198-V*1000/5*185;pis.style.transform=`translateY(${top}px)`;el.querySelector(".tv").textContent=`${t} K (${t-273} °C)`;el.querySelector(".pv").textContent=`${p} kPa`;
+    el.querySelector(".vout").innerHTML=`V = nRT ÷ p = (0.050 × 8.31 × ${t}) ÷ ${p*1000} = ${V.toFixed(5)} m³ = <b>${(V*1000).toFixed(2)} dm³</b>`;};
+  gs.forEach(g=>g.y=195-g.y*40);T.oninput=P.oninput=go;go();
+  const tick=()=>{if(!el.isConnected)return;const v=Math.sqrt(+T.value/300)*1.6;gs.forEach(g=>{g.x+=Math.cos(g.a)*v;g.y+=Math.sin(g.a)*v;if(g.x<67||g.x>233){g.a=Math.PI-g.a;g.x=Math.min(233,Math.max(67,g.x));}if(g.y>196||g.y<top+16){g.a=-g.a;g.y=Math.min(196,Math.max(top+16,g.y));}g.c.setAttribute("cx",g.x);g.c.setAttribute("cy",g.y);});if(!CALM)requestAnimationFrame(tick);};tick();
+},
+[BOND](el){
+  /* angle of each pair in the flat sketch; b = bonding, l = lone */
+  shapeViz(el,"Watch lone pairs squeeze the bonds together.",[["CO₂","linear","180°","C","O",[[180,"b"],[0,"b"]],"2 groups of bonding pairs"],["BF₃","trigonal planar","120°","B","F",[[-90,"b"],[30,"b"],[150,"b"]],"3 bonding pairs"],["CH₄","tetrahedral","109.5°","C","H",[[-90,"b"],[20,"b"],[90,"b"],[160,"b"]],"4 bonding pairs"],["NH₃","trigonal pyramidal","107°","N","H",[[-90,"l"],[22,"b"],[90,"b"],[158,"b"]],"3 bonding pairs + 1 lone pair"],["H₂O","bent","104.5°","O","H",[[-125,"l"],[38,"b"],[-55,"l"],[142,"b"]],"2 bonding pairs + 2 lone pairs"]],2);
+}};
+
+const SUBS=[["NaCl",58.5],["CaCO₃",100.1],["H₂O",18],["CO₂",44],["NaOH",40],["MgO",40.3]];
+const AR={C:12,H:1,O:16};
+const CHO=[[1,2,1],[2,6,1],[3,8,1],[1,4,1],[3,6,1],[2,4,1],[4,10,1],[3,4,1]];
+const cho=([c,h,o])=>`C${sb(c)}H${sb(h)}O${sb(o)}`;
+const pc=([c,h,o])=>{const M=12*c+h+16*o;return [12*c/M*100,h/M*100,16*o/M*100];};
+const SHAPES=[["CO₂","linear","180°",0],["BeCl₂","linear","180°",0],["BF₃","trigonal planar","120°",0],["BCl₃","trigonal planar","120°",0],["CH₄","tetrahedral","109.5°",0],["NH₄⁺","tetrahedral","109.5°",0],["NH₃","trigonal pyramidal","107°",1],["H₂O","bent","104.5°",2]];
+const NEED={"180°":"two bonding directions and no lone pairs","120°":"three bonding pairs and no lone pairs","109.5°":"four bonding pairs","107°":"three bonding pairs and one lone pair","104.5°":"two bonding pairs and two lone pairs"};
+const GEN={
+[MOL]:[
+ ()=>{const [f,M]=pick(SUBS),m=+(pick([.02,.05,.1,.15,.2,.25,.4])*M).toFixed(2);return num(`How many moles are in ${m} g of ${f}? (M = ${M} g mol<sup>−1</sup>)`,m/M," mol",[[m*M,"You multiplied. Moles = mass ÷ M."],[M/m,"Upside down. It is mass ÷ M."],[m/M*10,"Slip of a power of ten."]],[["Formula","n = "+FR("m","M")],["Put in","n = "+FR(m,M)]]);},
+ ()=>{const V=pick([10,15,20,25,50,75]),c=pick([.1,.12,.2,.25,.4,.5]);return num(`How many moles are in ${V} cm³ of ${c} mol dm<sup>−3</sup> solution?`,c*V/1000," mol",[[c*V,"You left V in cm³. Divide by 1000."],[c/(V/1000),"Moles = c × V, not c ÷ V."],[V/1000/c,"Moles = c × V, not V ÷ c."]],[["Formula","n = c × V"],["Convert",`V = ${FR(V,"1000")} = ${V/1000} dm³`],["Put in",`n = ${c} × ${V/1000}`]]);},
+ ()=>{const n=pick([.02,.04,.05,.08,.1,.3]);return num(`Mg + 2HCl → MgCl₂ + H₂. What volume of H₂ forms from ${n} mol of HCl? (24 dm³ mol<sup>−1</sup>)`,n/2*24," dm³",[[n*24,"You missed the ratio: 2 HCl make 1 H₂."],[n*48,"You multiplied by 2. Divide by 2."],[n/2/24,"Gas volume = n × 24, not n ÷ 24."]],[["Ratio","2 HCl : 1 H₂"],["Moles",`n(H₂) = ${FR(n,"2")} = ${fmt(n/2)} mol`],["Formula","V = n × 24"],["Put in",`V = ${fmt(n/2)} × 24`]]);},
+ ()=>{const [f,k]=pick([["CO₂",3],["CH₄",5],["NH₃",4],["H₂O",3]]),n=pick([.1,.2,.25,.4,.5]);return num(`How many <b>atoms</b> are in ${n} mol of ${f}?`,n*k*L,"",[[n*L,"That counts molecules. Multiply by the atoms in each."],[n*L/k,"Multiply by the atoms per molecule, don't divide."],[n*k*L*10,"Slip of a power of ten."]],[["Formula","atoms = n × atoms in one molecule × L"],["Put in",`${n} × ${k} × 6.02 × 10<sup>23</sup>`]]);},
+ ()=>{const m=pick([5,10,20,25,40]);return num(`CaCO₃ → CaO + CO₂. What mass of CaO forms from ${m} g of CaCO₃? (M: CaCO₃ 100.1, CaO 56.1)`,m/100.1*56.1," g",[[m/56.1*100.1,"You swapped the two molar masses."],[m*44/100.1,"That is the mass of CO₂."],[m/100.1,"That is the moles. Multiply by 56.1."]],[["Moles",`n(CaCO₃) = ${FR(m,"100.1")} = ${fmt(m/100.1)} mol`],["Ratio","1 CaCO₃ : 1 CaO"],["Formula","m = n × M"],["Put in",`m = ${fmt(m/100.1)} × 56.1`]]);}],
+[AE]:[
+ ()=>{const r=pick([["hydrogen","CH₄ + H₂O → 3H₂ + CO",600/34,"3 × 2 = 6 useful out of 34",[[200/34,"You forgot the 3 in front of H₂."],[2800/34,"That is the CO, the waste."],[600/28,"Divide by all the products, not just CO."]]],["calcium oxide","CaCO₃ → CaO + CO₂",5610/100.1,"56.1 useful out of 100.1",[[4400/100.1,"That is the CO₂, the waste."],[4400/56.1,"Useful goes on top, total on the bottom."],[100,"Only true when there is one product."]]],["copper(II) nitrate","Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag",18750/403.3,"187.5 useful out of 403.3",[[21580/403.3,"That is the silver, the waste."],[18750/295.4,"You forgot the 2 in front of Ag."],[18750/215.8,"Divide by all the products, not just the silver."]]]]);return num(`What is the atom economy for making <b>${r[0]}</b>? ${r[1]}`,r[2],"%",r[4],[["Formula","atom economy = "+FR("mass of useful product","mass of all products")+" × 100"],["Masses",r[3]],["Put in",FR(...r[3].match(/([\d.]+) useful out of ([\d.]+)/).slice(1))+" × 100"]]);},
+ ()=>{const T=pick([12.5,20,25,40,50]),p=pick([45,55,60,65,70,75,80,85]),a=+(T*p/100).toFixed(2);return num(`The theoretical yield is ${T} g. You collect ${a} g. What is the percentage yield?`,a/T*100,"%",[[T/a*100,"Upside down. A yield can't be above 100%."],[(T-a)/T*100,"That is the percentage lost."],[a/(a+T)*100,"Divide by the theoretical yield only."]],[["Formula","% yield = "+FR("actual","theoretical")+" × 100"],["Put in",FR(a,T)+" × 100"]]);},
+ ()=>txt("Which type of reaction always has 100% atom economy?","addition",[["substitution","It makes a second product, such as HCl."],["cracking","It makes more than one product."],["neutralisation","It makes water as well as the salt."]],"One product means no waste atoms."),
+ ()=>txt("You spill some product while filtering. What happens?","Yield falls, atom economy stays the same",[["Atom economy falls, yield stays the same","Economy = Equation. The equation has not changed."],["Both fall","The equation has not changed, so atom economy can't."],["Neither changes","You have less product, so yield falls."]],"Economy = Equation. Yield = You.")],
+[BAL]:[
+ ()=>{const n=pick([3,4,5,6,7,8]),a=(3*n+1)/2;return {...num(`How many O₂ balance the complete combustion of one C<sub>${n}</sub>H<sub>${2*n+2}</sub>?`,a,"",[[3*n+1,"That is O atoms. Each O₂ holds two."],[n,"That only covers the CO₂."],[n+1,"That is the number of H₂O."]],[["Carbon",`${n} C, so ${n}CO₂ (${2*n} O atoms)`],["Hydrogen",`${2*n+2} H, so ${n+1}H₂O (${n+1} O atoms)`],["Oxygen",`${2*n} + ${n+1} = ${3*n+1} O atoms`],["Put in",FR(3*n+1,"2")]]),...(()=>{const w=[[3*n+1,"That is O atoms. Each O₂ holds two."],[n,"That only covers the CO₂."],[n+1,"That is the number of H₂O."]];return {a:String(a),w:w.map(x=>[String(x[0]),x[1]])};})()};},
+ ()=>{const [q,a,w,s]=pick([["4Al + <b>?</b>O₂ → 2Al₂O₃","3",["2","4","6"],"6 O on the right, so 3 O₂"],["N₂ + <b>?</b>H₂ → 2NH₃","3",["2","1","6"],"6 H on the right, so 3 H₂"],["Fe₂O₃ + <b>?</b>CO → 2Fe + 3CO₂","3",["1","2","6"],"3 C on the right, so 3 CO"],["P₄ + <b>?</b>O₂ → P₄O₁₀","5",["10","4","2"],"10 O on the right, so 5 O₂"],["2Na + <b>?</b>H₂O → 2NaOH + H₂","2",["1","4","3"],"4 H on the right, so 2 H₂O"]]);return txt(`What number replaces the question mark? ${q}`,a,w.map(x=>[x,"Count the atoms on each side again."]),s);},
+ ()=>txt("What is the ionic equation when AgNO₃(aq) is added to NaCl(aq)?","Ag⁺(aq) + Cl⁻(aq) → AgCl(s)",[["Na⁺(aq) + NO₃⁻(aq) → NaNO₃(aq)","Those are the spectator ions."],["Ag⁺(aq) + Cl⁻(aq) → AgCl(aq)","Silver chloride is a white solid."],["AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq)","That is the full equation, not the ionic one."]],"Cancel Na⁺ and NO₃⁻: they don't change."),
+ ()=>txt("What is the ionic equation for an acid reacting with a carbonate?","CO₃²⁻ + 2H⁺ → CO₂ + H₂O",[["CO₃²⁻ + H⁺ → CO₂ + H₂O","The charges don't balance: you need 2H⁺."],["H⁺ + OH⁻ → H₂O","That is acid + alkali."],["CO₃²⁻ + 2H⁺ → CO₂ + H₂","Count the oxygen: water forms."]],"Check atoms, then charge: 2− and 2+ cancel.")],
+[PPM]:[
+ ()=>{const p=pick([12,25,40,60,150,220]),k=pick([2,5,.5,10]);return num(`What mass of solute is in ${k} kg of a ${p} ppm solution?`,p*k/1000," g",[[p*k,"You divided by 1000. ppm needs a million."],[p*k/1e6,"That is in kg. The answer is in g."],[p*k/100,"Slip of a power of ten."]],[["Formula","mass of solute = "+FR("ppm × mass of solution","10<sup>6</sup>")],["Convert",`${k} kg = ${k*1000} g`],["Put in",FR(`${p} × ${k*1000}`,"1 000 000")]]);},
+ ()=>{const k=pick([2,4,5,8]),p=pick([3,15,30,45,70]);return num(`${p*k} mg of a pollutant is found in ${k} kg of water. What is the concentration?`,p," ppm",[[p*k*k,"Divide by the kg, don't multiply."],[1/p,"Upside down: mg ÷ kg."],[p*1000,"mg per kg is already ppm. No ×1000."]],[["Formula","ppm = "+FR("mg of solute","kg of solution")],["Put in",FR(p*k,k)]]);},
+ ()=>{const p=pick([300,415,420,500]),V=pick([1,2,5,10]);return num(`Air has ${p} ppm of CO₂ by volume. What volume of CO₂ is in ${V} m³ of air? (1 m³ = 1000 dm³)`,p*V/1000," dm³",[[p*V,"You divided by 1000, not a million."],[p*V/1e6,"That is in m³. The answer is in dm³."],[p*V/100,"Slip of a power of ten."]],[["Formula","volume of CO₂ = "+FR("ppm × volume of air","10<sup>6</sup>")],["Convert",`${V} m³ = ${V*1000} dm³`],["Put in",FR(`${p} × ${V*1000}`,"1 000 000")]]);}],
+[EF]:[
+ ()=>{const f=pick(CHO),p=pc(f).map(x=>x.toFixed(1)),o=CHO.filter(x=>x!==f).sort(()=>Math.random()-.5).slice(0,3);return txt(`A compound is ${p[0]}% C, ${p[1]}% H and ${p[2]}% O by mass. What is its empirical formula?`,cho(f),o.map(x=>[cho(x),`That would be ${pc(x)[0].toFixed(1)}% carbon.`]),[["Moles",`C ${FR(p[0],"12")} = ${fmt(p[0]/12)} &nbsp; H ${FR(p[1],"1")} = ${fmt(+p[1])} &nbsp; O ${FR(p[2],"16")} = ${fmt(p[2]/16)}`],["Ratio",`÷ the smallest gives ${f.join(" : ")}`]]);},
+ ()=>{const [e,c,h,o]=pick([["CH₂",1,2,0],["CH₂O",1,2,1],["CH",1,1,0],["C₂H₄O",2,4,1]]),k=pick([3,4,5,6]),m=12*c+h+16*o,f=z=>`C${sb(c*z)}H${sb(h*z)}${o?"O"+sb(o*z):""}`;return txt(`Empirical formula ${e}, M<sub>r</sub> = ${m*k}. What is the molecular formula?`,f(k),[[f(k-1),`That has M<sub>r</sub> ${m*(k-1)}.`],[f(k+1),`That has M<sub>r</sub> ${m*(k+1)}.`],[f(1),"That is still the empirical formula."]],[["Formula","multiplier = "+FR("Mᵣ","empirical mass")],["Put in",FR(m*k,m)+" = "+k],["Multiply up",`every atom in ${e} × ${k}`]]);},
+ ()=>{const [s,M]=pick([["CuSO₄",159.6],["MgSO₄",120.4],["Na₂CO₃",106]]),x=pick([2,3,5,7,10]),w=z=>18*z/(M+18*z)*100;return txt(`${s}·xH₂O is ${w(x).toFixed(1)}% water by mass. (M of ${s} = ${M}) What is x?`,String(x),[x-1,x+1,x+3].map(z=>[String(z),`That would be ${w(z).toFixed(1)}% water.`]),[["Moles of water",FR(w(x).toFixed(1),"18")+" = "+fmt(w(x)/18)],["Moles of salt",FR((100-w(x)).toFixed(1),M)+" = "+fmt((100-w(x))/M)],["Ratio","x = "+FR(fmt(w(x)/18),fmt((100-w(x))/M))]]);}],
+[PV]:[
+ ()=>{const p=pick([98,100,101,110,120]),V=pick([.5,1.2,1.79,2.5]),t=pick([20,25,50,100,127]),T=t+273,n=p*V/(8.31*T);return num(`A gas fills ${V} dm³ at ${p} kPa and ${t} °C. How many moles is it? (R = 8.31)`,n," mol",[[p*V/(8.31*t),"You left T in °C. Add 273."],[n*1000,"You left V in dm³. Divide by 1000."],[n/1000,"You left p in kPa. Multiply by 1000."]],[["Formula","pV = nRT, so n = "+FR("pV","RT")],["Convert",`p = ${p*1000} Pa &nbsp; V = ${+(V/1000).toFixed(5)} m³ &nbsp; T = ${t} + 273 = ${T} K`],["Put in","n = "+FR(`${p*1000} × ${+(V/1000).toFixed(5)}`,`8.31 × ${T}`)]]);},
+ ()=>{const v=pick([25,62,150,250,480]);return num(`What is ${v} cm³ in m³?`,v*1e-6," m³",[[v*1e-3,"That is dm³."],[v*1e6,"A m³ is bigger than a cm³, so the number gets smaller."],[v*1e-4,"cm³ to m³ is ÷ 1 000 000."]],[["Formula","m³ = "+FR("cm³","1 000 000")],["Put in",FR(v,"1 000 000")]]);},
+ ()=>{const M=pick([46,58,72,78]),t=pick([80,100,120]),T=t+273,V=pick([62,75,90,120]),m=+(M*101000*V*1e-6/(8.31*T)).toFixed(3),n=101000*V*1e-6/(8.31*T);return num(`${m} g of a liquid gives ${V} cm³ of vapour at 101 kPa and ${t} °C. What is its M<sub>r</sub>? (R = 8.31)`,m/n,"",[[m/n*t/T,"You left T in °C. Add 273."],[m*n*1e4,"M<sub>r</sub> = mass ÷ moles, not mass × moles."],[m/n*1000,"Slip of 1000 in a unit change."]],[["Formula","n = "+FR("pV","RT")],["Convert",`p = 101000 Pa &nbsp; V = ${fmt(V*1e-6)} m³ &nbsp; T = ${T} K`],["Put in","n = "+FR(`101000 × ${fmt(V*1e-6)}`,`8.31 × ${T}`)+` = ${fmt(n)} mol`],["Formula","Mᵣ = "+FR("mass","n")],["Put in","Mᵣ = "+FR(m,fmt(n))]]);},
+ ()=>txt("A C₅H₁₀ compound leaves acidified KMnO₄ purple. What is it?","a cycloalkane",[["an alkene","An alkene would turn it colourless."],["an alkane","An alkane with 5 carbons is C₅H₁₂."],["an alcohol","There is no oxygen in C₅H₁₀."]],"No colour change means no C=C, so C<sub>n</sub>H<sub>2n</sub> must be a ring.")],
+[BOND]:[
+ ()=>{const s=pick(SHAPES),o=Object.keys(NEED).filter(x=>x!==s[2]).sort(()=>Math.random()-.5).slice(0,3);return txt(`What is the bond angle in ${s[0]}?`,s[2],o.map(x=>[x,`That needs ${NEED[x]}.`]),`${s[0]} has ${NEED[s[2]]}, so ${s[1]}`);},
+ ()=>{const s=pick(SHAPES),o=["linear","trigonal planar","tetrahedral","trigonal pyramidal","bent"].filter(x=>x!==s[1]).sort(()=>Math.random()-.5).slice(0,3),need=x=>NEED[SHAPES.find(z=>z[1]===x)[2]];return txt(`What is the shape of ${s[0]}?`,s[1],o.map(x=>[x,`That needs ${need(x)}.`]),`${s[0]} has ${NEED[s[2]]}`);},
+ ()=>{const s=pick(SHAPES);return txt(`How many lone pairs are on the central atom of ${s[0]}?`,String(s[3]),[0,1,2,3].filter(x=>x!==s[3]).map(x=>[String(x),"Outer electrons left after bonding ÷ 2."]),`${s[0]} has ${NEED[s[2]]}`);},
+ ()=>txt("Which reason earns the mark for a bond angle?","Electron pairs repel to positions of minimum repulsion",[["Bonds repel each other","Say electron pairs, not bonds."],["Atoms push apart","It is the electron pairs that repel."],["Lone pairs attract bonding pairs","Lone pairs repel, and repel most."]],"Learn that sentence word for word.")]};
+
+const TOPIC_NAME="WCH11 Topic 1",TOPIC_NO=1;
+
+const TOTAL=PAPER.reduce((s,q)=>s+q.marks,0);
+
+/* ---------- sketches ---------- */
+function sketch(kind){
+  const ie=kind==="ie",d=ie?[["Li",520],["Be",900],["B",801],["C",1086],["N",1402],["O",1314],["F",1681],["Ne",2081]]:[["70",9],["72",6],["74",1]];
+  const W=420,H=240,top=ie?2200:10,X=i=>60+i*(ie?48:120),Y=v=>200-v/top*170;
+  let s=`<svg class="sk" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><line x1="40" y1="200" x2="410" y2="200" stroke="#8a94a6"/><line x1="40" y1="200" x2="40" y2="20" stroke="#8a94a6"/>
+  <text x="46" y="16" font-size="12" fill="#5d6678">${ie?"1st ionisation energy / kJ per mol":"relative abundance"}</text><text x="340" y="232" font-size="12" fill="#5d6678">${ie?"element":"m/z"}</text>`;
+  if(ie)s+=`<polyline fill="none" stroke="#0f8b8d" stroke-width="2.5" points="${d.map((p,i)=>X(i)+","+Y(p[1])).join(" ")}"/>`;
+  d.forEach((p,i)=>{s+=ie?`<circle cx="${X(i)}" cy="${Y(p[1])}" r="4" fill="#14213d"/>`:`<line x1="${X(i)}" y1="200" x2="${X(i)}" y2="${Y(p[1])}" stroke="#0f8b8d" stroke-width="5"/>`;
+    s+=`<text x="${X(i)-8}" y="218" font-size="13" fill="#14213d">${p[0]}</text><text x="${X(i)-12}" y="${Y(p[1])-8}" font-size="11" fill="#5d6678">${p[1]}</text>`;});
+  return s+"</svg>";
+}
+
+/* ---------- state ---------- */
+const KEY="wch11_topic1_v1";
+let S={name:"",started:false,done:false,cur:0,q:PAPER.map(()=>({phase:"attempt",hints:0,step:0,checks:{},finished:false}))};
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&o.q&&o.q.length===PAPER.length)S=o;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ---------- voice ---------- */
+const synth=window.speechSynthesis||null;let voice=null;
+function pickVoice(){if(!synth)return;const v=synth.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice;}
+function speakable(html){
+  const d=document.createElement("div");d.innerHTML=html;
+  d.querySelectorAll(".fr").forEach(e=>{const s=e.children;e.replaceWith(" "+s[0].textContent+" over "+s[1].textContent+" ");});
+  d.querySelectorAll(".rt").forEach(e=>{e.replaceWith(" "+e.textContent+" ");});
+  d.querySelectorAll("sup").forEach(e=>{const t=e.textContent.trim();e.replaceWith(/[+−]/.test(t)?" "+t.replace("+"," plus ").replace("−"," minus ")+" ":t==="2"?" squared ":t==="3"?" cubed ":" to the power "+t+" ");});
+  d.querySelectorAll(".mks").forEach(e=>e.replaceWith(" for "+e.textContent.replace(/[()]/g,"")+" marks. "));
+  let t=d.textContent;
+  const map=[[/WMA11\/01 · /g,""],[/ · Q(\d+) · /g," question $1, "],[/marksOpen/g,"marks. Open"],[/√/g," root "],[/∛/g," cube root of "],[/²/g," squared "],[/³/g," cubed "],[/⁴/g," to the fourth "],[/⁵/g," to the fifth "],[/−/g," minus "],[/×/g," times "],[/÷/g," divided by "],[/≥/g," greater than or equal to "],[/≤/g," less than or equal to "],[/>/g," greater than "],[/</g," less than "],[/≠/g," not equal to "],[/⇒/g,", so "],[/→/g," becomes "],[/θ/g," theta "],[/½/g," a half "],[/¼/g," a quarter "],[/¾/g," three quarters "],[/°/g," degrees "],[/±/g," plus or minus "],[/\+/g," plus "],[/=/g," equals "],[/∫/g," integral of "],[/″/g," double dash "],[/′/g," dash "],[/₁/g," 1 "],[/₂/g," 2 "],[/π/g," pi "],[/\(a\)/g,"part a."],[/\(b\)/g,"part b."],[/\(c\)/g,"part c."],[/\bf\(/g,"f of ("],[/\s+/g," "]];
+  for(const [a,b] of map)t=t.replace(a,b);
+  return t.trim();
+}
+function say(html){if(!synth||!document.getElementById("voiceOn").checked)return;synth.cancel();const u=new SpeechSynthesisUtterance(speakable(html));u.rate=+document.getElementById("rate").value;if(voice)u.voice=voice;u.lang=voice?voice.lang:"en-GB";synth.speak(u);}
+document.getElementById("stopBtn").onclick=()=>synth&&synth.cancel();
+
+/* ---------- helpers ---------- */
+const $m=document.getElementById("main"),$n=document.getElementById("nav");
+const checkIdx=i=>PAPER[i].steps.map((s,j)=>s.c?j:-1).filter(j=>j>=0);
+function solved(i,idx){const ch=S.q[i].checks[idx];return !!(ch&&ch.tried.some(k=>PAPER[i].steps[idx].c.o[k][1]));}
+function firstRight(i,idx){const ch=S.q[i].checks[idx];return !!(ch&&ch.tried.length&&PAPER[i].steps[idx].c.o[ch.tried[0]][1]);}
+function qScore(i){const ids=checkIdx(i);return [ids.filter(j=>firstRight(i,j)).length,ids.length];}
+
+/* ---------- rendering ---------- */
+function renderNav(){
+  let h=`<h4>Topic 1 questions</h4>`;
+  PAPER.forEach((q,i)=>{const st=S.q[i];const cls=st.finished?"done":st.phase!=="attempt"?"part":"";const [a,b]=qScore(i);
+    if(i===0||PAPER[i-1].group!==q.group)h+=`<h4>${q.group}</h4>`;
+    h+=`<button class="${S.started&&!S.done&&S.cur===i?"cur":""}" data-i="${i}"><span class="dot ${cls}"></span>${q.n} <small>${q.topic}</small><span class="mk">${st.finished?a+"/"+b:""}</span></button>`;});
+  h+=`<button data-i="res" class="${S.done?"cur":""}" style="margin-top:8px;font-weight:600">Concept report</button>`;
+  $n.innerHTML=h;
+  $n.querySelectorAll("button").forEach(b=>b.onclick=()=>{S.started=true;if(b.dataset.i==="res")S.done=true;else{S.done=false;S.cur=+b.dataset.i;}save();render();});
+}
+function render(){synth&&synth.cancel();renderNav();drawTabs();if(VIEW){drawView();return;}if(!S.started)renderStart();else if(S.done)renderResults();else{renderQ();window.scrollTo(0,0);}}
+
+function renderStart(){
+  const n=PAPER.reduce((s,q,i)=>s+checkIdx(i).length,0);
+  $m.innerHTML=`<div class="card"><h1>Topic 1 · Formulae, Equations and Amount of Substance</h1>
+  <p><b>Every past-paper question of Topic 1</b> from your Study Guide (${TOTAL} marks), grouped by concept, with <b>${n} checks</b>. Page numbers are for the PDF <b>WCH11_Unit1_Study_Guide_and_Solved_Past_Papers</b> from Sir Wasi's study pack (127 pages; ask on WhatsApp for a copy). Keep it open next to this page.</p>
+  <ol><li><b>Read the concept notes</b>, then try the question in your guide. Take a hint if you need one.</li>
+  <li><b>Walk through the answer</b> step by step, read aloud. Each "1 mark" badge is a mark in the official mark scheme.</li>
+  <li><b>Answer the checks.</b> You can't move on until each one is right. Your first try is what counts in the report.</li></ol>
+  <p>Then use the <b>Quiz maker</b> for fresh questions, and <b>My progress</b> to see each day. Everything saves in this browser, so always use the same phone or laptop.</p>
+  <h3>Your name</h3><input type="text" id="nm" placeholder="your name" value="${S.name.replace(/[<>&"]/g,"")}">
+  <div class="btns"><button class="b pri" id="go">Start</button></div>
+  <p class="note" style="margin-top:18px">Questions are Pearson Edexcel WCH11/01 past-paper items (© Pearson), read from the paper. Explanations follow the official mark scheme. Not produced or endorsed by Pearson. Prepared by The Classes.</p></div>`;
+  document.getElementById("go").onclick=()=>{S.name=document.getElementById("nm").value.trim();S.started=true;S.cur=0;save();render();};
+}
+
+function renderQ(){
+  const i=S.cur,q=PAPER[i],st=S.q[i];
+  let h=`${CONCEPT(i)}<div class="card"><div class="qhead"><h2>Question ${q.n}</h2><span class="tag">${q.topic}</span><span class="tag m">${q.marks} marks</span></div>
+  <div class="qtext">${q.q}</div>`;
+  for(let k=0;k<st.hints;k++)h+=`<div class="hint"><b>Hint ${k+1}:</b> ${q.hints[k]}</div>`;
+  if(st.phase==="attempt"){
+    h+=`<div class="btns"><button class="b" id="read">Read aloud</button>
+    ${st.hints<q.hints.length?`<button class="b" id="hint">Show hint ${st.hints+1} of ${q.hints.length}</button>`:""}
+    <button class="b pri" id="walk">Start the walkthrough</button></div>
+    <p class="note">Try it on paper first, even part of it. You'll learn more from the walkthrough if you've had a go.</p>`;
+  }
+  h+=`</div>`;
+  if(st.phase!=="attempt")h+=`<div class="card"><h3 style="margin-top:0">Walkthrough</h3><div id="steps"></div><div class="btns" id="stepBtns"></div></div>`;
+  $m.innerHTML=h;
+  const on=(id,fn)=>{const e=document.getElementById(id);if(e)e.onclick=fn;};
+  on("read",()=>say(q.q));
+  on("hint",()=>{st.hints++;save();renderQ();say(q.hints[st.hints-1]);});
+  on("walk",()=>{st.phase="walk";st.step=0;save();renderQ();advance(true);});
+  if(st.phase!=="attempt")drawSteps(false);
+  mountPlay(q.group);
+}
+
+function stepHTML(s,idx,i){
+  if(s.svg)return `<div>${sketch(s.svg)}</div>`;
+  if(s.tip)return `<div class="step tip"><span class="code">TIP</span><div class="txt">${s.tip}</div></div>`;
+  if(s.c){const ch=S.q[i].checks[idx]||{tried:[]};
+    let h=`<div class="check" data-idx="${idx}"><div class="ck">Concept: ${s.c.k}</div><div class="cq">${s.c.q}</div>`;
+    s.c.o.forEach((o,k)=>{const t=ch.tried.includes(k);h+=`<button class="opt ${t?(o[1]?"ok":"no"):""}" data-k="${k}">${o[0]}</button>`;});
+    const lastK=ch.tried[ch.tried.length-1];
+    if(lastK!==undefined){const o=s.c.o[lastK];h+=`<div class="fb ${o[1]?"ok":"no"}">${o[1]?"&#10003; ":"&#10007; "}${o[2]}${o[1]?"":" Try again."}</div>`;}
+    return h+`</div>`;}
+  if(s.cmp)return cmpHTML(s.cmp);
+  return `<div class="step">${s.l?`<div class="lb">${s.l}</div>`:""}<div class="txt">${s.t}</div>${s.m?`<span class="code">${s.m}</span>`:""}</div>`;
+}
+function drawSteps(speakLast){
+  const i=S.cur,q=PAPER[i],st=S.q[i],box=document.getElementById("steps");
+  let h="";for(let k=0;k<st.step;k++)h+=stepHTML(q.steps[k],k,i);box.innerHTML=h;
+  box.querySelectorAll(".check").forEach(c=>{const idx=+c.dataset.idx;c.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(solved(i,idx))return;const ch=st.checks[idx]||(st.checks[idx]={tried:[]});const k=+b.dataset.k;
+    if(!ch.tried.includes(k))ch.tried.push(k);else{ch.tried.splice(ch.tried.indexOf(k),1);ch.tried.push(k);}
+    save();drawSteps(false);const o=q.steps[idx].c.o[k];say((o[1]?"Correct. ":"Not quite. ")+o[2]);});});
+  const blocked=st.step>0&&q.steps[st.step-1].c&&!solved(i,st.step-1);
+  const btns=document.getElementById("stepBtns");
+  if(st.step<q.steps.length){btns.innerHTML=`<button class="b pri" id="next" ${blocked?"disabled":""}>${blocked?"Answer the concept check to continue":"Next step"}</button><button class="b" id="again">Repeat aloud</button>`;}
+  else if(blocked){btns.innerHTML=`<span class="note">Answer the concept check to finish this question.</span>`;}
+  else{if(!st.finished){st.finished=true;save();renderNav();drawTabs();}const [a,b]=qScore(i);
+    btns.innerHTML=`<div class="qdone"><b>Question ${q.n} complete.</b> Concept checks right first time: ${a} of ${b}. Compare your paper with the official mark scheme for question ${q.n}.</div>
+    <button class="b navy" id="nextq">${i<PAPER.length-1?"Next question":"See my concept report"}</button><button class="b" id="again">Repeat aloud</button>`;}
+  const on=(id,fn)=>{const e=document.getElementById(id);if(e)e.onclick=fn;};
+  on("next",()=>advance(true));
+  on("again",()=>{const s=q.steps[st.step-1];if(s)say(s.t||s.tip||(s.c&&s.c.q)||"");});
+  on("nextq",()=>{if(i<PAPER.length-1)S.cur=i+1;else S.done=true;save();render();});
+  if(speakLast&&st.step>0){const s=q.steps[st.step-1];say(s.t||s.tip||(s.c&&s.c.q)||"");
+    const el=box.lastElementChild;if(el){el.classList.add("new");el.scrollIntoView({behavior:"smooth",block:"center"});}}
+}
+function advance(sp){const st=S.q[S.cur],q=PAPER[S.cur];if(st.step<q.steps.length)st.step++;
+  while(st.step<q.steps.length&&q.steps[st.step-1].svg)st.step++;save();drawSteps(sp);}
+
+function renderResults(){
+  const con={};
+  PAPER.forEach((q,i)=>checkIdx(i).forEach(j=>{const k=q.steps[j].c.k;const c=con[k]||(con[k]={n:0,first:0,tried:0,qs:new Set()});
+    if(S.q[i].checks[j]&&S.q[i].checks[j].tried.length){c.tried++;c.qs.add(q.n);if(firstRight(i,j))c.first++;}c.n++;}));
+  const list=Object.entries(con).filter(([k,c])=>c.tried>0);
+  const weak=list.filter(([k,c])=>c.first<c.tried).sort((a,b)=>(a[1].first/a[1].tried)-(b[1].first/b[1].tried));
+  const strong=list.filter(([k,c])=>c.first===c.tried);
+  const tot=list.reduce((s,[k,c])=>s+c.tried,0),right=list.reduce((s,[k,c])=>s+c.first,0);
+  const finished=S.q.filter(x=>x.finished).length;
+  let h=`<div class="card"><h1>Concept report${S.name?" for "+S.name.replace(/[<>&]/g,""):""}</h1>
+  <div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-end;margin:12px 0 6px">
+   <div><div class="big">${right}/${tot}</div><div class="note">concept checks right first time</div></div>
+   <div><div class="big" style="font-size:30px">${finished}/${PAPER.length}</div><div class="note">questions walked through</div></div>
+   <div><div class="big" style="font-size:30px">${S.q.reduce((s,x)=>s+x.hints,0)}</div><div class="note">hints used</div></div></div>
+  <h3>Revisit these concepts</h3>`;
+  if(!list.length)h+=`<p>No concept checks answered yet.</p>`;
+  else if(!weak.length)h+=`<p>Every concept you met was right first time. Reread the TIP boxes once more before tomorrow.</p>`;
+  else{h+=`<table><tr><th>Concept</th><th>Right first time</th><th>Seen in</th></tr>`;
+    weak.forEach(([k,c])=>h+=`<tr><td><b>${k}</b></td><td><span class="pill ${c.first?"a":"r"}">${c.first}/${c.tried}</span></td><td>Q${[...c.qs].join(", Q")}</td></tr>`);h+=`</table>`;}
+  h+=`<h3>Secure</h3>${strong.length?`<p>${strong.map(([k])=>k).join(" · ")}</p>`:`<p class="note">None yet.</p>`}`;
+  h+=`<h3>By question</h3><table><tr><th>Q</th><th>Source</th><th>Topic</th><th>Checks right first time</th><th>Hints</th></tr>`;
+  PAPER.forEach((q,i)=>{const [a,b]=qScore(i);const st=S.q[i];h+=`<tr><td>${q.n}</td><td>${q.src}</td><td>${q.topic}</td><td>${st.finished?`<span class="pill ${a===b?"g":a>=b/2?"a":"r"}">${a}/${b}</span>`:`<span class="note">not done</span>`}</td><td>${st.hints}</td></tr>`;});
+  h+=`</table><div class="btns"><button class="b pri" id="wa">Send report to Sir on WhatsApp</button><button class="b" id="cp">Copy summary</button><button class="b" id="rs">Reset everything</button></div><p class="note" id="cpm"></p></div>`;
+  $m.innerHTML=h;
+  const summary=`WCH11 Topic 1 walkthrough${S.name?" ("+S.name+")":""}: ${finished}/${PAPER.length} questions, concept checks right first time ${right}/${tot}.`+
+    (weak.length?`\nRevisit: ${weak.map(([k,c])=>`${k} (${c.first}/${c.tried})`).join(", ")}`:"\nNo weak concepts.");
+  document.getElementById("wa").onclick=()=>window.open("https://wa.me/923363861205?text="+encodeURIComponent(summary),"_blank");
+  document.getElementById("cp").onclick=()=>{const ok=()=>document.getElementById("cpm").textContent="Copied.";
+    if(navigator.clipboard)navigator.clipboard.writeText(summary).then(ok,()=>{document.getElementById("cpm").textContent=summary;});else document.getElementById("cpm").textContent=summary;};
+  document.getElementById("rs").onclick=()=>{const b=document.getElementById("rs");if(b.dataset.sure){try{localStorage.removeItem(KEY);}catch(e){}location.reload();}else{b.dataset.sure=1;b.textContent="Click again to erase all progress";}};
+  say(weak.length?`You got ${right} of ${tot} concept checks right first time. Revisit ${weak.slice(0,3).map(([k])=>k).join(", ")}.`:`You got ${right} of ${tot} concept checks right first time.`);
+}
+/* Student layer shared by every topic page: tabs, concept extras, quiz maker, daily progress.
+   Needs from the topic files: TRICKS, FLIPS, VIZ, GEN (keyed by concept) and TOPIC_NAME. */
+const SIR="923363861205"; // results open in WhatsApp addressed to this number
+const CALM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const LOGKEY=KEY+"_quiz";
+let VIEW="",QUIZ=null,LOG=[];
+try{const o=JSON.parse(localStorage.getItem(LOGKEY));if(Array.isArray(o))LOG=o;}catch(e){}
+const saveLog=()=>{try{localStorage.setItem(LOGKEY,JSON.stringify(LOG));}catch(e){}};
+const NAMES=Object.keys(GEN),byId=id=>document.getElementById(id);
+const clean=s=>String(s||"").replace(/[<>&"]/g,"");
+const pct=(r,t)=>t?Math.round(r/t*100):0;
+const tone=p=>p>=80?"g":p>=50?"a":"r";
+const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const dayName=k=>new Date(k+"T12:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+const wa=t=>`https://wa.me/${SIR}?text=${encodeURIComponent(t)}`;
+
+/* ---------- tabs ---------- */
+const TABS=document.createElement("div");TABS.className="tabs";document.querySelector("header").after(TABS);
+const links=document.createElement("div");links.className="topics";links.innerHTML="Topics "+[1,2,3,4,5].map(n=>n===TOPIC_NO?`<b>${n}</b>`:`<a href="WCH11_Topic${n}_Walkthrough.html">${n}</a>`).join("");document.querySelector("header .sp").after(links);
+function drawTabs(){
+  document.body.dataset.view=VIEW;const done=S.q.filter(x=>x.finished).length;
+  TABS.innerHTML=[["","Learn",`${done}/${PAPER.length}`],["quiz","Quiz maker",""],["prog","My progress",streak()?`${streak()} day streak`:""]].map(([v,n,x])=>`<button data-v="${v}" ${VIEW===v?'class="cur" aria-current="page"':""}>${n}${x?` <small>${x}</small>`:""}</button>`).join("");
+  TABS.querySelectorAll("button").forEach(b=>b.onclick=()=>{VIEW=b.dataset.v;render();window.scrollTo(0,0);});
+}
+function drawView(){VIEW==="quiz"?(QUIZ?quizQ():quizSetup()):progress();}
+
+/* ---------- concept card extras ---------- */
+const playTop=g=>`<div class="trick"><span>Memory trick</span><div>${TRICKS[g]}</div></div><div class="viz"></div>`;
+const playEnd=g=>`<h3>Flashcards: say the answer, then tap</h3><div class="flips">${FLIPS[g].map(([a,b])=>`<button class="flip" aria-label="Flashcard: ${a}"><span class="in"><span class="fa">${a}</span><span class="ba">${b}</span></span></button>`).join("")}</div>`;
+function mountPlay(g){const v=$m.querySelector(".viz");if(v)VIZ[g](v);$m.querySelectorAll(".flip").forEach(f=>f.onclick=()=>f.classList.toggle("on"));
+  const c=$n.querySelector(".cur");if(c&&innerWidth<=820)$n.scrollLeft=c.offsetLeft-60;}
+
+/* ---------- mark scheme comparison ---------- */
+const optList=l=>`<div class="olist">${l.map(([t,ok,why])=>`<div class="${ok?"ok":"no"}"><b>${ok?"Best answer":"0 marks"}</b><span>${t}${why?`<br><small>${why}</small>`:""}</span></div>`).join("")}</div>`;
+function cmpHTML(c){
+  if(c.list)return `<div class="cmp"><h3>Mark scheme: the best option, and the slip behind each wrong one</h3>${optList(c.list)}</div>`;
+  if(c.opts)return `<div class="cmp"><h3>Mark scheme: the best option, and the slip behind each wrong one</h3>${optList(c.opts.map((o,i)=>[`<b>${"ABCD"[i]}</b>&nbsp; ${o}`,"ABCD"[i]===c.ans,c.fb[i]]))}</div>`;
+  return `<div class="cmp"><h3>You are the examiner</h3><p>Three students answered this question. Decide the marks yourself, then tap to check.</p>${c.cards.map(([v,m,of,a,p],i)=>`<details class="ex ${v.toLowerCase()}"><summary><b>Student ${"ABC"[i]}</b><span class="exa">${a}</span><span class="tapme">Tap to see the marks (out of ${of})</span></summary><p class="verdict">${v} answer: ${m}/${of}</p><ul>${p.map(([k,w])=>`<li class="${k?"y":"n"}">${w}</li>`).join("")}</ul></details>`).join("")}</div>`;
+}
+
+/* ---------- quiz maker ---------- */
+function mastery(){ // last 20 answers per concept
+  const m={};NAMES.forEach(n=>m[n]=[]);
+  LOG.forEach(a=>Object.entries(a.by).forEach(([n,[r,t]])=>{if(m[n])for(let i=0;i<t;i++)m[n].push(i<r?1:0);}));
+  return Object.fromEntries(NAMES.map(n=>{const l=m[n].slice(-20);return [n,[l.reduce((a,b)=>a+b,0),l.length]];}));
+}
+const weakNames=()=>{const m=mastery();return NAMES.filter(n=>m[n][1]&&pct(...m[n])<80);};
+function FR(a,b){return `<span class="fr"><span>${a}</span><span>${b}</span></span>`;}
+function SET(rows){return `<div class="set">${rows.map(([l,t])=>`<div class="${l.startsWith("Answer")?"ans":""}"><b>${l}</b><span>${t}</span></div>`).join("")}</div>`;}
+function makeQ(concept,last){ // new numbers every time; retry until four clearly different options
+  for(let i=0;i<200;i++){const gi=Math.floor(Math.random()*GEN[concept].length);if(gi===last&&GEN[concept].length>1&&i<20)continue;
+    const x=GEN[concept][gi](),all=[x.a,...x.w.map(w=>w[0])];
+    if(new Set(all).size!==4)continue;
+    if(x.vals&&x.vals.slice(1).some(v=>Math.abs(v-x.vals[0])<=.04*Math.abs(x.vals[0])))continue;
+    return {...x,concept,gi,opts:[[x.a,1,""],...x.w.map(w=>[w[0],0,w[1]])].sort(()=>Math.random()-.5)};}
+  throw new Error("no valid question for "+concept);
+}
+function makeQuiz(concepts,n,type){
+  const last={};let bag=[];const qs=[];
+  while(qs.length<n){if(!bag.length)bag=concepts.slice().sort(()=>Math.random()-.5);const c=bag.pop(),q=makeQ(c,last[c]);last[c]=q.gi;qs.push(q);}
+  return {qs,i:0,type,start:Date.now(),ans:[]};
+}
+function quizSetup(pre){
+  const m=mastery(),weak=weakNames(),on=pre||NAMES;
+  $m.innerHTML=`<div class="card"><h1>Quiz maker</h1><p>Pick your concepts. The numbers change every time, so you can't memorise the answers.</p>
+  ${S.name?"":`<h3>Your name</h3><input type="text" id="qnm" placeholder="your name">`}
+  <h3>Concepts</h3><div class="chips">${NAMES.map((n,i)=>`<label><input type="checkbox" value="${i}" ${on.includes(n)?"checked":""}><span>${n}${m[n][1]?` <i class="pill ${tone(pct(...m[n]))}">${pct(...m[n])}%</i>`:""}</span></label>`).join("")}</div>
+  <div class="btns"><button class="b" id="qall">All</button><button class="b" id="qnone">None</button>${weak.length?`<button class="b" id="qweak">Only my weak ones (${weak.length})</button>`:""}</div>
+  <h3>How many questions?</h3><div class="chips one">${[5,10,15,20].map(n=>`<label><input type="radio" name="qn" value="${n}" ${n===10?"checked":""}><span>${n}</span></label>`).join("")}</div>
+  <h3>Answer style</h3><div class="chips one"><label><input type="radio" name="qt" value="" checked><span>Choose A to D</span></label><label><input type="radio" name="qt" value="1"><span>Type the number (harder)</span></label></div>
+  <div class="btns"><button class="b pri" id="qgo">Make my quiz</button></div><p class="note" id="qmsg" role="alert"></p></div>`;
+  const cs=[...$m.querySelectorAll(".chips:not(.one) input")],set=f=>cs.forEach(c=>c.checked=f(NAMES[+c.value]));
+  byId("qall").onclick=()=>set(()=>true);byId("qnone").onclick=()=>set(()=>false);if(weak.length)byId("qweak").onclick=()=>set(n=>weak.includes(n));
+  byId("qgo").onclick=()=>{const c=cs.filter(x=>x.checked).map(x=>NAMES[+x.value]);if(!c.length){byId("qmsg").textContent="Tick at least one concept.";return;}
+    if(byId("qnm")){S.name=byId("qnm").value.trim();save();}
+    QUIZ=makeQuiz(c,+$m.querySelector("[name=qn]:checked").value,!!$m.querySelector("[name=qt]:checked").value);quizQ();window.scrollTo(0,0);};
+}
+/* accepts 0.0012, 1.2e-3, 1.2 x 10^-3 and 1.2×10−3 */
+function readNum(s){s=s.replace(/[−–]/g,"-").replace(/[,\s]/g,"").replace(/[x×*]10\^?\(?([-+]?\d+)\)?$/i,"e$1");return s!==""&&isFinite(+s)?+s:NaN;}
+function quizQ(){
+  const Q=QUIZ,q=Q.qs[Q.i],typed=Q.type&&q.num!==undefined;
+  $m.innerHTML=`<div class="card qz"><div class="qhead"><h2>Question ${Q.i+1} of ${Q.qs.length}</h2><span class="tag">${q.concept}</span><button class="b quit" id="quit">Quit</button></div>
+  <div class="timerbar"><div style="width:${Q.i/Q.qs.length*100}%"></div></div><p class="qq">${q.q}</p>
+  ${typed?`<form id="tf"><input type="text" id="ta" autocomplete="off" aria-label="Your answer"> <b>${q.unit}</b> <button class="b pri">Check</button><p class="note" id="tm">3 significant figures. For powers of ten type 1.2e-3 or 1.2 x 10^-3.</p></form>`:q.opts.map((o,k)=>`<button class="opt" data-k="${k}"><b>${"ABCD"[k]}</b>&nbsp; ${o[0]}</button>`).join("")}
+  <div id="qf" aria-live="polite"></div></div>`;
+  const finish=(ok,why)=>{Q.ans.push(ok?1:0);
+    byId("qf").innerHTML=`<div class="fb ${ok?"ok":"no"} pop"><b>${ok?"Correct!":"Not this time."}</b> ${why||""}${Array.isArray(q.sol)?SET([...q.sol,["Answer",`<b>${q.a}</b>`]])+`<p class="note">In the exam, write every line. A slip at the end can still leave you the method marks.</p>`:SET([["Why",q.sol],["Answer",`<b>${q.a}</b>`]])}<details class="why"><summary>Why each option is right or wrong</summary>${optList(q.opts)}</details>${ok?"":`<div class="trick"><span>Memory trick</span><div>${TRICKS[q.concept]}</div></div>`}</div><div class="btns"><button class="b pri" id="qnx">${Q.i+1<Q.qs.length?"Next question":"See my result"}</button></div>`;
+    $m.querySelector(".timerbar div").style.width=(Q.i+1)/Q.qs.length*100+"%";
+    byId("qnx").onclick=()=>{Q.i++;Q.i<Q.qs.length?quizQ():quizEnd();window.scrollTo(0,0);};byId("qnx").focus({preventScroll:true});byId("qf").scrollIntoView({behavior:CALM?"auto":"smooth",block:"nearest"});};
+  if(typed){byId("tf").onsubmit=e=>{e.preventDefault();const v=readNum(byId("ta").value);if(isNaN(v)){byId("tm").textContent="Type a number, for example 0.0125 or 1.25e-2.";return;}
+    byId("ta").disabled=true;$m.querySelector("#tf button").disabled=true;finish(Math.abs(v-q.num)<=.01*Math.abs(q.num),`You typed ${clean(byId("ta").value)}.`);};byId("ta").focus({preventScroll:true});}
+  else $m.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const o=q.opts[+b.dataset.k];$m.querySelectorAll(".opt").forEach((x,k)=>{x.disabled=true;if(q.opts[k][1])x.classList.add("ok");});if(!o[1])b.classList.add("no");finish(!!o[1],o[2]);});
+  const quit=byId("quit");quit.onclick=()=>{if(quit.dataset.sure){QUIZ=null;quizSetup();}else{quit.dataset.sure=1;quit.textContent="Tap again to quit";}};
+}
+function quizEnd(){
+  const Q=QUIZ,by={};Q.qs.forEach((q,i)=>{const b=by[q.concept]||(by[q.concept]=[0,0]);b[0]+=Q.ans[i];b[1]++;});
+  const now=new Date(),a={d:dayKey(now),t:now.toTimeString().slice(0,5),r:Q.ans.reduce((x,y)=>x+y,0),n:Q.qs.length,by,min:Math.max(1,Math.round((Date.now()-Q.start)/60000)),typed:Q.type,sent:false};
+  LOG.push(a);saveLog();QUIZ=null;drawTabs();showResult(LOG.length-1);
+}
+const rows=by=>Object.entries(by).map(([n,[r,t]])=>`<div class="mrow"><span>${n}</span><div class="mbar"><div class="${tone(pct(r,t))}" style="--w:${pct(r,t)}%"></div></div><b>${r}/${t}</b></div>`).join("");
+function resultText(i){
+  const a=LOG[i],today=LOG.slice(0,i+1).filter(x=>x.d===a.d).length,weak=Object.entries(a.by).filter(([,[r,t]])=>pct(r,t)<80).map(([n])=>n);
+  return `${TOPIC_NAME} quiz: ${clean(S.name)||"Student"}\n${dayName(a.d)}, ${a.t}. Attempt ${today} today, ${i+1} in total\nScore: ${a.r}/${a.n} (${pct(a.r,a.n)}%) in ${a.min} min${a.typed?", typed answers":""}\n\n${Object.entries(a.by).map(([n,[r,t]])=>`- ${n}: ${r}/${t}`).join("\n")}\n\n${weak.length?"Needs work: "+weak.join(", "):"No weak concepts this time."}\n\n${daysText()}`;
+}
+function sendBtn(id,label,text,mark){return {html:`<a class="b pri send" id="${id}" href="${wa(text)}" target="_blank" rel="noopener">${label}</a>`,bind(){byId(id).addEventListener("click",()=>{mark.forEach(a=>a.sent=true);saveLog();setTimeout(()=>{const n=byId("sentmsg");if(n)n.textContent="WhatsApp opened. Press send there to finish.";},300);});}};}
+function showResult(i){
+  const a=LOG[i],p=pct(a.r,a.n),s=sendBtn("snd","Send result to Sir on WhatsApp",resultText(i),[a]),miss=Object.entries(a.by).filter(([,[r,t]])=>r<t).map(([n])=>n);
+  $m.innerHTML=`<div class="card"><h1>${p>=80?"Great work":p>=50?"Getting there":"Good practice"}${S.name?", "+clean(S.name):""}!</h1>
+  <div class="ring ${tone(p)}" style="--p:${p}"><b>${a.r}/${a.n}</b><small>${p}%</small></div><h3>By concept</h3>${rows(a.by)}
+  <div class="btns">${s.html}${miss.length?`<button class="b" id="again2">Practise what I missed</button>`:""}<button class="b" id="newq">New quiz</button></div><p class="note" id="sentmsg" role="status">Send every attempt, even the bad ones. That is how Sir knows what to teach next.</p></div>`;
+  s.bind();byId("newq").onclick=()=>quizSetup();if(miss.length)byId("again2").onclick=()=>quizSetup(miss);
+}
+
+/* ---------- day by day progress ---------- */
+function days(){const d={};LOG.forEach(a=>{const x=d[a.d]||(d[a.d]={r:0,n:0,k:0});x.r+=a.r;x.n+=a.n;x.k++;});return d;}
+function lastDays(n){return Array.from({length:n},(_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(n-1-i));return dayKey(d);});}
+function streak(){const d=days(),d0=new Date();d0.setHours(12,0,0,0);let n=0;if(!d[dayKey(d0)])d0.setDate(d0.getDate()-1);while(d[dayKey(d0)]){n++;d0.setDate(d0.getDate()-1);}return n;}
+function daysText(){const d=days(),l=lastDays(7).filter(k=>d[k]);return `Last 7 days (${l.length} of 7 practised):\n`+l.map(k=>`- ${dayName(k)}: ${d[k].r}/${d[k].n} (${pct(d[k].r,d[k].n)}%), ${d[k].k} quiz${d[k].k>1?"zes":""}`).join("\n");}
+function progress(){
+  const d=days(),l=lastDays(14),mx=Math.max(10,...l.map(k=>d[k]?d[k].n:0)),m=mastery(),un=LOG.filter(a=>!a.sent),done=S.q.filter(x=>x.finished).length;
+  if(!LOG.length){$m.innerHTML=`<div class="card"><h1>My progress</h1><p>No quizzes yet. Finish one and your chart starts here.</p><div class="btns"><button class="b pri" id="pq">Make a quiz</button></div></div>`;byId("pq").onclick=()=>{VIEW="quiz";render();};return;}
+  const seen=Object.fromEntries(NAMES.filter(n=>m[n][1]).map(n=>[n,m[n]])),weak=weakNames();
+  const text=`${TOPIC_NAME} progress: ${clean(S.name)||"Student"}\nStreak: ${streak()} day${streak()===1?"":"s"}. Walkthrough: ${done}/${PAPER.length} questions\n\n${daysText()}\n\nBy concept (last 20 answers):\n${Object.entries(seen).map(([n,[r,t]])=>`- ${n}: ${pct(r,t)}%`).join("\n")}\n\n${weak.length?"Needs work: "+weak.join(", "):"No weak concepts."}`;
+  const s=sendBtn("snd","Send progress to Sir on WhatsApp",text,un);
+  $m.innerHTML=`<div class="card"><h1>My progress</h1><div class="stats"><div><b>${streak()}</b>day streak</div><div><b>${LOG.length}</b>quizzes</div><div><b>${LOG.reduce((x,a)=>x+a.n,0)}</b>questions</div><div><b>${pct(LOG.reduce((x,a)=>x+a.r,0),LOG.reduce((x,a)=>x+a.n,0))}%</b>correct</div></div>
+  <h3>Last 14 days</h3><div class="days">${l.map(k=>{const x=d[k],p=x?pct(x.r,x.n):0;return `<div title="${dayName(k)}: ${x?`${x.r}/${x.n}`:"no quiz"}"><small>${x?p+"%":""}</small><i class="${x?tone(p):"z"}" style="--h:${x?Math.max(6,x.n/mx*100):2}%"></i><small>${+k.slice(8)}</small></div>`;}).join("")}</div><p class="note">Taller bar = more questions. Green 80% or more, amber 50% or more, red below 50%.</p>
+  <h3>Concept strength (last 20 answers)</h3>${rows(seen)}
+  <div class="btns">${s.html}${weak.length?`<button class="b" id="pw">Practise weak concepts</button>`:""}</div><p class="note" id="sentmsg" role="status">${un.length?`${un.length} result${un.length>1?"s":""} not sent to Sir yet.`:""}</p>
+  <h3>Every attempt</h3><table><tr><th>Day</th><th>Time</th><th>Score</th><th>Sent</th></tr>${LOG.map(a=>`<tr><td>${dayName(a.d)}</td><td>${a.t}</td><td><span class="pill ${tone(pct(a.r,a.n))}">${a.r}/${a.n}</span></td><td>${a.sent?"Yes":"No"}</td></tr>`).reverse().slice(0,30).join("")}</table></div>`;
+  s.bind();if(weak.length)byId("pw").onclick=()=>{VIEW="quiz";QUIZ=null;render();quizSetup(weak);};
+}
+render();
+
+</script>
+</body>
+</html>

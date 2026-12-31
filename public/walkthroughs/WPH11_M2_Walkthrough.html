@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WPH11 Unit 1 Past-Paper Walkthrough | The Classes</title>
+<style>
+:root{--navy:#14213d;--teal:#0f8b8d;--teal2:#e3f4f4;--amber:#f4a259;--amb2:#fdf1e4;--red:#c0392b;--red2:#fbeaea;--green:#2e8b57;--green2:#e7f5ec;--ink:#1d2433;--mute:#5d6678;--line:#dde2ea;--bg:#f5f7fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.55}
+header{background:var(--navy);color:#fff;padding:10px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header .brand{font-weight:700;letter-spacing:.3px}
+header .brand small{font-weight:400;opacity:.75;margin-left:8px}
+header .sp{flex:1}
+.clock{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.1);padding:4px 10px;border-radius:6px;font-size:15px}
+.clock b{font-size:17px}
+.clock.over b{color:#ff8a7a}
+.ctrl{display:flex;align-items:center;gap:8px;font-size:14px}
+.ctrl select,.ctrl button{font:inherit;font-size:14px}
+.wrap{display:grid;grid-template-columns:230px 1fr;gap:22px;max-width:1180px;margin:20px auto;padding:0 18px}
+nav{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;align-self:start;position:sticky;top:70px}
+nav h4{margin:4px 6px 8px;font-size:13px;text-transform:uppercase;color:var(--mute);letter-spacing:.6px}
+nav button{display:flex;width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:6px;cursor:pointer;font:inherit;font-size:14px;gap:8px;align-items:center;color:var(--ink)}
+nav button:hover{background:var(--bg)}
+nav button.cur{background:var(--teal2);font-weight:600}
+nav .dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+nav .dot.done{background:var(--green)}
+nav .dot.part{background:var(--amber)}
+nav .mk{margin-left:auto;color:var(--mute);font-size:12px}
+main{min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin-bottom:18px}
+.qhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.tag{background:var(--teal2);color:var(--teal);font-weight:600;font-size:13px;padding:3px 10px;border-radius:20px}
+.tag.m{background:var(--amb2);color:#a85d12}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:21px;margin:0}
+h3{font-size:17px;margin:18px 0 8px;color:var(--teal)}
+.qtext p{margin:8px 0}
+.qtext .pt{display:flex;gap:10px;margin:10px 0}
+.qtext .pt .l{font-weight:700;min-width:26px}
+.qtext .pt .mks{margin-left:auto;color:var(--mute);white-space:nowrap}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button.b{font:inherit;font-size:15px;border-radius:8px;padding:9px 16px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+button.b:hover{border-color:var(--teal)}
+button.b.pri{background:var(--teal);color:#fff;border-color:var(--teal)}
+button.b.pri:hover{background:#0c7476}
+button.b.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+.hint{background:var(--amb2);border-left:4px solid var(--amber);padding:10px 14px;border-radius:6px;margin-top:12px}
+.hint b{color:#a85d12}
+.step{border-left:4px solid var(--teal);background:#fbfdfd;padding:10px 14px;margin:10px 0;border-radius:6px;display:flex;gap:12px;align-items:flex-start}
+.step .txt{flex:1}
+.step .code{background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:5px;white-space:nowrap;margin-top:3px}
+.step.tip{border-left-color:var(--amber);background:var(--amb2)}
+.step.tip .code{background:var(--amber)}
+.check{border:2px dashed var(--teal);border-radius:10px;padding:12px 16px;margin:12px 0}
+.new{animation:fade .35s}
+.check .cq{font-weight:600;margin-bottom:8px}
+.check .ck{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal);font-weight:700;margin-bottom:4px}
+.qdone{background:var(--green2);border-radius:8px;padding:10px 14px;width:100%}
+.opt{display:block;width:100%;text-align:left;font:inherit;margin:6px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.opt:hover{border-color:var(--teal)}
+.opt.ok{background:var(--green2);border-color:var(--green)}
+.opt.no{background:var(--red2);border-color:var(--red)}
+.fb{margin-top:6px;padding:8px 12px;border-radius:6px;font-size:15px}
+.fb.ok{background:var(--green2)}
+.fb.no{background:var(--red2)}
+.marks label{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:6px;cursor:pointer}
+.marks label:hover{background:var(--bg)}
+.marks .code{background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:5px;margin-top:3px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}
+.legend .code{background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:5px;justify-self:start}
+.note{font-size:14px;color:var(--mute)}
+.src{background:var(--teal2);border-radius:8px;padding:10px 14px;margin:6px 0 12px}
+.src .lab{font-weight:700;color:var(--teal)}
+.src .open{margin-top:4px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.rt{border-top:1.5px solid currentColor;padding:0 2px;margin-left:1px}
+sup{font-size:.72em}
+.timerbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px}
+.timerbar div{height:100%;background:var(--teal);width:0;transition:width .5s}
+.timerbar.over div{background:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+th{color:var(--mute);font-weight:600;font-size:13px;text-transform:uppercase}
+.big{font-size:44px;font-weight:700;color:var(--teal);line-height:1}
+.pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:13px;font-weight:600}
+.pill.g{background:var(--green2);color:var(--green)}
+.pill.a{background:var(--amb2);color:#a85d12}
+.pill.r{background:var(--red2);color:var(--red)}
+input[type=text]{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;width:260px}
+svg.sk{display:block;margin:8px 0;background:#fff;border:1px solid var(--line);border-radius:8px}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}nav{position:static}}
+:root{--acc:#0b7a7c}
+header{background:var(--acc);position:static}
+.tabs{position:sticky;top:0;z-index:6;display:flex;gap:6px;background:#fff;border-bottom:1px solid var(--line);padding:8px 18px;justify-content:center}
+.tabs button{font:inherit;font-weight:600;border:0;background:none;padding:8px 16px;border-radius:20px;cursor:pointer;color:var(--mute)}
+.tabs button.cur{background:var(--acc);color:#fff}.tabs small{font-weight:400;opacity:.85}
+nav{top:72px;max-height:calc(100vh - 90px);overflow:auto}nav h4{margin:12px 0 4px}nav button small{opacity:.7}
+body:not([data-view=""]) nav{display:none}body:not([data-view=""]) .wrap{grid-template-columns:minmax(0,760px);justify-content:center}
+button:focus-visible,a:focus-visible,.node:focus-visible,input:focus-visible+span{outline:3px solid #f4a259;outline-offset:2px}
+details.concept{border-left:5px solid var(--acc)}details.concept summary{cursor:pointer;font-weight:700;color:var(--acc)}
+details.concept th,details.concept td{border:1px solid #d5dbe5;padding:5px 8px}
+.trap{background:#fdecea;border-left:4px solid var(--red);padding:8px 10px;border-radius:0 6px 6px 0}
+.trick{background:#fff7d6;border:2px dashed #e5b800;border-radius:12px;padding:12px 14px;margin:14px 0}.trick span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#7a5b00}
+.viz{background:#eef6fc;border-radius:14px;padding:14px 16px;margin:14px 0;text-align:center}.viz svg{width:100%;max-width:420px;height:auto;overflow:hidden}
+.viz .vt{margin:0 0 8px;font-weight:600}.viz .vout{min-height:1.6em;margin:8px 0 0}.viz .veq{font-size:19px;margin:10px 0}.viz label{display:block;margin:8px 0;font-size:15px}.viz input[type=range]{width:100%;max-width:420px;display:block;margin:4px auto}
+.vbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.vbtns .b{padding:6px 12px}.vbtns .b[aria-pressed=true]{background:var(--acc);color:#fff}
+.win{color:var(--green);display:inline-block;animation:pop .45s}.op{background:var(--acc);color:#fff;border-radius:6px;padding:1px 8px}
+.ln{stroke:#a9c8e2;stroke-width:3;stroke-dasharray:6 6;animation:dash 1.2s linear infinite}.hub{fill:var(--acc)}.ht{fill:#fff;font-weight:700;font-size:15px;text-anchor:middle}
+.node{cursor:pointer}.node rect{fill:#fff;stroke:var(--acc);stroke-width:2;transition:fill .2s}.node text{text-anchor:middle;font-weight:600;fill:var(--ink)}.node.on rect{fill:#ffe38a}.ball{fill:#e4572e}
+.aeb{height:34px;border-radius:17px;background:#f0b8ae;overflow:hidden;margin:8px 0}.aeb .use{height:100%;width:0;background:var(--green);transition:width .9s cubic-bezier(.3,1.3,.5,1)}
+.stp{display:inline-flex;align-items:center;gap:4px;margin:0 3px}.stp .b{width:36px;height:36px;padding:0;font-size:18px}
+.arow{display:grid;grid-template-columns:24px 1fr 64px 1fr;gap:6px;align-items:center;padding:6px 8px;border-radius:8px;margin:4px 0;background:#fbeaea;transition:background .3s;font-size:14px}.arow.eq{background:#d8f1e1}.arow span{overflow-wrap:anywhere;color:var(--acc);letter-spacing:1px}.arow span:nth-child(3){color:var(--ink);font-weight:700}
+.beak{position:relative;height:130px;max-width:240px;margin:0 auto;border:3px solid #7fa8c9;border-top:0;border-radius:0 0 18px 18px;background:linear-gradient(#fff 12%,#cfe8f8 12%)}.dots{position:absolute;inset:24px 10px 10px}.dots i{position:absolute;width:7px;height:7px;border-radius:50%;background:#e4572e;transition:opacity .3s;animation:bob 2.4s ease-in-out infinite}
+.rhyme{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.rhyme span{padding:5px 12px;border-radius:16px;background:#fff;color:var(--mute);transition:.3s;font-size:14px}.rhyme span.on{background:#ffe38a;color:var(--ink);font-weight:700}
+.eft{margin:10px 0}.eft td{font-size:14px}.mols i{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font-style:normal;font-size:13px;font-weight:700;color:#fff;animation:pop .45s both;margin:1px}.aC{background:#333}.aH{background:#6b8fb0}.aO{background:#d43c2c}
+.cyl{fill:#fff;stroke:#7fa8c9;stroke-width:4}.pis{transition:transform .35s}.pis rect{fill:#5d6678}.gas{fill:#e4572e}
+.arm{transition:transform .8s cubic-bezier(.3,1.4,.5,1)}.arm line{stroke:#5d6678;stroke-width:5}.arm .end circle{fill:#fff;stroke:var(--acc);stroke-width:3}.al{text-anchor:middle;dominant-baseline:central;font-weight:700;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}.lp ellipse{fill:#ffe38a;stroke:#e5b800}.lp circle{fill:#333}.arm line,.arm .end,.arm .lp{transition:opacity .4s}
+.arm[data-t=b] .lp,.arm[data-t=l] .end,.arm[data-t=l] line,.arm[data-t=x]>*{opacity:0}.cen{fill:var(--acc)}.ct{fill:#fff;text-anchor:middle;font-weight:700;font-size:18px}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.flip{height:112px;border:0;background:none;padding:0;cursor:pointer;font:inherit;font-size:15px;perspective:700px}.flip .in{display:block;position:relative;height:100%;transition:transform .55s;transform-style:preserve-3d}.flip.on .in{transform:rotateY(180deg)}
+.fa,.ba{position:absolute;inset:0;display:grid;place-items:center;padding:10px;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden}.fa{background:var(--acc);color:#fff}.ba{background:#ffe38a;color:var(--ink);transform:rotateY(180deg);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips input{position:absolute;opacity:0}.chips label{cursor:pointer;position:relative}.chips label>span{display:block;padding:8px 14px;border:2px solid var(--line);border-radius:20px;background:#fff;font-size:15px}.chips input:checked+span{border-color:var(--acc);background:#e6f1fa;font-weight:600}.chips i{font-style:normal}
+.qq{font-size:20px;margin:18px 0}.quit{margin-left:auto}.opt:disabled{cursor:default;color:var(--ink)}#ta{width:200px}a.b{text-decoration:none;display:inline-block;font-size:15px;border-radius:8px;padding:9px 16px;background:var(--teal);color:#fff}a.send{background:#157a43}
+.opt.no{animation:shake .4s}.pop,.new{animation:pop .4s}.step .code{animation:pop .5s}
+.ring{--p:0;width:150px;height:150px;border-radius:50%;margin:14px auto;display:grid;place-content:center;text-align:center;background:radial-gradient(#fff 60%,transparent 61%),conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);animation:pop .6s}.ring b{font-size:32px;line-height:1}
+.g{--c:#2e8b57}.a{--c:#f4a259}.r{--c:#c0392b}.z{--c:#dde2ea}
+.mrow{display:grid;grid-template-columns:minmax(120px,240px) 1fr 52px;gap:10px;align-items:center;margin:8px 0;font-size:15px}.mbar{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.mbar div{height:100%;width:var(--w);background:var(--c);animation:grow .8s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-size:14px}.stats div{background:#eef6fc;border-radius:12px;padding:12px 4px}.stats b{display:block;font-size:28px;color:var(--acc)}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;height:170px}.days div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;min-width:0}.days i{display:block;width:100%;max-width:30px;height:calc(var(--h)*.75);background:var(--c);border-radius:5px 5px 0 0;transform-origin:bottom;animation:rise .7s}.days small{font-size:11px;color:var(--mute)}
+@keyframes pop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.04)}100%{transform:none;opacity:1}}@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}@keyframes bob{50%{transform:translateY(-7px)}}@keyframes dash{to{stroke-dashoffset:-12}}@keyframes grow{from{width:0}}@keyframes rise{from{transform:scaleY(0)}}
+.step .lb{flex:none;width:118px;font-weight:700;color:var(--acc);font-size:14px;padding-top:2px}
+.set{margin:10px 0;border:1px solid #cfe0ee;border-radius:10px;overflow:hidden;background:#fff}.set>div{display:grid;grid-template-columns:112px 1fr;gap:10px;padding:9px 12px;align-items:center;border-top:1px solid #e6eef5}.set>div:first-child{border-top:0}.set>div>b:first-child{color:var(--acc);font-size:14px}.set .ans{background:#e7f5ec}
+.why{margin-top:8px}.why summary{cursor:pointer;font-weight:600}.olist>div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:8px 12px;margin:6px 0;border-radius:8px;background:#fbeaea}.olist>div.ok{background:#e7f5ec}.olist>div>b{font-size:13px;color:#a8281b}.olist>.ok>b{color:#1c6b40}
+.cmp{border-top:2px solid var(--line);margin-top:16px}.ex{border:2px solid var(--line);border-radius:12px;margin:10px 0;padding:12px 14px;background:#fff}.ex summary{cursor:pointer;list-style:none;display:grid;gap:6px}.ex summary::-webkit-details-marker{display:none}.exa{background:#fffdf3;border-left:4px solid #e5b800;padding:8px 12px;line-height:2}.tapme{font-size:14px;color:var(--acc);font-weight:600}.ex[open] .tapme{display:none}
+.verdict{display:inline-block;margin:10px 0 4px;padding:4px 14px;border-radius:16px;font-weight:700;color:#fff;animation:pop .4s}.ex.best .verdict{background:#1c6b40}.ex.middle .verdict{background:#9a5a0c}.ex.worst .verdict{background:#a8281b}.ex.best[open]{border-color:#2e8b57}.ex.middle[open]{border-color:#f4a259}.ex.worst[open]{border-color:#c0392b}
+.ex ul{list-style:none;padding:0;margin:6px 0}.ex li{padding:4px 0 4px 28px;position:relative}.ex li::before{position:absolute;left:4px;font-weight:700}.ex .y::before{content:"✓";color:#1c6b40}.ex .n::before{content:"✗";color:#a8281b}
+.topics{font-size:14px;display:flex;gap:4px;align-items:center}.topics a,.topics b{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;color:#fff;text-decoration:none}.topics a{background:rgba(255,255,255,.2)}.topics b{background:#fff;color:var(--acc)}
+.orb{fill:none;stroke:#b9c9d8;stroke-dasharray:3 4}.spin{animation:spin linear infinite}.nuc{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle}.sm{font-size:12px;text-anchor:middle;fill:var(--ink)}.gl{stroke:var(--acc);stroke-width:2.5}
+.orbs{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin:10px 0}.obx{display:flex;align-items:center;gap:3px}.obx i{width:30px;height:30px;display:inline-grid;place-items:center;border:2px solid var(--acc);border-radius:5px;background:#fff;font-style:normal;letter-spacing:-1px}
+.acc{fill:var(--acc)}.accs{stroke:var(--acc);stroke-width:4;fill:none}.org{fill:#e4572e}.orgs{stroke:#e4572e;stroke-width:3;fill:none}.grs{stroke:#5d6678;stroke-width:4;fill:none}.tx{font-size:16px;font-weight:700;text-anchor:middle;fill:var(--ink)}.txw{font-size:15px;font-weight:700;text-anchor:middle;fill:#fff}.draw{stroke-dasharray:200;animation:draw 1s both}.slide{transition:transform .8s}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes draw{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
+@media (max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);margin:12px auto;padding:0 10px;gap:12px}.card{padding:16px}
+nav{display:flex;overflow-x:auto;gap:4px;padding:6px;max-height:none}nav h4,nav button small{display:none}nav button{width:auto;flex:none}.tabs{padding:6px 4px;gap:2px}.tabs button{padding:8px 10px;font-size:15px}.tabs small{display:none}.stats{grid-template-columns:repeat(2,1fr)}.mrow{grid-template-columns:1fr 50px}.mrow span{grid-column:1/-1}.step{flex-wrap:wrap}.step .lb{width:100%;padding:0}.set>div,.olist>div{grid-template-columns:1fr;gap:2px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.topics{flex-wrap:wrap}.viz svg .sm{font-size:15px}
+.mg{width:110px;height:70px;vertical-align:middle;background:#fff;border-radius:6px}.mgx{stroke:#5d6678;stroke-width:1.6;fill:none}.mgl{stroke:var(--acc);stroke-width:3;fill:none}
+.gl2{stroke:#e4572e;stroke-width:2.5}.dsh{stroke:#8a94a6;stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.step .txt,.exa,.set span,.opt{overflow-wrap:anywhere}
+</style>
+<script>(()=>{const wa=u=>String(u).startsWith("https://wa.me/")&&!navigator.onLine,go=u=>{const x=new URL(u),t=x.searchParams.get("text")||"";try{navigator.clipboard.writeText(t).catch(()=>{});}catch(e){}location.href="whatsapp://send?phone="+x.pathname.slice(1)+"&text="+encodeURIComponent(t);},o=window.open.bind(window);
+window.open=(u,...a)=>wa(u)?(go(u),null):o(u,...a);
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a");if(a&&wa(a.href)){e.preventDefault();go(a.href);}});})();</script></head>
+<body>
+<header>
+  <div class="brand">The Classes<small>WPH11 Physics Unit 1 &middot; M2 Walkthrough</small></div>
+  <div class="sp"></div>
+  <div class="ctrl">
+    <label><input type="checkbox" id="voiceOn" checked> Voice</label>
+    <select id="rate" title="Speaking speed"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Fast</option></select>
+    <button class="b" id="stopBtn" style="padding:4px 10px">Stop voice</button>
+  </div>
+</header>
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<script>
+"use strict";
+const T=(t,m)=>({t,m:m?"1 mark":""});
+const M=t=>T(t,1);
+const TIP=tip=>({tip});
+const SVG=svg=>({svg});
+const CK=(k,q,o)=>({c:{k,q,o}});
+/* Helpers shared by every topic file. */
+const G=(n,page,group,session,marks,about,hints,steps)=>({n,page,group,topic:session,marks,src:session,hints,steps,
+ q:'<div class="src"><div><span class="lab">'+n+' · '+session+' · '+marks+' mark'+(marks>1?"s":"")+'</span></div><div class="open">Open your <b>Topical Booklet</b> at <b>page '+page+'</b>, question <b>'+n+'</b>.</div></div><p>'+about+'</p>'});
+const GM=(n,page,group,session,about,hint,opts,ans,fb,method)=>G(n,page,group,session,1,about,[hint],
+ [CK(group,"Which option is correct?",opts.map((o,i)=>["<b>"+"ABCD"[i]+"</b>&nbsp; "+o,"ABCD"[i]===ans?1:0,fb[i]])),...method,{cmp:{opts,ans,fb}}]);
+const FS=(l,t,m)=>({l,t,m:m?"1 mark":""});
+/* sample answers: [verdict, marks, out of, what the student wrote, [[1 or 0, why]...]] marked from the official scheme */
+const CMP=(...cards)=>({cmp:{cards}});
+/* a June 2025 question already written in wch11_paper.js (JUN), re-used under its study-guide number */
+const JQ=(n,page,group,jn,extra=[],about)=>{const j=JUN.find(q=>q.n===jn),c=j.steps[0].c,one=j.marks===1&&c&&c.o.length===4;
+ return G(n,page,group,"June 2025 · Q"+jn.replace(/\(.*/,""),j.marks,about||j.about,j.hints,[...j.steps,...(one?[{cmp:{list:c.o}}]:[]),...extra]);};
+
+/* concept notes sit above the questions of their group; open on the first one */
+const CONCEPT=i=>{const g=PAPER[i].group,first=i===0||PAPER[i-1].group!==g,ns=PAPER.filter(q=>q.group===g).map(q=>q.n);
+ return '<details class="card concept"'+(first&&S.q[i].phase==="attempt"?" open":"")+'><summary>Concept notes: '+g+' <span class="note">(for '+ns.join(", ")+')</span></summary>'+playTop(g)+CONCEPTS[g]+(SETOUT[g]?'<h3>How to set it out</h3>'+SETOUT[g]:'')+playEnd(g)+'</details>';};
+
+/* ---------- visuals ---------- */
+const btnRow=(names,on)=>'<div class="vbtns">'+names.map((n,i)=>`<button class="b" data-v="${i}" aria-pressed="${i===on}">${n}</button>`).join("")+'</div>';
+const onRow=(el,fn)=>{const bs=[...el.querySelectorAll(".vbtns .b")];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute("aria-pressed",x===b));fn(+b.dataset.v);});};
+/* tap buttons, show a picture and a line of text: items = [button, svg inner html, text] */
+const showViz=(el,title,items,box="0 0 400 200",start=0)=>{el.innerHTML=`<p class="vt">${title}</p>${btnRow(items.map(x=>x[0]),start)}<svg viewBox="${box}" role="img"></svg><p class="vout" aria-live="polite"></p>`;
+ const go=i=>{el.querySelector("svg").innerHTML=items[i][1];el.querySelector(".vout").innerHTML=items[i][2];};onRow(el,go);go(start);};
+/* molecule sketch: item = [name, shape, angle, centre, outer, [[degrees, b|l]...], pairs in words] */
+function shapeViz(el,title,m,start){
+  el.innerHTML=`<p class="vt">${title}</p>${btnRow(m.map(x=>x[0]),start)}<svg viewBox="-110 -105 220 210" aria-label="Molecule sketch">${Array.from({length:6},()=>'<g class="arm"><line x1="22" y1="0" x2="62" y2="0"/><g class="end"><circle cx="78" cy="0" r="17"/><text class="al"></text></g><g class="lp"><ellipse cx="46" cy="0" rx="22" ry="15"/><circle cx="46" cy="-5" r="3.5"/><circle cx="46" cy="5" r="3.5"/></g></g>').join("")}<circle r="24" class="cen"/><text class="ct" y="6"></text></svg><p class="vout" aria-live="polite"></p><p class="note">Flat sketch: most real molecules are 3D.</p>`;
+  const arms=[...el.querySelectorAll(".arm")];
+  const go=i=>{const x=m[i];el.querySelector(".ct").textContent=x[3];arms.forEach((a,k)=>{const [d,t]=x[5][k]||[90,"x"];a.style.transform=`rotate(${d}deg)`;a.dataset.t=t;const l=a.querySelector(".al");l.textContent=x[4];l.style.transform=`translate(78px,0) rotate(${-d}deg)`;});
+    el.querySelector(".vout").innerHTML=`<b>${x[0]}</b>: ${x[6]} → ${x[1]}, <b class="win">${x[2]}</b>`;};
+  onRow(el,go);go(start);
+}
+/* step player: steps = [label, html] */
+function stepViz(el,title,steps,draw){let k=0;
+  el.innerHTML=`<p class="vt">${title}</p><div class="rhyme">${steps.map(s=>`<span>${s[0]}</span>`).join("")}</div><div class="stage"></div><p class="vout" aria-live="polite"></p><button class="b pri">Next step</button>`;
+  const go=()=>{el.querySelectorAll(".rhyme span").forEach((s,i)=>s.className=i===k?"on":"");el.querySelector(".stage").innerHTML=draw(k);el.querySelector(".vout").innerHTML=steps[k][1];el.querySelector("button").textContent=k===steps.length-1?"Play again":"Next step";};
+  el.querySelector("button").onclick=()=>{k=(k+1)%steps.length;go();};go();}
+
+/* ---------- quiz question generators ----------
+   num(question, answer, unit, [[wrong value, why]...], working)   txt(question, answer, [[wrong, why]...], working) */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const mix=a=>a.slice().sort(()=>Math.random()-.5);
+const fmt=x=>{if(x===0)return "0";const a=Math.abs(x);if(a>=.01&&a<999.5)return String(x.toPrecision(3));let e=Math.floor(Math.log10(a)),m=(x/10**e).toPrecision(3);if(+m>=10){e++;m=(x/10**e).toPrecision(3);}return `${m} × 10<sup>${String(e).replace("-","−")}</sup>`;};
+const num=(q,a,unit,w,sol)=>({q,num:a,unit,a:fmt(a)+unit,w:w.map(([v,y])=>[fmt(v)+unit,y]),vals:[a,...w.map(x=>x[0])],sol});
+const txt=(q,a,w,sol)=>({q,a,w,sol});
+/* fixed-wording bank: rows of [question, answer, [wrong or [wrong, why]...], reason] */
+const BANK=rows=>()=>{const [q,a,w,s]=pick(rows);return txt(q,a,mix(w).slice(0,3).map(x=>Array.isArray(x)?x:[x,""]),s);};
+const L=6.02e23;
+const sb=n=>n===1?"":`<sub>${n}</sub>`;
+const alkane=n=>`C${sb(n)}H${sb(2*n+2)}`,alkene=n=>`C${sb(n)}H${sb(2*n)}`;
+const HASH=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h;};
+const MIXUP=(o,seed)=>o.map(x=>[HASH(seed+x[0])%9973,x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+
+/* Made by index.py from the two WPH11 PDFs. name:[topic, booklet page, marks, answer letter, context, worked-solutions page] */
+const IDX={
+"Jan 2022 Q1":["M1", 3, 1, "A", "Displacement-time graph", 2],
+"Jan 2022 Q3":["M1", 4, 1, "A", "v-t to s-t graph", 2],
+"Jan 2022 Q5":["M1", 5, 1, "C", "Falling object on the Moon", 2],
+"Jun 2022 Q5":["M1", 5, 1, "B", "g experiment error", 2],
+"Jun 2022 Q8":["M1", 6, 1, "D", "Areas under v-t graph", 2],
+"Oct 2022 Q1":["M1", 6, 1, "B", "Area under v-t graph", 2],
+"Oct 2022 Q4":["M1", 7, 1, "A", "a-t to v-t graph", 2],
+"Jan 2023 Q4":["M1", 8, 1, "D", "Accurate g measurement", 3],
+"Jan 2023 Q5":["M1", 8, 1, "C", "Racing car suvat", 3],
+"Jan 2023 Q7":["M1", 9, 1, "B", "Ball thrown up graphs", 3],
+"Jun 2023 Q6":["M1", 10, 1, "B", "g from graph gradient", 3],
+"Jun 2023 Q7":["M1", 10, 1, "D", "Car acceleration suvat", 3],
+"Jun 2024 Q2":["M1", 11, 1, "C", "Interpreting v-t graph", 3],
+"Jun 2024 Q8":["M1", 11, 1, "A", "High value of g", 3],
+"Oct 2024 Q3":["M1", 12, 1, "D", "Average velocity from s-t graph", 3],
+"Jan 2025 Q2":["M1", 13, 1, "C", "Coin and feather", 4],
+"Jan 2025 Q5":["M1", 13, 1, "D", "Area under deceleration-time", 4],
+"Jan 2025 Q7":["M1", 14, 1, "C", "Graph method for g (CP1)", 4],
+"Jan 2025 Q8":["M1", 15, 1, "D", "Distance from v-t graph", 4],
+"Jun 2025 Q6":["M1", 16, 1, "B", "s-t graph, constant acceleration", 4],
+"Jun 2023 Q11":["M1", 17, 3, null, "Falling on Mars vs Earth", 4],
+"Jun 2023 Q12":["M1", 18, 5, null, "Diver displacement-time graph", 5],
+"Jun 2024 Q13":["M1", 20, 6, null, "Two racing cars", 5],
+"Oct 2024 Q14":["M1", 22, 6, null, "Strobe photo of falling ball (CP1)", 6],
+"Jun 2025 Q12":["M1", 24, 5, null, "Bike ride", 6],
+"Jan 2022 Q2":["M2", 27, 1, "D", "Vector/scalar table", 7],
+"Jan 2022 Q4":["M2", 28, 1, "C", "Parachutist resultant velocity", 7],
+"Jun 2022 Q3":["M2", 29, 1, "D", "Scalar quantity", 7],
+"Oct 2022 Q2":["M2", 29, 1, "C", "Vector quantity", 7],
+"Oct 2022 Q7":["M2", 30, 1, "C", "Vector addition diagram", 7],
+"Jan 2023 Q1":["M2", 30, 1, "C", "Scalar quantity", 7],
+"Jan 2023 Q6":["M2", 31, 1, "B", "Forces on a bubble", 7],
+"Jun 2023 Q1":["M2", 32, 1, "D", "Vector quantity", 8],
+"Jun 2024 Q4":["M2", 32, 1, "C", "Vector expression", 8],
+"Oct 2024 Q2":["M2", 32, 1, "A", "Pair of vectors", 8],
+"Oct 2024 Q5":["M2", 33, 1, "A", "Box sliding at constant speed", 8],
+"Oct 2024 Q9":["M2", 33, 1, "C", "Tugboats pulling ship", 8],
+"Jan 2025 Q3":["M2", 34, 1, "C", "Acceleration and work", 8],
+"Jan 2025 Q10":["M2", 34, 1, "B", "Traffic lights on wire", 8],
+"Jun 2025 Q5":["M2", 35, 1, "B", "Picture on a wire", 8],
+"Jun 2025 Q7":["M2", 36, 1, "D", "Resultant force on helicopter", 9],
+"Jun 2025 Q8":["M2", 37, 1, "C", "Box on ramp", 9],
+"Jun 2022 Q16":["M2", 38, 9, null, "Kite in equilibrium", 9],
+"Jun 2023 Q17":["M2", 40, 8, null, "Moored buoy", 9],
+"Jun 2024 Q19":["M2", 43, 12, null, "Zip-line", 10],
+"Oct 2024 Q11":["M2", 47, 2, null, "Scale diagram, perpendicular forces", 11],
+"Jun 2025 Q3":["M3", 49, 1, "B", "Balls rolling off table", 12],
+"Jan 2022 Q18":["M3", 50, 9, null, "Motorcycle river jump", 12],
+"Jun 2022 Q18":["M3", 52, 8, null, "Golf shot to raised green", 12],
+"Oct 2022 Q15":["M3", 54, 7, null, "Ball over a wall", 13],
+"Jan 2023 Q11":["M3", 56, 3, null, "Stone off a cliff", 13],
+"Jun 2023 Q14":["M3", 57, 4, null, "Batted ball range", 14],
+"Jun 2024 Q17":["M3", 58, 9, null, "Stone into a tyre", 14],
+"Oct 2024 Q15":["M3", 60, 11, null, "High jumper", 15],
+"Jan 2025 Q19":["M3", 62, 11, null, "Projectile from mountain", 15],
+"Jun 2025 Q13":["M3", 64, 3, null, "Basketball hoop height", 16],
+"Jan 2022 Q7":["M4", 66, 1, "B", "Pushing a trolley", 17],
+"Jun 2022 Q6":["M4", 67, 1, "B", "Rocket losing mass", 17],
+"Jan 2023 Q2":["M4", 67, 1, "A", "Gravitational field strength", 17],
+"Jan 2023 Q10":["M4", 68, 1, "B", "Newton's third law pair", 17],
+"Jun 2023 Q5":["M4", 68, 1, "A", "Third-law pair properties", 17],
+"Jun 2024 Q10":["M4", 68, 1, "A", "Ship drag force", 17],
+"Oct 2024 Q4":["M4", 69, 1, "B", "Cable car third-law pair", 17],
+"Jan 2025 Q9":["M4", 70, 1, "C", "Drag from free-body diagram", 18],
+"Jun 2025 Q4":["M4", 70, 1, "C", "Not a third-law pair", 18],
+"Jan 2022 Q14":["M4", 71, 6, null, "Scales in a lift (6-mark)", 18],
+"Jun 2022 Q11":["M4", 72, 4, null, "Disc on magnetic base", 18],
+"Oct 2022 Q11":["M4", 74, 5, null, "Motor boat terminal velocity", 19],
+"Oct 2022 Q18":["M4", 75, 9, null, "Railway engine and truck", 19],
+"Jan 2023 Q15":["M4", 77, 14, null, "Trampoline (6-mark)", 20],
+"Jun 2023 Q18":["M4", 80, 6, null, "Balloon rocket (6-mark)", 21],
+"Oct 2024 Q17":["M4", 81, 10, null, "Bungee jump (6-mark)", 21],
+"Jan 2025 Q11":["M4", 82, 3, null, "Mass of passengers", 22],
+"Jun 2025 Q11":["M4", 83, 3, null, "Weight of boat", 22],
+"Jun 2025 Q20":["M4", 84, 15, null, "Skydiver", 22],
+"Oct 2024 Q8":["M5", 89, 1, "B", "Bat hitting balls", 24],
+"Jun 2025 Q10":["M5", 90, 1, "A", "Toy train and truck", 24],
+"Jan 2022 Q11":["M5", 91, 7, null, "Asteroid collision", 24],
+"Jun 2022 Q17":["M5", 93, 10, null, "Bumper cars", 25],
+"Oct 2022 Q16":["M5", 95, 7, null, "Speed skaters collision", 25],
+"Jan 2023 Q16":["M5", 97, 10, null, "Spacecraft module separation", 26],
+"Jun 2023 Q15":["M5", 99, 6, null, "Ball launcher recoil", 26],
+"Jun 2024 Q15":["M5", 101, 7, null, "Colliding balls", 27],
+"Jan 2025 Q14":["M5", 103, 4, null, "Air-track gliders", 27],
+"Jun 2025 Q18":["M5", 104, 11, null, "Newton's cradle (6-mark)", 28],
+"Jan 2022 Q9":["M6", 108, 1, "C", "Beam on two supports", 29],
+"Jun 2024 Q7":["M6", 108, 1, "D", "Centre of gravity definition", 29],
+"Oct 2024 Q10":["M6", 109, 1, "A", "Plank balanced on cylinder", 29],
+"Jun 2025 Q2":["M6", 110, 1, "A", "Balanced see-saw", 29],
+"Jun 2022 Q13":["M6", 111, 6, null, "Coat hook", 29],
+"Oct 2022 Q13":["M6", 113, 7, null, "Wheelbarrow", 30],
+"Jan 2023 Q13":["M6", 115, 8, null, "Stone on a step", 30],
+"Jun 2023 Q19":["M6", 117, 13, null, "Tower crane", 31],
+"Jun 2024 Q18":["M6", 120, 10, null, "Lorry on a bridge", 31],
+"Oct 2024 Q13":["M6", 123, 5, null, "Bicycle pedal lever", 32],
+"Jan 2025 Q16":["M6", 125, 8, null, "Rice balance", 32],
+"Jun 2025 Q19":["M6", 127, 9, null, "Bicycle rack rail", 32],
+"Jun 2022 Q1":["M7", 131, 1, "C", "Machine power and energy", 34],
+"Jun 2022 Q9":["M7", 131, 1, "D", "Cyclist on slope", 34],
+"Oct 2022 Q9":["M7", 132, 1, "A", "Proton and electron KE", 34],
+"Oct 2022 Q10":["M7", 132, 1, "C", "Pump efficiency", 34],
+"Jan 2023 Q3":["M7", 133, 1, "B", "Spring launching object", 34],
+"Jan 2023 Q8":["M7", 134, 1, "B", "Motor lifting mass", 34],
+"Jun 2023 Q2":["M7", 134, 1, "B", "Windsurfer work at angle", 34],
+"Jun 2023 Q8":["M7", 135, 1, "C", "Object down frictionless slope", 35],
+"Jun 2024 Q1":["M7", 135, 1, "A", "Mine pump efficiency", 35],
+"Oct 2024 Q6":["M7", 136, 1, "C", "Escalator input power", 35],
+"Jun 2025 Q9":["M7", 136, 1, "A", "Braking power", 35],
+"Jan 2022 Q12":["M7", 137, 8, null, "Lift with counterweight", 35],
+"Jun 2022 Q14":["M7", 139, 8, null, "Regenerative braking", 36],
+"Oct 2022 Q19":["M7", 141, 9, null, "Cyclist up a slope", 36],
+"Jan 2023 Q17":["M7", 143, 10, null, "High Striker game", 37],
+"Jun 2023 Q13":["M7", 145, 4, null, "High-speed train energy", 37],
+"Jun 2024 Q11":["M7", 146, 5, null, "Train up an incline", 38],
+"Jan 2025 Q12":["M7", 147, 3, null, "Skier down slope", 38],
+"Jan 2025 Q13":["M7", 148, 4, null, "Escape lane", 38],
+"Jan 2025 Q15":["M7", 150, 7, null, "Hydroelectric power station", 39],
+"Jun 2025 Q14":["M7", 152, 4, null, "Regenerative braking uphill", 39],
+"Jun 2025 Q1":["T1", 154, 1, "D", "Upthrust on cube", 40],
+"Jan 2022 Q15":["T1", 155, 10, null, "Floating brass cylinder", 40],
+"Jun 2022 Q15":["T1", 157, 6, null, "Galilean thermometer (6-mark)", 41],
+"Oct 2022 Q14":["T1", 159, 10, null, "Helium balloon (6-mark)", 41],
+"Jan 2023 Q18":["T1", 161, 12, null, "Object sinking / lift bag", 42],
+"Jun 2024 Q12":["T1", 163, 5, null, "Floating iceberg", 42],
+"Oct 2024 Q16":["T1", 165, 10, null, "Hydrometer", 43],
+"Jan 2025 Q18":["T1", 168, 11, null, "Submarine (6-mark)", 43],
+"Jan 2022 Q6":["T2", 171, 1, "B", "Terminal velocity vs mass", 45],
+"Jun 2022 Q2":["T2", 172, 1, "B", "Sphere in viscous liquid", 45],
+"Oct 2022 Q3":["T2", 172, 1, "C", "Stokes' law conditions", 45],
+"Jun 2023 Q9":["T2", 173, 1, "B", "Temperature and terminal velocity", 45],
+"Jun 2024 Q3":["T2", 173, 1, "C", "Stokes' law conditions", 45],
+"Jan 2022 Q17":["T2", 174, 11, null, "Sphere in viscous liquid", 45],
+"Jun 2022 Q19":["T2", 176, 14, null, "Falling-sphere viscometer", 46],
+"Oct 2022 Q17":["T2", 179, 9, null, "Sinking forams", 47],
+"Jan 2023 Q12":["T2", 181, 6, null, "Falling-ball viscosity", 47],
+"Jun 2023 Q16":["T2", 182, 7, null, "Rising air bubble", 48],
+"Jun 2024 Q14":["T2", 183, 6, null, "Sand grain in water", 48],
+"Oct 2024 Q19":["T2", 184, 12, null, "Deep-sea diver", 49],
+"Jan 2025 Q20":["T2", 186, 10, null, "Sphere falling in oil", 49],
+"Jun 2025 Q16":["T2", 188, 7, null, "Viscosity of vegetable oil (CP2)", 50],
+"Jan 2022 Q8":["T3", 191, 1, "A", "Breaking force vs diameter", 51],
+"Jun 2022 Q4":["T3", 191, 1, "C", "Stress-strain graph", 51],
+"Jun 2022 Q10":["T3", 192, 1, "B", "Spring stiffness from compression", 51],
+"Oct 2022 Q5":["T3", 192, 1, "C", "Meaning of large Young modulus", 51],
+"Jan 2023 Q9":["T3", 193, 1, "B", "Young modulus practical", 51],
+"Jun 2023 Q3":["T3", 193, 1, "C", "Greatest wire extension", 51],
+"Jun 2023 Q10":["T3", 194, 1, "D", "Springs in series", 51],
+"Jun 2024 Q5":["T3", 195, 1, "D", "Spring stiffness from graph", 52],
+"Jun 2024 Q9":["T3", 196, 1, "B", "Wire extension before breaking", 52],
+"Oct 2024 Q7":["T3", 196, 1, "A", "Wire at elastic limit", 52],
+"Jan 2025 Q1":["T3", 197, 1, "B", "Young modulus from graph", 52],
+"Jan 2025 Q4":["T3", 197, 1, "D", "Beyond elastic limit", 52],
+"Jan 2025 Q6":["T3", 198, 1, "A", "Second spring extension", 52],
+"Jan 2022 Q13":["T3", 199, 9, null, "Tyrolean traverse rope", 52],
+"Jun 2022 Q12":["T3", 201, 5, null, "Steel cable elastic limit", 53],
+"Oct 2022 Q12":["T3", 202, 7, null, "Young modulus of constantan", 53],
+"Jan 2023 Q14":["T3", 204, 7, null, "Compressed machine part", 54],
+"Jun 2023 Q20":["T3", 206, 14, null, "Actor on a cable", 54],
+"Jun 2024 Q16":["T3", 209, 10, null, "Young modulus of copper (6-mark)", 55],
+"Oct 2024 Q12":["T3", 210, 2, null, "Spring new length", 56],
+"Oct 2024 Q18":["T3", 211, 12, null, "Spider silk vs steel", 56],
+"Jan 2025 Q17":["T3", 213, 9, null, "Tugboat rope test", 57],
+"Jun 2025 Q17":["T3", 215, 9, null, "Violin strings", 57],
+"Jun 2022 Q7":["T4", 219, 1, "D", "Springs in series and parallel", 58],
+"Oct 2022 Q6":["T4", 220, 1, "B", "Rubber band hysteresis", 58],
+"Oct 2022 Q8":["T4", 221, 1, "C", "Parallel springs energy", 58],
+"Jun 2023 Q4":["T4", 222, 1, "B", "Work from force-extension graph", 58],
+"Jun 2024 Q6":["T4", 223, 1, "B", "Work done stretching spring", 58],
+"Jan 2022 Q16":["T4", 224, 10, null, "Pinball spring launcher", 58],
+"Jun 2025 Q15":["T4", 226, 4, null, "Brick under compression", 59],
+"Jan 2022 Q10":["G", 228, 1, "B", "Equivalent units", 60],
+"Oct 2024 Q1":["G", 228, 1, "D", "Unit equivalent to watt", 60]};
+/* Helpers shared by every WPH11 topic file. Page, marks, context and answer letter come from wph11_index.js. */
+const LONG=n=>n.replace(/^(\w+) (\d+) Q/,(m,a,y)=>({Jan:"January",Jun:"June",Oct:"October"}[a]+" "+y+" · Q"));
+const PQ=(n,group,about,hints,steps)=>{const [,page,marks,,ctx,sp]=IDX[n];return {...G(LONG(n),page,group,ctx,marks,about,hints,steps),n,src:LONG(n),sp};};
+const PM=(n,group,about,hint,opts,ans,fb,method)=>{if(ans!==IDX[n][3])throw new Error(n+": answer "+ans+" but the solutions say "+IDX[n][3]);
+ return PQ(n,group,about,[hint],[CK(group,"Which option is correct?",opts.map((o,i)=>["<b>"+"ABCD"[i]+"</b>&nbsp; "+o,"ABCD"[i]===ans?1:0,fb[i]])),...method,{cmp:{opts,ans,fb}}]);};
+/* sample answers for one part of a long question */
+const CMPP=(part,...cards)=>({cmp:{part,cards}});
+
+const MS=" m s<sup>−1</sup>",MS2=" m s<sup>−2</sup>";
+const RAD=x=>"√("+x+")";
+const V_=(s,u)=>`<i>${s}</i>${u?`<sub>${u}</sub>`:""}`;
+/* random number from a to b in steps */
+const rnd=(a,b,st=1)=>+(a+st*Math.floor(Math.random()*(Math.round((b-a)/st)+1))).toFixed(6);
+
+/* small sketch graph for options: path data in a 110 x 70 box, time axis at height z */
+const GR=(d,z=60)=>`<svg class="mg" viewBox="0 0 110 70" aria-hidden="true"><path d="M10 4V66M10 ${z}H106" class="mgx"/><path d="${d}" class="mgl"/></svg>`;
+
+/* graph axes: returns scales, the axes and a curve maker. box = [left, top, right, bottom] */
+const AXES=({x,y,xl="",yl="",box=[44,18,390,180],xt=[],yt=[]})=>{const [l,t,r,b]=box,X=v=>+(l+(v-x[0])/(x[1]-x[0])*(r-l)).toFixed(1),Y=v=>+(b-(v-y[0])/(y[1]-y[0])*(b-t)).toFixed(1),z=Y(Math.max(y[0],Math.min(y[1],0)));
+ return {X,Y,z,base:`<path d="M${l} ${t-6}V${b}M${l} ${z}H${r+6}" class="mgx"/>${xt.map(v=>`<path d="M${X(v)} ${z}v5" class="mgx"/><text x="${X(v)}" y="${z+17}" class="sm">${v}</text>`).join("")}${yt.map(v=>`<path d="M${l} ${Y(v)}h-5" class="mgx"/><text x="${l-8}" y="${Y(v)+4}" class="sm" style="text-anchor:end">${String(v).replace("-","−")}</text>`).join("")}<text x="${l+6}" y="${t-6}" class="sm" style="text-anchor:start">${yl}</text><text x="${r}" y="${z-7}" class="sm" style="text-anchor:end">${xl}</text>`,
+  curve:(f,a,e,cls="gl",n=60)=>{let d="";for(let i=0;i<=n;i++){const v=a+(e-a)*i/n;d+=(i?"L":"M")+X(v)+" "+Y(f(v));}return `<path d="${d}" class="${cls}" fill="none"/>`;},
+  area:(f,a,e,fill,n=40)=>{let d=`M${X(a)} ${Y(0)}`;for(let i=0;i<=n;i++){const v=a+(e-a)*i/n;d+=`L${X(v)} ${Y(f(v))}`;}return `<path d="${d}L${X(e)} ${Y(0)}Z" fill="${fill}" opacity=".55"/>`;}};};
+const ARW=(x1,y1,x2,y2,c="#e4572e",w=4)=>{const L_=Math.hypot(x2-x1,y2-y1);if(L_<3)return "";const u=(x2-x1)/L_,v=(y2-y1)/L_,h=Math.min(12,L_*.6);
+ return `<path d="M${x1} ${y1}L${x2-u*h*.7} ${y2-v*h*.7}" stroke="${c}" stroke-width="${w}" fill="none"/><path d="M${x2} ${y2}L${x2-u*h-v*h*.55} ${y2-v*h+u*h*.55}L${x2-u*h+v*h*.55} ${y2-v*h-u*h*.55}Z" fill="${c}"/>`;};
+const TX=(x,y,t,a="middle",c="")=>`<text x="${x}" y="${y}" class="sm" style="text-anchor:${a}${c?";font-weight:700;fill:"+c:""}">${t}</text>`;
+
+/* sliders + moving picture. ctl = [label, min, max, step, start, unit]; draw(values, p from 0 to 1) gives svg; say(values) gives the line below */
+function simViz(el,title,ctl,draw,tell,box="0 0 400 220",ms=2600){
+  el.innerHTML=`<p class="vt">${title}</p>${ctl.map(([n,a,b,s,v,u],i)=>`<label>${n}: <b data-o="${i}"></b><input type="range" data-i="${i}" min="${a}" max="${b}" step="${s}" value="${v}" aria-label="${n}"></label>`).join("")}<svg viewBox="${box}" role="img" aria-label="${title}"></svg><p class="vout" aria-live="polite"></p><button class="b pri" type="button">Play</button>`;
+  const inp=[...el.querySelectorAll("input")],vals=()=>inp.map(i=>+i.value);let run=0;
+  const show=p=>{el.querySelector("svg").innerHTML=draw(vals(),p);};
+  const text=()=>{const v=vals();el.querySelectorAll("[data-o]").forEach((o,i)=>o.innerHTML=String(v[i]).replace("-","−")+(ctl[i][5]||""));el.querySelector(".vout").innerHTML=tell(v);};
+  const play=()=>{const me=++run;let t0=null;if(CALM)return show(1);const f=t=>{if(me!==run||!el.isConnected)return;if(t0===null)t0=t;const p=Math.min(1,(t-t0)/ms);show(p);if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);};
+  inp.forEach(i=>i.oninput=()=>{run++;show(1);text();});el.querySelector("button").onclick=play;show(1);text();play();
+}
+
+/* powers of ten, and the note for starred (6-mark extended writing) questions: wording follows the front page of the WPH11 papers */
+const TEN=n=>` × 10<sup>${String(n).replace("-","−")}</sup>`;
+const STAR=()=>TIP("This is a starred (*) question. The front of the exam paper says marks are also given for a logical order that shows how your points link. Write short linked sentences: because..., so..., therefore...");
+
+/* a spring drawn from x = a to x = b at height y */
+const COIL=(a,b,y)=>{const n=10,w=(b-a)/(n+2);let d=`M${a} ${y}L${a+w} ${y}`;for(let i=0;i<n;i++)d+=`L${(a+w*(i+1.5)).toFixed(1)} ${y+(i%2?13:-13)}`;return `<path d="${d}L${b-w} ${y}L${b} ${y}" fill="none" stroke="#5d6678" stroke-width="3"/>`;};
+/* M2 of the WPH11 Topical Booklet: Scalars, vectors & resolving (21 questions, 48 marks). */
+const SCV="Scalars and vectors",ADD="Adding vectors",RES="Resolving into components",EQM="Forces in equilibrium";
+/* small vector sketch: arrows = [x1,y1,x2,y2,label,label x,label y,colour] */
+const VD=(as,w=150,h=92)=>`<svg class="mg" style="width:${w}px;height:${h}px" viewBox="0 0 ${w} ${h}" aria-hidden="true">${as.map(a=>ARW(a[0],a[1],a[2],a[3],a[7]||"#1f5fbf",3)+(a[4]?`<text x="${a[5]}" y="${a[6]}" font-size="13" fill="#14213d">${a[4]}</text>`:"")).join("")}</svg>`;
+const RC="#e4572e",SIN=(a)=>`sin ${a}°`,COS=(a)=>`cos ${a}°`,D_=Math.PI/180;
+
+const CONCEPTS={
+[SCV]:`<p>A <b>scalar</b> has size only. A <b>vector</b> has size <b>and</b> direction.</p>
+<table><tr><th>Scalars</th><th>Vectors</th></tr><tr><td>distance, speed</td><td>displacement, velocity</td></tr><tr><td>mass</td><td>weight and every other force</td></tr><tr><td>energy, work, power</td><td>acceleration, momentum</td></tr><tr><td>time, density, efficiency</td><td>moment of a force</td></tr></table>
+<p><b>How to decide:</b> ask "which way?" If the question makes sense, it is a vector. "50 N which way?" makes sense. "50 J which way?" does not.</p>
+<p><b>Expressions:</b> work out what the expression gives first. Mass × velocity is momentum, so it is a vector. Force × distance moved in the direction of the force is work, so it is a scalar.</p>
+<p class="trap"><b>Trap:</b> work and energy use a force, but they are scalars. Weight is a force, so it is a vector, but mass is a scalar.</p>`,
+[ADD]:`<p>Vectors add <b>tip to tail</b>. Draw the first arrow. Start the second arrow at the <b>tip</b> of the first. The <b>resultant</b> goes from the <b>start of the first</b> to the <b>end of the last</b>.</p>
+<p><b>At right angles, calculate:</b></p><table><tr><th>You want</th><th>Use</th></tr><tr><td>size</td><td>R = √(x² + y²)</td></tr><tr><td>angle</td><td>tan θ = ${FR("side opposite θ","side next to θ")}</td></tr></table>
+<p><b>Along the same line:</b> add if they point the same way, subtract if they point opposite ways. Do this <b>before</b> you use Pythagoras.</p>
+<p><b>Scale drawing:</b> write the scale (for example 1 cm = 200 N), use a ruler and protractor, put an arrow on every line, label each force, measure the resultant and convert it back.</p>
+<p class="trap"><b>Trap:</b> look at where the angle is measured from. "To the vertical" and "to the horizontal" swap the two sides in tan θ.</p>`,
+[RES]:`<p><b>Resolving</b> splits one vector into two parts at right angles. Together the two parts do the same job as the vector.</p>
+<table><tr><th>Part</th><th>Size</th></tr><tr><td>next to the angle</td><td>F cos θ</td></tr><tr><td>opposite the angle</td><td>F sin θ</td></tr></table>
+<p><b>On a slope at θ to the horizontal:</b> the weight splits into <b>W sin θ down the slope</b> and <b>W cos θ into the slope</b>.</p>
+<p><b>Constant speed</b> on a slope means no resultant force along it. So friction = W sin θ.</p>
+<p><b>Several forces:</b> resolve each one along the direction you want, then add the parts.</p>
+<p class="trap"><b>Trap:</b> on a slope the angle θ is between the weight and the line <b>into</b> the slope. That is why the part down the slope is sin, not cos.</p>`,
+[EQM]:`<p><b>Equilibrium</b> means the resultant force is <b>zero</b>. The object is at rest or moves at a constant velocity.</p>
+<p><b>Method 1, components:</b> forces up = forces down, and forces left = forces right. Write one equation for each direction.</p>
+<p><b>Method 2, triangle:</b> three forces in equilibrium, drawn tip to tail, make a <b>closed triangle</b>. The third force brings you back to the start.</p>
+<p><b>A weight on a wire:</b> two equal tensions T, each at θ to the horizontal, hold up a weight W. Then 2T sin θ = W, so T = ${FR("W","2 sin θ")}.</p>
+<p><b>Flatter wire, bigger tension:</b> when θ is small, sin θ is small, so T is large. A perfectly flat wire could never hold a weight.</p>
+<p class="trap"><b>Trap:</b> with a closed triangle there is no resultant. If a question asks for the resultant of forces that do <b>not</b> balance, the triangle has a gap, and the resultant fills it.</p>`};
+
+const TRICKS={
+[SCV]:`<b>"Which way?"</b> If you can ask it, the quantity is a vector.`,
+[ADD]:`<b>"Tip to tail, then start to end".</b> The resultant always goes from the very start to the very end.`,
+[RES]:`<b>"Cos is close".</b> The part <b>close to</b> the angle uses cos. The part across from the angle uses sin.`,
+[EQM]:`<b>"Back home means balanced".</b> If the arrows, tip to tail, bring you back to the start, the forces are in equilibrium.`};
+
+const FLIPS={
+[SCV]:[["Is momentum a scalar or a vector?","Vector: it points the same way as the velocity"],["Is work a scalar or a vector?","Scalar"],["Is weight a scalar or a vector?","Vector: it is a force"],["Is power a scalar or a vector?","Scalar"]],
+[ADD]:[["How do you add two vectors?","Tip to tail"],["Size of two vectors at right angles?","√(x² + y²)"],["What goes on every scale drawing?","The scale, labels and arrows"]],
+[RES]:[["The part of F next to the angle?","F cos θ"],["The part of the weight down a slope?","W sin θ"],["Box sliding at constant speed: friction?","Equal to W sin θ"]],
+[EQM]:[["What does equilibrium mean?","The resultant force is zero"],["What shape do three balanced forces make?","A closed triangle"],["Flatter wire: is the tension bigger or smaller?","Bigger"]]};
+
+const SETOUT={
+[ADD]:`<p>A boat moves at 5.0${MS} north. A current carries it at 8.0${MS} east. Find the size and direction of the resultant velocity.</p>`+SET([["Formula","v = √(x² + y²)"],["Put in","√(8.0² + 5.0²) = √89"],["Answer",`<b>9.4${MS}</b>`],["Angle","tan θ = "+FR("8.0","5.0")+", so θ = <b>58°</b> east of north"]]),
+[RES]:`<p>A 300 N crate slides at a constant speed down a slope at 25° to the horizontal. Find the friction.</p>`+SET([["Think","Constant speed, so friction = part of the weight down the slope"],["Formula","F = W sin θ"],["Put in","300 × sin 25°"],["Answer","<b>127 N</b> up the slope"]]),
+[EQM]:`<p>A 40 N lamp hangs from the middle of a wire. Each side is at 15° to the horizontal. Find the tension.</p>`+SET([["Vertical","2T sin θ = W"],["Rearrange","T = "+FR("W","2 sin θ")],["Put in",FR("40","2 × sin 15°")],["Answer","<b>77 N</b>"]])};
+
+const VIZ={
+[SCV](el){simViz(el,"Walk 40 m, turn, then walk 30 m. Distance is a scalar. Displacement is a vector.",[["Turn by",0,180,10,90,"°"]],([a],p)=>{
+  const d=a*D_,k=2.6,x0=60,y0=170,q=70*p,x1=x0+k*Math.min(q,40),r=Math.max(0,q-40),x2=x1+k*r*Math.cos(d),y2=y0-k*r*Math.sin(d);
+  return `<path d="M${x0} ${y0}L${x1} ${y0}L${x2} ${y2}" class="gl" fill="none"/><circle cx="${x0}" cy="${y0}" r="6" fill="#2e8b57"/><circle cx="${x2}" cy="${y2}" r="7" class="gas"/>${ARW(x0,y0,x2,y2,RC,3)}${TX(x0,y0+22,"start")}${TX(390,20,`distance = ${Math.round(q)} m`,"end")}${TX(390,42,`displacement = ${Math.hypot((x2-x0)/k,(y2-y0)/k).toFixed(0)} m`,"end",RC)}`;},
+  ([a])=>{const R=Math.sqrt(2500+2400*Math.cos(a*D_));return `The distance is always <b>70 m</b>. The displacement is <b class="win">${R.toFixed(0)} m</b>. ${a===0?"Only a straight walk makes them equal.":a===180?"You came back along the same line.":"The direction matters, so 40 and 30 do not simply add."}`;},"0 0 400 200");},
+[ADD](el){simViz(el,"Add force Y to force X, tip to tail.",[["X",20,100,10,80," N"],["Y",20,100,10,60," N"],["Angle between them",0,180,15,90,"°"]],([x,y,a],p)=>{
+  const k=1.55,x0=110,y0=190,d=a*D_,p1=Math.min(1,p*3),p2=Math.max(0,Math.min(1,p*3-1)),p3=Math.max(0,p*3-2),x1=x0+k*x,xe=x1+k*y*Math.cos(d),ye=y0-k*y*Math.sin(d);
+  return ARW(x0,y0,x0+k*x*p1,y0,"#1f5fbf",4)+(p2>0?ARW(x1,y0,x1+(xe-x1)*p2,y0+(ye-y0)*p2,"#2e8b57",4):"")+(p3>0?ARW(x0,y0,x0+(xe-x0)*p3,y0+(ye-y0)*p3,RC,5):"")+TX(x0+k*x/2,y0+20,"X","middle","#1f5fbf")+(p2>=1?TX(Math.max(16,Math.min(380,(x1+xe)/2+16)),(y0+ye)/2-6,"Y","middle","#1c6b40"):"")+`<circle cx="${x0}" cy="${y0}" r="4"/>`;},
+  ([x,y,a])=>{const R=Math.sqrt(x*x+y*y+2*x*y*Math.cos(a*D_));return a===90?`Right angle, so R = √(${x}² + ${y}²) = <b class="win">${R.toFixed(0)} N</b>`:a===0?`Same direction, so just add: ${x} + ${y} = <b class="win">${x+y} N</b>`:a===180?`Opposite directions, so subtract: <b class="win">${Math.abs(x-y)} N</b>`:`Not a right angle, so use a scale drawing. The orange arrow is <b class="win">${R.toFixed(0)} N</b>.`;},"0 0 400 215",3000);},
+[RES](el){simViz(el,"Split the weight of a box on a slope into two parts.",[["Weight",50,200,10,120," N"],["Slope angle",5,60,5,25,"°"]],([W,a],p)=>{
+  const d=a*D_,L=230,bx=40,by=205,tx=bx+L*Math.cos(d),ty=by-L*Math.sin(d),m=.6,cx=bx+L*m*Math.cos(d)-14*Math.sin(d),cy=by-L*m*Math.sin(d)-14*Math.cos(d),k=.62*W*p,s=Math.sin(d),c=Math.cos(d);
+  return `<path d="M${bx} ${by}H${Math.max(tx,bx+120)}M${bx} ${by}L${tx} ${ty}" class="mgx"/><g transform="translate(${cx} ${cy}) rotate(${-a})"><rect x="-18" y="-14" width="36" height="28" rx="3" fill="#cfd8e3"/></g>${ARW(cx,cy,cx,cy+k,"#14213d",4)}${ARW(cx,cy,cx-k*s*c,cy+k*s*s,RC,4)}${ARW(cx,cy,cx+k*c*s,cy+k*c*c,"#2e8b57",4)}${TX(300,150,`W = ${W} N`,"start")}${TX(300,172,`down: ${(W*s).toFixed(0)} N`,"start",RC)}${TX(300,194,`into: ${(W*c).toFixed(0)} N`,"start","#1c6b40")}${TX(bx+46,by-5,a+"°","start")}`;},
+  ([W,a])=>`Down the slope: ${W} × sin ${a}° = <b class="win">${(W*Math.sin(a*D_)).toFixed(0)} N</b>. Into the slope: ${W} × cos ${a}° = <b class="win">${(W*Math.cos(a*D_)).toFixed(0)} N</b>. At a constant speed, friction must be ${(W*Math.sin(a*D_)).toFixed(0)} N.`,"0 0 420 230",1600);},
+[EQM](el){simViz(el,"Hang traffic lights from a wire. Watch the tension as the wire gets flatter.",[["Weight",50,300,10,150," N"],["Wire angle to the horizontal",5,60,5,20,"°"]],([W,a],p)=>{
+  const d=a*D_,h=150*Math.tan(Math.min(a,38)*D_),y=22+h,T=W/2/Math.sin(d),k=Math.min(.28,120/T)*p;
+  return `<rect x="30" y="14" width="24" height="10"/><rect x="346" y="14" width="24" height="10"/><path d="M50 22H350" class="dsh"/><path d="M50 22L200 ${y}L350 22" class="mgx"/><rect x="190" y="${y}" width="20" height="46" rx="3" fill="#39424e"/><circle cx="200" cy="${y+9}" r="5" fill="#e4572e"/><circle cx="200" cy="${y+23}" r="5" fill="#ffd23f"/><circle cx="200" cy="${y+37}" r="5" fill="#2e8b57"/>${ARW(200,y,200-k*T*Math.cos(Math.min(a,38)*D_),y-k*T*Math.sin(Math.min(a,38)*D_),RC,4)}${ARW(200,y,200+k*T*Math.cos(Math.min(a,38)*D_),y-k*T*Math.sin(Math.min(a,38)*D_),RC,4)}${TX(92,205,`T = ${T.toFixed(0)} N`,"middle",RC)}${TX(300,205,`W = ${W} N`)}`;},
+  ([W,a])=>`2T sin ${a}° = ${W}, so T = ${FR(W,`2 × sin ${a}°`)} = <b class="win">${(W/2/Math.sin(a*D_)).toFixed(0)} N</b>. ${a<=10?"Nearly flat: the tension is far bigger than the weight.":a===30?"At 30° the tension equals the weight.":"Make the wire flatter and watch T grow."} ${a>35?"(Picture not to scale at steep angles.)":""}`,"0 0 400 218",1400);}};
+
+const GEN={
+[SCV]:[
+ BANK([["Which of these is a vector?","momentum",[["kinetic energy","Energy has no direction."],["power","Power is energy per second. No direction."],["density","Mass per volume has no direction."]],"Momentum = mass × velocity, so it points the way the object moves."],
+  ["Which of these is a scalar?","work done",[["weight","Weight is a force. It points down."],["acceleration","It has a direction."],["displacement","It has a direction, unlike distance."]],"Work is energy transferred, so it has no direction."],
+  ["Which of these is a vector?","weight",[["mass","Mass is only an amount."],["speed","Speed has no direction. Velocity does."],["efficiency","It is just a ratio."]],"Weight is a force and acts downwards."],
+  ["Which pair is one scalar and one vector, in that order?","distance, displacement",[["velocity, speed","That is a vector and then a scalar."],["force, momentum","Both are vectors."],["energy, time","Both are scalars."]],"Distance has size only. Displacement has direction too."]]),
+ BANK([["Which expression gives a vector?","mass × acceleration",[["force × distance moved in its direction","That is work, a scalar."],["density × volume","That is mass, a scalar."],["power × time","That is energy, a scalar."]],"Mass × acceleration is force, a vector."],
+  ["Which expression gives a scalar?",FR("work done","time"),[["mass × velocity","That is momentum, a vector."],["mass × g","That is weight, a vector."],[FR("change in velocity","time"),"That is acceleration, a vector."]],"Work ÷ time is power, a scalar."],
+  ["Which expression gives a vector?",FR("displacement","time"),[[FR("distance","time"),"That is speed, a scalar."],["½ × mass × speed²","That is kinetic energy, a scalar."],[FR("mass","volume"),"That is density, a scalar."]],"Displacement ÷ time is velocity, a vector."]]),
+ ()=>{const [a,b]=pick([[3,4],[6,8],[5,12],[9,12],[8,15]]),k=pick([1,2,5,10]),x=a*k,y=b*k,d=pick([0,1]);return num(`A student walks ${x} m east, then ${y} m north. What is the ${d?"size of the displacement":"distance walked"}?`,d?Math.hypot(x,y):x+y," m",[[d?x+y:Math.hypot(x,y),d?"That is the distance. Displacement is the straight line from start to end.":"That is the displacement. Distance is the whole path."],[y-x,"You only subtract when the directions are opposite."],[y,"That is only the second part."]],[["Rule",d?"displacement = √(x² + y²)":"distance = add the lengths"],["Put in",d?`√(${x}² + ${y}²)`:`${x} + ${y}`]]);}],
+[ADD]:[
+ ()=>{const x=rnd(3,20),y=rnd(3,20);return num(`Two forces, ${x} N and ${y} N, act at right angles. What is the size of the resultant?`,Math.hypot(x,y)," N",[[x+y,"You only add when they point the same way."],[Math.sqrt(Math.abs(x*x-y*y)),"Add the squares, don't subtract them."],[x*x+y*y,"You forgot the square root."]],[["Formula","R = √(x² + y²)"],["Put in",`√(${x}² + ${y}²)`]]);},
+ ()=>{const v=rnd(3,12),h=rnd(3,12);return num(`A parachutist falls at ${v}${MS} and drifts sideways at ${h}${MS}. What is the angle of the velocity to the <b>vertical</b>?`,Math.atan(h/v)/D_,"°",[[Math.atan(v/h)/D_,"That is the angle to the horizontal."],[Math.asin(Math.min(h,v)/Math.max(h,v))/D_,"sin needs the resultant on the bottom."],[h/v,"You forgot the tan⁻¹."]],[["Formula","tan θ = "+FR("horizontal","vertical")],["Put in","θ = tan⁻¹("+FR(h,v)+")"]]);},
+ ()=>{const d=rnd(120,180,10),u=d-rnd(10,60,5),s=rnd(10,60,5);return num(`Three forces act on a drone: ${u} N up, ${d} N down and ${s} N to the right. What is the size of the resultant?`,Math.hypot(d-u,s)," N",[[d-u+s,"Up and right are at right angles, so use Pythagoras."],[Math.sqrt(d*d-u*u+s*s),"Subtract first, then square: (d − u)², not d² − u²."],[d-u,"You left out the sideways force."]],[["First",`down − up = ${d} − ${u} = ${d-u} N`],["Put in",`√(${d-u}² + ${s}²)`]]);},
+ ()=>{const k=pick([50,100,200,250]),c=rnd(6,14,.1);return num(`In a scale drawing 1 cm stands for ${k} N. The resultant line is ${c} cm long. What is the resultant force?`,k*c," N",[[c/k,"Multiply by the scale, don't divide."],[k/c,"Length × scale gives the force."],[k*c/2,"There is no need to halve."]],[["Formula","force = length × scale"],["Put in",`${c} × ${k}`]]);},
+ BANK([["Which diagram shows R as the resultant of X and Y?",VD([[10,20,90,20,"X",44,14],[90,20,120,80,"Y",112,48],[10,20,120,80,"R",48,62,RC]]),[[VD([[10,20,90,20,"X",44,14],[90,20,120,80,"Y",112,48],[120,80,10,20,"R",48,62,RC]]),"The size is right, but R points backwards."],[VD([[10,20,90,20,"X",44,14],[10,20,40,80,"Y",10,58],[40,80,90,20,"R",72,62,RC]]),"X and Y are not tip to tail. This R is X − Y."],[VD([[10,20,90,20,"X",44,14],[10,20,40,80,"Y",10,58],[90,20,40,80,"R",72,62,RC]]),"X and Y are not tip to tail. This R is Y − X."]],"X, then Y from its tip. R goes from the start of X to the end of Y."],["Two forces of 6 N and 10 N act on an object. Which resultant is impossible?","17 N",[["4 N","Opposite directions: 10 − 6 = 4."],["12 N","Possible at some angle between 4 N and 16 N."],["16 N","Same direction: 10 + 6 = 16."]],"The resultant is always between 4 N and 16 N."]])],
+[RES]:[
+ ()=>{const F=rnd(20,200,5),a=rnd(15,75,5);return num(`A rope pulls a sledge with a force of ${F} N at ${a}° to the horizontal. What is the horizontal component?`,F*Math.cos(a*D_)," N",[[F*Math.sin(a*D_),"That is the vertical component. The horizontal is next to the angle, so use cos."],[F/Math.cos(a*D_),"A component is never bigger than the force."],[F*Math.tan(a*D_),"tan links the two components, not the force."]],[["Formula","next to the angle: F cos θ"],["Put in",`${F} × cos ${a}°`]]);},
+ ()=>{const W=rnd(100,900,20),a=rnd(10,40,2);return num(`A box of weight ${W} N slides at a constant speed down a ramp at ${a}° to the horizontal. What is the friction?`,W*Math.sin(a*D_)," N",[[W*Math.cos(a*D_),"That is the part into the ramp."],[W,"Only part of the weight acts along the ramp."],[W/Math.sin(a*D_),"Multiply by sin, don't divide."]],[["Think","constant speed, so friction = part of W down the ramp"],["Put in",`${W} × sin ${a}°`]]);},
+ ()=>{const A=rnd(20,80,2),B=rnd(20,80,2),x=rnd(12,40),y=rnd(12,40);return num(`Two boats pull a ship. Boat A pulls with ${A} kN at ${x}° to the forwards direction. Boat B pulls with ${B} kN at ${y}° on the other side. What is the total forwards force?`,A*Math.cos(x*D_)+B*Math.cos(y*D_)," kN",[[A*Math.sin(x*D_)+B*Math.sin(y*D_),"Forwards is next to each angle, so use cos."],[Math.abs(A*Math.cos(x*D_)-B*Math.cos(y*D_)),"Both boats pull forwards, so add."],[Math.hypot(A,B),"The ropes are not at right angles to each other."]],[["Formula","F<sub>A</sub> cos θ<sub>A</sub> + F<sub>B</sub> cos θ<sub>B</sub>"],["Put in",`${A} × cos ${x}° + ${B} × cos ${y}°`]]);},
+ ()=>{const h=rnd(30,300,10),a=rnd(20,65,5);return num(`The horizontal part of a force is ${h} N. The force is at ${a}° to the vertical. What is the force?`,h/Math.sin(a*D_)," N",[[h/Math.cos(a*D_),"The horizontal part is opposite this angle, so use sin."],[h*Math.sin(a*D_),"The whole force must be bigger than its part."],[h*Math.cos(a*D_),"Use sin, and divide."]],[["Formula","F sin θ = horizontal part"],["Put in",FR(h,`sin ${a}°`)]]);}],
+[EQM]:[
+ ()=>{const W=rnd(40,400,10),a=rnd(8,50,2);return num(`Lights of weight ${W} N hang from the middle of a wire. Each side is at ${a}° to the horizontal. What is the tension?`,W/2/Math.sin(a*D_)," N",[[W/Math.sin(a*D_),"Two sides share the weight. You missed the 2."],[W/2/Math.cos(a*D_),"The vertical part of T is opposite this angle: use sin."],[2*W*Math.sin(a*D_),"Rearrange 2T sin θ = W by dividing."]],[["Vertical","2T sin θ = W"],["Put in",FR(W,`2 × sin ${a}°`)]]);},
+ ()=>{const m=rnd(.5,4,.1),a=rnd(20,60,2);return num(`A knot is at rest. A ${m} kg mass hangs below it, one string is horizontal and the other string is at ${a}° to the vertical. What is the tension in the sloping string?`,m*9.81/Math.cos(a*D_)," N",[[m*9.81/Math.sin(a*D_),"The vertical part is next to this angle, so use cos."],[m*9.81*Math.cos(a*D_),"The tension must be bigger than the weight."],[m/Math.cos(a*D_),"Use the weight mg, not the mass."]],[["Vertical","T cos θ = mg"],["Put in",FR(`${m} × 9.81`,`cos ${a}°`)]]);},
+ ()=>{const h=rnd(100,500,10),a=rnd(20,50);return num(`Water pushes a buoy sideways with ${h} N. The chain pulls at ${a}° to the vertical and holds the buoy still. What is the force from the chain?`,h/Math.sin(a*D_)," N",[[h/Math.cos(a*D_),"The horizontal part is opposite this angle: use sin."],[h*Math.sin(a*D_),"Divide by sin. The force is bigger than its part."],[h,"The chain also pulls down, so its force is bigger than this."]],[["Horizontal","F sin θ = push of the water"],["Put in",FR(h,`sin ${a}°`)]]);},
+ BANK([["Three forces act on an object in equilibrium. What do they make when drawn tip to tail?","a closed triangle",[["a straight line","Only if they all act along one line."],["a triangle with a gap","A gap would mean there is a resultant."],["a right-angled triangle every time","It does not have to have a right angle."]],"Back to the start means the resultant is zero."],["A wire holds up a sign. The wire is pulled flatter. What happens to the tension?","It increases",[["It decreases","sin θ gets smaller, and it is on the bottom of T = W ÷ (2 sin θ)."],["It stays the same","The weight stays the same, not the tension."],["It becomes zero","The wire must still hold the sign up."]],"The vertical parts must still add to W, so T must grow."],["An object moves at a constant velocity. What can you say about the forces?","The resultant force is zero",[["There are no forces","There can be many, as long as they balance."],["There is a force in the direction of motion","No resultant force is needed to keep moving."],["Only its weight acts","Then it would accelerate."]],"Constant velocity is equilibrium too."]])]};
+
+const PAPER=[
+PM("Jan 2022 Q2",SCV,"Choose the row that says correctly whether force, mass and acceleration are vectors or scalars.","Ask \"which way?\" for each one.",
+ ["scalar, vector, scalar","scalar, scalar, vector","vector, vector, scalar","vector, scalar, vector"],"D",["All three are the wrong way round.","Force has a direction.","Mass has no direction. Acceleration has one.","Force and acceleration have direction. Mass does not."],
+ [T("Force: which way? Yes, so vector. Mass: which way? No sense, so scalar"),M("Acceleration has a direction, so vector: <b>D</b>")]),
+PM("Jun 2022 Q3",SCV,"Which of these is a scalar quantity?","Which one has no direction?",
+ ["force","momentum","velocity","work"],"D",["A force always acts in a direction.","It points the same way as the velocity.","Velocity is speed in a direction.","Work is energy transferred, with no direction."],
+ [M("Work done is energy transferred, and energy has no direction: <b>D</b>")]),
+PM("Oct 2022 Q2",SCV,"Which of these quantities is a vector?","Which one contains a velocity?",
+ ["energy","mass","momentum","power"],"C",["Energy has no direction.","Mass is only an amount.","Mass × velocity, so it has the direction of the velocity.","Energy per second has no direction."],
+ [M("Momentum = mass × <b>velocity</b>, so it has a direction: <b>C</b>")]),
+PM("Jan 2023 Q1",SCV,"Which of these is a scalar quantity?","Weight is a force. Displacement has a direction.",
+ ["displacement","moment of a force","power","weight"],"C",["Displacement is distance in a direction.","A moment acts clockwise or anticlockwise.","Energy per second: size only.","Weight is a force, straight down."],
+ [M("Power = energy ÷ time. Both are scalars, so power is a scalar: <b>C</b>")]),
+PM("Jun 2023 Q1",SCV,"Which of these is a vector quantity?","Which one is a force?",
+ ["efficiency","kinetic energy","power","weight"],"D",["It is a ratio with no unit and no direction.","The v² removes the direction.","Energy per second has no direction.","Weight is a force, so it acts downwards."],
+ [M("Weight is a <b>force</b>, so it has a direction: <b>D</b>")]),
+PM("Jun 2024 Q4",SCV,"Which expression gives a vector quantity?","Work out what each expression equals first.",
+ ["density × volume","force × distance moved in direction of force","mass × velocity","power × time"],"C",["That is mass, a scalar.","That is work done, a scalar.","That is momentum, a vector.","That is energy, a scalar."],
+ [T("A = mass, B = work, C = momentum, D = energy"),M("Only momentum has a direction: <b>C</b>")]),
+PM("Oct 2024 Q2",SCV,"Which row gives <b>two</b> vector quantities?","Find the scalar in each wrong row.",
+ ["acceleration and weight","displacement and kinetic energy","strain and velocity","Young modulus and mass"],"A",["Both have a direction.","Kinetic energy is a scalar.","Strain is a ratio, a scalar.","Both are scalars."],
+ [M("Acceleration and weight both have a direction: <b>A</b>")]),
+PM("Jan 2025 Q3",SCV,"Choose the row that is correct for acceleration and work done.","One of them is energy.",
+ ["scalar, scalar","scalar, vector","vector, scalar","vector, vector"],"C",["Acceleration has a direction.","Both are the wrong way round.","Acceleration has direction. Work is energy.","Work comes from a force, but it is energy, so it is a scalar."],
+ [M("Acceleration is a vector. Work done is energy transferred, a scalar: <b>C</b>")]),
+
+PM("Jan 2022 Q4",ADD,"A parachutist has a vertical velocity of 5.0"+MS+" and a horizontal velocity of 8.0"+MS+". She comes down at an angle θ to the <b>vertical</b>. Choose the magnitude and the angle.","The two parts are at right angles. Which side is opposite θ?",
+ ["√(8² − 5²) and tan⁻¹ "+FR("8","5"),"√(8² − 5²) and sin⁻¹ "+FR("5","8"),"√(8² + 5²) and tan⁻¹ "+FR("8","5"),"√(8² + 5²) and sin⁻¹ "+FR("5","8")],"C",["Pythagoras for the longest side needs a plus.","Needs a plus, and sin needs the resultant on the bottom.","Pythagoras with a plus, and tan θ = horizontal ÷ vertical.","The size is right, but sin θ = opposite ÷ resultant, not 5 ÷ 8."],
+ [FS("Magnitude","√(8² + 5²) = 9.4"+MS),FS("Angle","θ is at the vertical line, so the horizontal 8 is opposite: tan θ = "+FR("8","5")),FS("Answer","<b>C</b> (the angle is 58°)",1),TIP("Always check which line the angle is measured from.")]),
+PM("Oct 2022 Q7",ADD,"Two forces X and Y act at a point. Which vector diagram shows the size and direction of their resultant?","Draw X. Where should Y start?",
+ [VD([[10,15,95,15,"X",48,12],[10,15,36,75,"Y",8,52],[36,75,95,15,"",0,0,RC]]),VD([[10,15,95,15,"X",48,12],[10,15,36,75,"Y",8,52],[95,15,36,75,"",0,0,RC]]),VD([[10,15,95,15,"X",48,12],[95,15,121,75,"Y",116,45],[10,15,121,75,"",0,0,RC]]),VD([[10,15,95,15,"X",48,12],[95,15,121,75,"Y",116,45],[121,75,10,15,"",0,0,RC]])],"C",["X and Y both start at the same point, so they are not tip to tail.","X and Y both start at the same point again.","Y starts at the tip of X, and the resultant goes from start to end.","Tip to tail is right, but the resultant points back to the start."],
+ [T("Tip to tail: draw X, then start Y at the tip of X. That leaves C and D"),M("The resultant (orange) goes from the <b>start of X</b> to the <b>end of Y</b>: <b>C</b>")]),
+PM("Jan 2023 Q6",ADD,"A bubble has three forces on it: the wind P (up and to the left), the weight W (down) and the upthrust U (up, smaller than W). Which vector diagram shows the resultant force F?","Combine W and U first. Then go tip to tail.",
+ ["W − U and P tip to tail; F goes from the end back to the start","W − U and P tip to tail; F goes from the start to the end","W − U and P start at the same point; F points down and to the right","W − U and P start at the same point; F points up and to the left"],"B",["This F closes the triangle, so it would balance the other forces. It is not the resultant.","Start of W − U to the end of P.","P and W − U are not tip to tail.","P and W − U are not tip to tail."],
+ [FS("Same line","W and U are along one line: W − U, downwards"),FS("Tip to tail","Draw W − U down. Start P at its tip"),CK(ADD,"Where does the resultant F go?",[["From the start of W − U to the tip of P",1,"Start of the first arrow to the end of the last."],["From the tip of P back to the start",0,"That is the force that would balance them."],["From the tip of W − U to the tip of P",0,"That line is P itself."]]),FS("Answer","F from start to end: <b>B</b>",1)]),
+PM("Jun 2025 Q7",ADD,"A helicopter has forces of 14 500 N up, 15 000 N down and 200 N to the right. Which expression gives the resultant?","Deal with the two forces on the same line first.",
+ ["(15 000² − 14 500²) + 200²","√((15 000² − 14 500²) + 200²)","(15 000 − 14 500)² + 200²","√((15 000 − 14 500)² + 200²)"],"D",["Squared too early, and no square root.","Subtract first, then square. 15 000² − 14 500² is not 500².","The square root is missing.","500 N down and 200 N right, at right angles."],
+ [FS("Same line","15 000 − 14 500 = 500 N down"),FS("Right angles","R = √(500² + 200²)"),FS("Answer","539 N, expression <b>D</b>",1)]),
+PQ("Oct 2024 Q11",ADD,"Forces of 1200 N (right) and 2300 N (down) act on an object at right angles. Find the size of the resultant using a <b>scaled vector diagram</b> (2).",
+ ["Choose a scale so that both lines fit the grid.","Measure the resultant and turn it back into newtons."],
+ [FS("Scale","1 cm = 200 N, so draw 6.0 cm and 11.5 cm"),FS("Draw","The two arrows tip to tail at right angles, to scale, with labels and the resultant drawn in",1),CK(ADD,"The resultant line measures 13.0 cm. The scale is 1 cm = 200 N. What is the force?",[["2600 N",1,"13.0 × 200 = 2600."],["3500 N",0,"That adds the two forces. They are at right angles."],["65 N",0,"Multiply by the scale, don't divide."]]),FS("Answer","13.0 × 200 = <b>2600 N</b>",1),
+  TIP("Check with Pythagoras: √(2300² + 1200²) = 2594 N. The question asks for a drawing, so a calculation alone is not enough."),
+  CMP(["Middle",1,2,"Correct triangle, 1 cm = 200 N, but the answer is written as 13 N.",[[1,"Correct scaled diagram"],[0,"The length was not turned back into a force"]]],["Best",2,2,"Scale 1 cm = 200 N. 6.0 cm right, 11.5 cm down, tip to tail with arrows. Resultant 13.0 cm = 2600 N.",[[1,"Scaled diagram with labels and arrows"],[1,"About 2600 N"]]],["Worst",0,2,"1200 + 2300 = 3500 N",[[0,"No diagram"],[0,"Forces at right angles cannot just be added"]]])]),
+
+PM("Oct 2024 Q5",RES,"A box slides down a slope at a constant speed. Which statement explains why its speed is constant?","Constant speed means zero resultant force. In which direction?",
+ ["The component of weight parallel to the slope is equal to the resistive forces.","The component of weight parallel to the slope is greater than the resistive forces.","The component of weight perpendicular to the slope is equal to the resistive forces.","The component of weight perpendicular to the slope is greater than the resistive forces."],"A",["Along the slope the forces balance.","Then the box would speed up.","That component is balanced by the push of the slope.","It acts into the slope, so it cannot balance friction."],
+ [T("Constant speed, so no resultant force along the slope"),M("Part of the weight down the slope = resistive forces up the slope: <b>A</b>")]),
+PM("Oct 2024 Q9",RES,"Boat A pulls a ship at 31° to the forwards direction. Boat B pulls at 27° on the other side. Which expression gives the total forwards force?","Is the forwards direction next to the angle or opposite it?",
+ ["F<sub>A</sub> sin 31° + F<sub>B</sub> cos 27°","F<sub>A</sub> sin 31° + F<sub>B</sub> sin 27°","F<sub>A</sub> cos 31° + F<sub>B</sub> cos 27°","F<sub>A</sub> cos 31° + F<sub>B</sub> sin 27°"],"C",["Boat A needs cos too.","Those are the sideways parts.","Forwards is next to both angles.","Boat B needs cos too."],
+ [FS("Rule","Next to the angle: F cos θ"),FS("Answer","Both angles are measured from forwards: F<sub>A</sub> cos 31° + F<sub>B</sub> cos 27°: <b>C</b>",1)]),
+PM("Jun 2025 Q8",RES,"A box of weight W slides down a ramp at θ to the horizontal. Friction F acts up the ramp. Which is correct at a constant speed?","Which part of W acts along the ramp?",
+ ["F = W cos θ","F &lt; W cos θ","F = W sin θ","F &lt; W sin θ"],"C",["W cos θ acts into the ramp.","W cos θ is not along the ramp.","No resultant along the ramp, so they are equal.","Then the box would speed up."],
+ [FS("Along the ramp","The part of the weight down the ramp is W sin θ"),FS("Answer","Constant speed: F = <b>W sin θ</b>: <b>C</b>",1)]),
+
+PM("Jan 2025 Q10",EQM,"Traffic lights of weight W hang from the middle of a wire. Both sides are at θ to the horizontal. Which expression gives the tension?","Write \"up = down\". How many tensions pull up?",
+ ["2W sin θ",FR("W","2 sin θ"),"2W cos θ",FR("W","2 cos θ")],"B",["Rearranged the wrong way.","From 2T sin θ = W.","Wrong component, and rearranged the wrong way.","cos gives the horizontal part here."],
+ [FS("Vertical","T sin θ + T sin θ = W"),FS("Rearrange","T = "+FR("W","2 sin θ")),FS("Answer","<b>B</b>",1)]),
+PM("Jun 2025 Q5",EQM,"A picture of weight W hangs from a wire that pulls with forces T<sub>1</sub> and T<sub>2</sub>. Choose the correct vector equation.","The picture is at rest. What is the vector sum of all the forces?",
+ ["W = T<sub>1</sub> + T<sub>2</sub>","W + T<sub>1</sub> + T<sub>2</sub> = 0","W = T<sub>1</sub> − T<sub>2</sub>","W + T<sub>1</sub> − T<sub>2</sub> = 0"],"B",["These are vectors. T<sub>1</sub> + T<sub>2</sub> points up and W points down, so they are not equal.","At rest, so all three add to zero.","The forces are added, not subtracted.","T<sub>2</sub> must be added too."],
+ [T("At rest means equilibrium, so the resultant is zero"),M("Vector sum of <b>all</b> the forces = 0: <b>B</b>")]),
+PQ("Jun 2022 Q16",EQM,"A kite of weight 24 N is held in equilibrium by a string. The wind pushes with 70 N at 43° to the vertical. <b>(a)</b> Find the tension with a scaled vector diagram (4). <b>(b)</b> A mass holder is hung on the string so that part of the string is horizontal, and a photograph is taken. Describe how to find T from the photograph (5).",
+ ["(a) Equilibrium means a closed triangle. The tension takes you back to the start.","(b) Three forces act at the knot. Which one pulls upwards?","(b) What can you measure on a photograph?"],
+ [FS("(a) Scale","State a scale, for example 1 cm = 10 N, and draw the weight 2.4 cm straight down",1),FS("(a) Draw","From its tip, draw the wind force 7.0 cm at 43° to the vertical",1),
+  CK(EQM,"(a) How do you find the tension on the drawing?",[["Close the triangle: from the end of the wind arrow back to the start",1,"In equilibrium the three arrows come back to the start."],["From the start to the end of the wind arrow",0,"That is the resultant of the wind and the weight. The tension is opposite to it."],["Add 24 and 70",0,"The forces are not along the same line."]]),
+  FS("(a) Close it","Draw the third side with its arrow. It is the tension",1),FS("(a) Answer","It measures about 5.5 cm, so T ≈ <b>55 N</b>",1),
+  TIP("Check with components: 70 sin 43° = 47.7 N across, 70 cos 43° − 24 = 27.2 N up. T = √(47.7² + 27.2²) = 55 N."),
+  FS("(b) 1","Find the total mass of the holder and masses, and work out the weight W = mg",1),FS("(b) 2","The knot is in equilibrium with three forces: T, the horizontal string's tension and W",1),FS("(b) 3","Use a protractor on the photograph to measure the angle θ between the sloping string and the vertical",1),FS("(b) 4","Only T has a vertical part to balance W, so T cos θ = W",1),FS("(b) 5","Calculate T = "+FR("W","cos θ"),1),
+  CMPP("part (a)",["Best",4,4,"Scale 1 cm = 10 N. 2.4 cm down, then 7.0 cm at 43° to the vertical, then the closing side with an arrow, 5.5 cm. T = 55 N.",[[1,"Scale and weight"],[1,"Wind force at the right angle"],[1,"Closed triangle"],[1,"In the range 53 to 57 N"]]],["Worst",0,4,"T = 70 − 24 = 46 N",[[0,"No scale drawing"],[0,"The angle is ignored"],[0,"No triangle"],[0,"Wrong value"]]],["Middle",2,4,"Draws 2.4 cm down and 7.0 cm at 43° to the <b>horizontal</b>, closes the triangle and measures it. T = 56 N.",[[1,"Scale and weight"],[0,"The angle must be from the vertical"],[1,"Closed triangle"],[0,"The value comes from a wrong triangle, so it is not worth the mark"]]]),
+  CMPP("part (b)",["Middle",3,5,"Find the weight of the masses with W = mg. Measure the angle of the string on the photo with a protractor. Then T = W ÷ cos θ.",[[1,"Weight from the mass"],[0,"Does not say the knot is in equilibrium"],[1,"Angle from the photograph"],[0,"Does not say why: the vertical part of T balances W"],[1,"Final equation"]]],["Worst",1,5,"Measure the length of the string on the photo and use W = mg.",[[1,"Weight from the mass"],[0,"No mention of the forces at the knot"],[0,"A length does not help. Measure the angle"],[0,"No resolving"],[0,"No way to get T"]]],["Best",5,5,"W = mg for the holder and masses. The three forces at the knot balance. Measure θ between the string and the vertical on the photo. Vertically T cos θ = W, so T = W ÷ cos θ.",[[1,"Weight"],[1,"Equilibrium at the knot"],[1,"Angle measured with a protractor"],[1,"Resolved vertically"],[1,"Equation for T"]]])]),
+PQ("Jun 2023 Q17",EQM,"A buoy is held still by a chain. Water pushes it sideways with 260 N. The chain pulls with a force F at 33° to the vertical. <b>(a)(i)</b> Show that F is about 500 N (2). <b>(a)(ii)</b> The buoy displaces water of weight 2.9 kN. Find the weight of the buoy (3). <b>(b)</b> The sideways force increases. Explain how F and θ change (3).",
+ ["(a)(i) Which part of F balances the 260 N?","(a)(ii) The upthrust equals the weight of water displaced. What pulls down?","(b) Does the vertical part of F change?"],
+ [CK(EQM,"(a)(i) Which part of F balances the 260 N push?",[["F sin 33°",1,"The horizontal part is opposite the angle to the vertical."],["F cos 33°",0,"That is the vertical part."],["All of F",0,"F also pulls down."]]),
+  FS("(a)(i) Horizontal","F sin 33° = 260",1),FS("Answer","F = "+FR("260","sin 33°")+" = <b>477 N</b>, about 500 N",1),
+  FS("(a)(ii) Vertical","upthrust = weight + vertical part of F",1),FS("Put in","2900 = W + 477 × cos 33° = W + 400",1),FS("Answer","W = <b>2500 N</b>",1),
+  FS("(b) Vertical","The upthrust and the weight stay the same, so the vertical part of F stays the same",1),FS("(b) F","The horizontal part of F must increase to balance the bigger push, so <b>F increases</b>",1),FS("(b) Angle","tan θ = "+FR("horizontal part","vertical part")+", so <b>θ increases</b>",1),
+  CMPP("part (a)",["Worst",1,5,"(i) F cos 33° = 260, F = 310 N.<br>(ii) W = 2900 N because it floats.",[[0,"cos gives the vertical part"],[0,"310 is not about 500, so check again"],[1,"Upthrust is used to balance forces"],[0,"The pull of the chain is missing"],[0,"Wrong value"]]],["Best",5,5,"(i) F sin 33° = 260, F = 477 N.<br>(ii) 2900 = W + 477 cos 33°, W = 2500 N.",[[1,"Horizontal balance"],[1,"477 N, with extra figures"],[1,"Vertical balance"],[1,"Right numbers"],[1,"2500 N"]]],["Middle",3,5,"(i) F sin 33° = 260, F = 477 N.<br>(ii) W = 2900 + 477 cos 33° = 3300 N.",[[1,"Horizontal balance"],[1,"477 N"],[1,"Uses upthrust, weight and the vertical part of F"],[0,"The chain pulls down, so W = 2900 − 400"],[0,"Wrong value"]]]),
+  CMPP("part (b)",["Middle",1,3,"The push is bigger, so F gets bigger to balance it.",[[0,"Nothing about the vertical part staying the same"],[1,"F increases, with a reason"],[0,"The angle is not mentioned"]]],["Best",3,3,"Upthrust and weight do not change, so the vertical part of F is constant. The horizontal part must grow, so F grows. tan θ = horizontal ÷ vertical, so θ grows.",[[1,"Vertical part constant"],[1,"F increases"],[1,"θ increases, with a reason"]]],["Worst",0,3,"F gets smaller because the angle is bigger.",[[0,"No reason about the vertical part"],[0,"F increases"],[0,"No link between the angle and the components"]]])]),
+PQ("Jun 2024 Q19",EQM,"A person on a zip-line hangs from a wheel on a cable. <b>(a)</b> Draw the three forces on the accelerating person (3). <b>(b)(i)</b> The cable has a tension of 1200 N on each side and makes an angle of 144° at the wheel. Show that the force on the wheel from the cable is about 740 N (2). <b>(b)(ii)</b> The wire pulls the wheel with 800 N at 150° to that force. Find the resultant with a scaled vector diagram (4). <b>(c)</b> Explain why people of different mass reach the low point with about the same speed (3).",
+ ["(a) What touches the person? The wire and the air. And gravity acts too.","(b)(i) Half of 144° is 72°. Resolve each tension along the middle line.","(b)(ii) Tip to tail: the angle inside the triangle is 180° − 150° = 30°.","(c) Write an energy equation. What cancels?"],
+ [FS("(a) 1","<b>Weight</b>, straight down",1),FS("(a) 2","<b>Tension</b>, along the wire, up towards the wheel",1),FS("(a) 3","<b>Air resistance</b>, backwards, against the motion",1),
+  CK(EQM,"(b)(i) Which part of each 1200 N adds up along the middle line?",[["1200 cos 72°",1,"The middle line splits 144° into two angles of 72°."],["1200 sin 72°",0,"Those parts point opposite ways and cancel."],["1200 cos 144°",0,"Use the angle to the middle line, which is half."]]),
+  FS("(b)(i) Resolve","F = 2 × 1200 × cos 72°",1),FS("Answer","F = <b>742 N</b>, about 740 N",1),
+  FS("(b)(ii) Scale","State a scale, for example 1 cm = 100 N, and draw 7.4 cm for the cable force",1),FS("(b)(ii) Draw","From its tip draw 8.0 cm for the wire, turned by 150° from the first direction",1),FS("(b)(ii) Resultant","Join the start of the first arrow to the end of the second",1),FS("(b)(ii) Answer","It measures about 4.0 cm, so the resultant ≈ <b>400 N</b>",1),
+  TIP("Check: R² = 740² + 800² + 2 × 740 × 800 × cos 150°, which gives R = 403 N."),
+  FS("(c) Energy","With little friction, GPE lost = KE gained: mgh = ½mv²",1),FS("(c) Cancel","The mass <b>m cancels</b> from both sides, so v = √(2gh)",1),FS("(c) Link","Everyone starts at rest and drops the <b>same height</b>, so they reach about the same speed",1),
+  CMPP("part (a)",["Worst",0,3,"One arrow down called \"gravity\", and one arrow forwards called \"force\".",[[0,"Write \"weight\", not \"gravity\""],[0,"The tension in the wire is missing"],[0,"Nothing pushes the person forwards. Air resistance acts backwards"]]],["Middle",2,3,"Weight down, tension up along the wire.",[[1,"Weight"],[1,"Tension along the wire"],[0,"Air resistance is missing. The question asks for three forces"]]],["Best",3,3,"Weight down, tension along the wire towards the wheel, air resistance backwards.",[[1,"Weight"],[1,"Tension"],[1,"Air resistance against the motion"]]]),
+  CMPP("part (b)",["Best",6,6,"(i) 2 × 1200 × cos 72° = 742 N.<br>(ii) 1 cm = 100 N. 7.4 cm, then 8.0 cm with 30° inside the triangle. Resultant 4.0 cm = 400 N.",[[1,"Resolved along the middle line"],[1,"742 N"],[1,"Scale stated, first force"],[1,"Second force at the right angle"],[1,"Resultant from start to end"],[1,"About 400 N"]]],["Middle",3,6,"(i) 2 × 1200 × cos 72° = 742 N.<br>(ii) 1 cm = 100 N. Draws the angle inside the triangle as 150° and gets 1490 N.",[[1,"Resolved"],[1,"742 N"],[1,"Scale and first force"],[0,"Tip to tail, 150° between directions is 30° inside the triangle"],[0,"So the closing side is the wrong line"],[0,"1490 N is far too big for forces that pull almost opposite ways"]]],["Worst",0,6,"(i) 1200 + 1200 = 2400 N.<br>(ii) 740 + 800 = 1540 N",[[0,"The two tensions are not along one line"],[0,"Not about 740"],[0,"No scale drawing"],[0,"No angle used"],[0,"No resultant drawn"],[0,"Wrong value"]]]),
+  CMPP("part (c)",["Middle",1,3,"Because the GPE turns into KE, and mgh = ½mv².",[[1,"Energy equation"],[0,"Does not say that m cancels"],[0,"Does not say that the height is the same"]]],["Worst",0,3,"Because gravity is the same for everyone, so they fall at the same speed.",[[0,"No energy statement"],[0,"Nothing about mass cancelling"],[0,"Nothing about the height"]]],["Best",3,3,"mgh = ½mv² if friction is small. m cancels, so v = √(2gh). They all start at rest and drop the same height, so v is about the same.",[[1,"GPE lost = KE gained"],[1,"Mass cancels"],[1,"Same height, same start"]]])])
+];
+
+
+const TOPIC_NAME="WPH11 M2",TOPIC_NO='M2';
+
+const TOTAL=PAPER.reduce((s,q)=>s+q.marks,0);
+
+/* ---------- sketches ---------- */
+function sketch(kind){
+  const ie=kind==="ie",d=ie?[["Li",520],["Be",900],["B",801],["C",1086],["N",1402],["O",1314],["F",1681],["Ne",2081]]:[["70",9],["72",6],["74",1]];
+  const W=420,H=240,top=ie?2200:10,X=i=>60+i*(ie?48:120),Y=v=>200-v/top*170;
+  let s=`<svg class="sk" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><line x1="40" y1="200" x2="410" y2="200" stroke="#8a94a6"/><line x1="40" y1="200" x2="40" y2="20" stroke="#8a94a6"/>
+  <text x="46" y="16" font-size="12" fill="#5d6678">${ie?"1st ionisation energy / kJ per mol":"relative abundance"}</text><text x="340" y="232" font-size="12" fill="#5d6678">${ie?"element":"m/z"}</text>`;
+  if(ie)s+=`<polyline fill="none" stroke="#0f8b8d" stroke-width="2.5" points="${d.map((p,i)=>X(i)+","+Y(p[1])).join(" ")}"/>`;
+  d.forEach((p,i)=>{s+=ie?`<circle cx="${X(i)}" cy="${Y(p[1])}" r="4" fill="#14213d"/>`:`<line x1="${X(i)}" y1="200" x2="${X(i)}" y2="${Y(p[1])}" stroke="#0f8b8d" stroke-width="5"/>`;
+    s+=`<text x="${X(i)-8}" y="218" font-size="13" fill="#14213d">${p[0]}</text><text x="${X(i)-12}" y="${Y(p[1])-8}" font-size="11" fill="#5d6678">${p[1]}</text>`;});
+  return s+"</svg>";
+}
+
+/* ---------- state ---------- */
+const KEY="wph11_m2_v1";
+let S={name:"",started:false,done:false,cur:0,q:PAPER.map(()=>({phase:"attempt",hints:0,step:0,checks:{},finished:false}))};
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&o.q&&o.q.length===PAPER.length)S=o;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ---------- voice ---------- */
+const synth=window.speechSynthesis||null;let voice=null;
+function pickVoice(){if(!synth)return;const v=synth.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice;}
+function speakable(html){
+  const d=document.createElement("div");d.innerHTML=html;
+  d.querySelectorAll(".fr").forEach(e=>{const s=e.children;e.replaceWith(" "+s[0].textContent+" over "+s[1].textContent+" ");});
+  d.querySelectorAll(".rt").forEach(e=>{e.replaceWith(" "+e.textContent+" ");});
+  d.querySelectorAll("sup").forEach(e=>{const t=e.textContent.trim();e.replaceWith(t==="2"?" squared ":t==="3"?" cubed ":" to the power "+t+" ");});
+  d.querySelectorAll(".mks").forEach(e=>e.replaceWith(" for "+e.textContent.replace(/[()]/g,"")+" marks. "));
+  let t=d.textContent;
+  const map=[[/WMA11\/01 · /g,""],[/ · Q(\d+) · /g," question $1, "],[/marksOpen/g,"marks. Open"],[/√/g," root "],[/∛/g," cube root of "],[/²/g," squared "],[/³/g," cubed "],[/⁴/g," to the fourth "],[/⁵/g," to the fifth "],[/−/g," minus "],[/×/g," times "],[/÷/g," divided by "],[/≥/g," greater than or equal to "],[/≤/g," less than or equal to "],[/>/g," greater than "],[/</g," less than "],[/≠/g," not equal to "],[/⇒/g,", so "],[/→/g," becomes "],[/θ/g," theta "],[/½/g," a half "],[/¼/g," a quarter "],[/¾/g," three quarters "],[/°/g," degrees "],[/±/g," plus or minus "],[/\+/g," plus "],[/=/g," equals "],[/∫/g," integral of "],[/″/g," double dash "],[/′/g," dash "],[/₁/g," 1 "],[/₂/g," 2 "],[/π/g," pi "],[/\(a\)/g,"part a."],[/\(b\)/g,"part b."],[/\(c\)/g,"part c."],[/\bf\(/g,"f of ("],[/\s+/g," "]];
+  for(const [a,b] of map)t=t.replace(a,b);
+  return t.trim();
+}
+function say(html){if(!synth||!document.getElementById("voiceOn").checked)return;synth.cancel();const u=new SpeechSynthesisUtterance(speakable(html));u.rate=+document.getElementById("rate").value;if(voice)u.voice=voice;u.lang=voice?voice.lang:"en-GB";synth.speak(u);}
+document.getElementById("stopBtn").onclick=()=>synth&&synth.cancel();
+
+/* ---------- helpers ---------- */
+const $m=document.getElementById("main"),$n=document.getElementById("nav");
+const checkIdx=i=>PAPER[i].steps.map((s,j)=>s.c?j:-1).filter(j=>j>=0);
+function solved(i,idx){const ch=S.q[i].checks[idx];return !!(ch&&ch.tried.some(k=>PAPER[i].steps[idx].c.o[k][1]));}
+function firstRight(i,idx){const ch=S.q[i].checks[idx];return !!(ch&&ch.tried.length&&PAPER[i].steps[idx].c.o[ch.tried[0]][1]);}
+function qScore(i){const ids=checkIdx(i);return [ids.filter(j=>firstRight(i,j)).length,ids.length];}
+
+/* ---------- rendering ---------- */
+function renderNav(){
+  let h=`<h4>M2 questions</h4>`;
+  PAPER.forEach((q,i)=>{const st=S.q[i];const cls=st.finished?"done":st.phase!=="attempt"?"part":"";const [a,b]=qScore(i);
+    if(i===0||PAPER[i-1].group!==q.group)h+=`<h4>${q.group}</h4>`;
+    h+=`<button class="${S.started&&!S.done&&S.cur===i?"cur":""}" data-i="${i}"><span class="dot ${cls}"></span>${q.n} <small>${q.topic}</small><span class="mk">${st.finished?a+"/"+b:""}</span></button>`;});
+  h+=`<button data-i="res" class="${S.done?"cur":""}" style="margin-top:8px;font-weight:600">Concept report</button>`;
+  $n.innerHTML=h;
+  $n.querySelectorAll("button").forEach(b=>b.onclick=()=>{S.started=true;if(b.dataset.i==="res")S.done=true;else{S.done=false;S.cur=+b.dataset.i;}save();render();});
+}
+function render(){synth&&synth.cancel();renderNav();drawTabs();if(VIEW){drawView();return;}if(!S.started)renderStart();else if(S.done)renderResults();else{renderQ();window.scrollTo(0,0);}}
+
+function renderStart(){
+  const n=PAPER.reduce((s,q,i)=>s+checkIdx(i).length,0);
+  $m.innerHTML=`<div class="card"><h1>M2 · Scalars, Vectors and Resolving</h1>
+  <p><b>Every past-paper question of M2</b> from your Topical Booklet (${TOTAL} marks), grouped by concept, with <b>${n} checks</b>. Page numbers are for the PDF <b>WPH11_Unit1_Topical_Booklet</b> from Sir Wasi's study pack (228 pages; ask on WhatsApp for a copy). Keep it open next to this page.</p>
+  <ol><li><b>Read the concept notes</b>, then try the question in your guide. Take a hint if you need one.</li>
+  <li><b>Walk through the answer</b> step by step, read aloud. Each "1 mark" badge is one of the marks printed for that question.</li>
+  <li><b>Answer the checks.</b> You can't move on until each one is right. Your first try is what counts in the report.</li></ol>
+  <p>Then use the <b>Quiz maker</b> for fresh questions, and <b>My progress</b> to see each day. Everything saves in this browser, so always use the same phone or laptop.</p>
+  <h3>Your name</h3><input type="text" id="nm" placeholder="your name" value="${S.name.replace(/[<>&"]/g,"")}">
+  <div class="btns"><button class="b pri" id="go">Start</button></div>
+  <p class="note" style="margin-top:18px">Questions are Pearson Edexcel WPH11/01 past-paper items (© Pearson), read from your Topical Booklet. Marks per part are the ones printed there. The marking points follow The Classes Worked Solutions, not Pearson's official mark scheme. Not produced or endorsed by Pearson. Prepared by The Classes.</p></div>`;
+  document.getElementById("go").onclick=()=>{S.name=document.getElementById("nm").value.trim();S.started=true;S.cur=0;save();render();};
+}
+
+function renderQ(){
+  const i=S.cur,q=PAPER[i],st=S.q[i];
+  let h=`${CONCEPT(i)}<div class="card"><div class="qhead"><h2>${q.n}</h2><span class="tag">${q.topic}</span><span class="tag m">${q.marks} mark${q.marks>1?"s":""}</span></div>
+  <div class="qtext">${q.q}</div>`;
+  for(let k=0;k<st.hints;k++)h+=`<div class="hint"><b>Hint ${k+1}:</b> ${q.hints[k]}</div>`;
+  if(st.phase==="attempt"){
+    h+=`<div class="btns"><button class="b" id="read">Read aloud</button>
+    ${st.hints<q.hints.length?`<button class="b" id="hint">Show hint ${st.hints+1} of ${q.hints.length}</button>`:""}
+    <button class="b pri" id="walk">Start the walkthrough</button></div>
+    <p class="note">Try it on paper first, even part of it. You'll learn more from the walkthrough if you've had a go.</p>`;
+  }
+  h+=`</div>`;
+  if(st.phase!=="attempt")h+=`<div class="card"><h3 style="margin-top:0">Walkthrough</h3><div id="steps"></div><div class="btns" id="stepBtns"></div></div>`;
+  $m.innerHTML=h;
+  const on=(id,fn)=>{const e=document.getElementById(id);if(e)e.onclick=fn;};
+  on("read",()=>say(q.q));
+  on("hint",()=>{st.hints++;save();renderQ();say(q.hints[st.hints-1]);});
+  on("walk",()=>{st.phase="walk";st.step=0;save();renderQ();advance(true);});
+  if(st.phase!=="attempt")drawSteps(false);
+  mountPlay(q.group);
+}
+
+function stepHTML(s,idx,i){
+  if(s.svg)return `<div>${sketch(s.svg)}</div>`;
+  if(s.tip)return `<div class="step tip"><span class="code">TIP</span><div class="txt">${s.tip}</div></div>`;
+  if(s.c){const ch=S.q[i].checks[idx]||{tried:[]};
+    let h=`<div class="check" data-idx="${idx}"><div class="ck">Concept: ${s.c.k}</div><div class="cq">${s.c.q}</div>`;
+    (/^<b>A</.test(s.c.o[0][0])?s.c.o:MIXUP(s.c.o,PAPER[i].n+s.c.q)).forEach(o=>{const k=s.c.o.indexOf(o),t=ch.tried.includes(k);h+=`<button class="opt ${t?(o[1]?"ok":"no"):""}" data-k="${k}">${o[0]}</button>`;});
+    const lastK=ch.tried[ch.tried.length-1];
+    if(lastK!==undefined){const o=s.c.o[lastK];h+=`<div class="fb ${o[1]?"ok":"no"}">${o[1]?"&#10003; ":"&#10007; "}${o[2]}${o[1]?"":" Try again."}</div>`;}
+    return h+`</div>`;}
+  if(s.cmp)return cmpHTML(s.cmp);
+  return `<div class="step">${s.l?`<div class="lb">${s.l}</div>`:""}<div class="txt">${s.t}</div>${s.m?`<span class="code">${s.m}</span>`:""}</div>`;
+}
+function drawSteps(speakLast){
+  const i=S.cur,q=PAPER[i],st=S.q[i],box=document.getElementById("steps");
+  let h="";for(let k=0;k<st.step;k++)h+=stepHTML(q.steps[k],k,i);box.innerHTML=h;
+  box.querySelectorAll(".check").forEach(c=>{const idx=+c.dataset.idx;c.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(solved(i,idx))return;const ch=st.checks[idx]||(st.checks[idx]={tried:[]});const k=+b.dataset.k;
+    if(!ch.tried.includes(k))ch.tried.push(k);else{ch.tried.splice(ch.tried.indexOf(k),1);ch.tried.push(k);}
+    save();drawSteps(false);const o=q.steps[idx].c.o[k];say((o[1]?"Correct. ":"Not quite. ")+o[2]);});});
+  const blocked=st.step>0&&q.steps[st.step-1].c&&!solved(i,st.step-1);
+  const btns=document.getElementById("stepBtns");
+  if(st.step<q.steps.length){btns.innerHTML=`<button class="b pri" id="next" ${blocked?"disabled":""}>${blocked?"Answer the concept check to continue":"Next step"}</button><button class="b" id="again">Repeat aloud</button>`;}
+  else if(blocked){btns.innerHTML=`<span class="note">Answer the concept check to finish this question.</span>`;}
+  else{if(!st.finished){st.finished=true;save();renderNav();drawTabs();}const [a,b]=qScore(i);
+    btns.innerHTML=`<div class="qdone"><b>${q.n} complete.</b> Concept checks right first time: ${a} of ${b}. Compare your paper with page ${q.sp} of the Worked Solutions PDF.</div>
+    <button class="b navy" id="nextq">${i<PAPER.length-1?"Next question":"See my concept report"}</button><button class="b" id="again">Repeat aloud</button>`;}
+  const on=(id,fn)=>{const e=document.getElementById(id);if(e)e.onclick=fn;};
+  on("next",()=>advance(true));
+  on("again",()=>{const s=q.steps[st.step-1];if(s)say(s.t||s.tip||(s.c&&s.c.q)||"");});
+  on("nextq",()=>{if(i<PAPER.length-1)S.cur=i+1;else S.done=true;save();render();});
+  if(speakLast&&st.step>0){const s=q.steps[st.step-1];say(s.t||s.tip||(s.c&&s.c.q)||"");
+    const el=box.lastElementChild;if(el){el.classList.add("new");el.scrollIntoView({behavior:"smooth",block:"center"});}}
+}
+function advance(sp){const st=S.q[S.cur],q=PAPER[S.cur];if(st.step<q.steps.length)st.step++;
+  while(st.step<q.steps.length&&q.steps[st.step-1].svg)st.step++;save();drawSteps(sp);}
+
+function renderResults(){
+  const con={};
+  PAPER.forEach((q,i)=>checkIdx(i).forEach(j=>{const k=q.steps[j].c.k;const c=con[k]||(con[k]={n:0,first:0,tried:0,qs:new Set()});
+    if(S.q[i].checks[j]&&S.q[i].checks[j].tried.length){c.tried++;c.qs.add(q.n);if(firstRight(i,j))c.first++;}c.n++;}));
+  const list=Object.entries(con).filter(([k,c])=>c.tried>0);
+  const weak=list.filter(([k,c])=>c.first<c.tried).sort((a,b)=>(a[1].first/a[1].tried)-(b[1].first/b[1].tried));
+  const strong=list.filter(([k,c])=>c.first===c.tried);
+  const tot=list.reduce((s,[k,c])=>s+c.tried,0),right=list.reduce((s,[k,c])=>s+c.first,0);
+  const finished=S.q.filter(x=>x.finished).length;
+  let h=`<div class="card"><h1>Concept report${S.name?" for "+S.name.replace(/[<>&]/g,""):""}</h1>
+  <div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-end;margin:12px 0 6px">
+   <div><div class="big">${right}/${tot}</div><div class="note">concept checks right first time</div></div>
+   <div><div class="big" style="font-size:30px">${finished}/${PAPER.length}</div><div class="note">questions walked through</div></div>
+   <div><div class="big" style="font-size:30px">${S.q.reduce((s,x)=>s+x.hints,0)}</div><div class="note">hints used</div></div></div>
+  <h3>Revisit these concepts</h3>`;
+  if(!list.length)h+=`<p>No concept checks answered yet.</p>`;
+  else if(!weak.length)h+=`<p>Every concept you met was right first time. Reread the TIP boxes once more before tomorrow.</p>`;
+  else{h+=`<table><tr><th>Concept</th><th>Right first time</th><th>Seen in</th></tr>`;
+    weak.forEach(([k,c])=>h+=`<tr><td><b>${k}</b></td><td><span class="pill ${c.first?"a":"r"}">${c.first}/${c.tried}</span></td><td>${[...c.qs].join(", ")}</td></tr>`);h+=`</table>`;}
+  h+=`<h3>Secure</h3>${strong.length?`<p>${strong.map(([k])=>k).join(" · ")}</p>`:`<p class="note">None yet.</p>`}`;
+  h+=`<h3>By question</h3><table><tr><th>Q</th><th>Source</th><th>Topic</th><th>Checks right first time</th><th>Hints</th></tr>`;
+  PAPER.forEach((q,i)=>{const [a,b]=qScore(i);const st=S.q[i];h+=`<tr><td>${q.n}</td><td>${q.src}</td><td>${q.topic}</td><td>${st.finished?`<span class="pill ${a===b?"g":a>=b/2?"a":"r"}">${a}/${b}</span>`:`<span class="note">not done</span>`}</td><td>${st.hints}</td></tr>`;});
+  h+=`</table><div class="btns"><button class="b pri" id="wa">Send report to Sir on WhatsApp</button><button class="b" id="cp">Copy summary</button><button class="b" id="rs">Reset everything</button></div><p class="note" id="cpm"></p></div>`;
+  $m.innerHTML=h;
+  const summary=`WPH11 M2 walkthrough${S.name?" ("+S.name+")":""}: ${finished}/${PAPER.length} questions, concept checks right first time ${right}/${tot}.`+
+    (weak.length?`\nRevisit: ${weak.map(([k,c])=>`${k} (${c.first}/${c.tried})`).join(", ")}`:"\nNo weak concepts.");
+  document.getElementById("wa").onclick=()=>window.open("https://wa.me/923363861205?text="+encodeURIComponent(summary),"_blank");
+  document.getElementById("cp").onclick=()=>{const ok=()=>document.getElementById("cpm").textContent="Copied.";
+    if(navigator.clipboard)navigator.clipboard.writeText(summary).then(ok,()=>{document.getElementById("cpm").textContent=summary;});else document.getElementById("cpm").textContent=summary;};
+  document.getElementById("rs").onclick=()=>{const b=document.getElementById("rs");if(b.dataset.sure){try{localStorage.removeItem(KEY);}catch(e){}location.reload();}else{b.dataset.sure=1;b.textContent="Click again to erase all progress";}};
+  say(weak.length?`You got ${right} of ${tot} concept checks right first time. Revisit ${weak.slice(0,3).map(([k])=>k).join(", ")}.`:`You got ${right} of ${tot} concept checks right first time.`);
+}
+/* Student layer shared by every topic page: tabs, concept extras, quiz maker, daily progress.
+   Needs from the topic files: TRICKS, FLIPS, VIZ, GEN (keyed by concept) and TOPIC_NAME. */
+const SIR="923363861205"; // results open in WhatsApp addressed to this number
+const CALM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const LOGKEY=KEY+"_quiz";
+let VIEW="",QUIZ=null,LOG=[];
+try{const o=JSON.parse(localStorage.getItem(LOGKEY));if(Array.isArray(o))LOG=o;}catch(e){}
+const saveLog=()=>{try{localStorage.setItem(LOGKEY,JSON.stringify(LOG));}catch(e){}};
+const NAMES=Object.keys(GEN),byId=id=>document.getElementById(id);
+const clean=s=>String(s||"").replace(/[<>&"]/g,"");
+const pct=(r,t)=>t?Math.round(r/t*100):0;
+const tone=p=>p>=80?"g":p>=50?"a":"r";
+const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const dayName=k=>new Date(k+"T12:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+const wa=t=>`https://wa.me/${SIR}?text=${encodeURIComponent(t)}`;
+
+/* ---------- tabs ---------- */
+const TABS=document.createElement("div");TABS.className="tabs";document.querySelector("header").after(TABS);
+const links=document.createElement("div");links.className="topics";links.innerHTML="Topics "+['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'T1', 'T2', 'T3', 'T4', 'G'].map(n=>n===TOPIC_NO?`<b>${n}</b>`:`<a href="WPH11_${n}_Walkthrough.html">${n}</a>`).join("");document.querySelector("header .sp").after(links);
+function drawTabs(){
+  document.body.dataset.view=VIEW;const done=S.q.filter(x=>x.finished).length;
+  TABS.innerHTML=[["","Learn",`${done}/${PAPER.length}`],["quiz","Quiz maker",""],["prog","My progress",streak()?`${streak()} day streak`:""]].map(([v,n,x])=>`<button data-v="${v}" ${VIEW===v?'class="cur" aria-current="page"':""}>${n}${x?` <small>${x}</small>`:""}</button>`).join("");
+  TABS.querySelectorAll("button").forEach(b=>b.onclick=()=>{VIEW=b.dataset.v;render();window.scrollTo(0,0);});
+}
+function drawView(){VIEW==="quiz"?(QUIZ?quizQ():quizSetup()):progress();}
+
+/* ---------- concept card extras ---------- */
+const playTop=g=>`<div class="trick"><span>Memory trick</span><div>${TRICKS[g]}</div></div><div class="viz"></div>`;
+const playEnd=g=>`<h3>Flashcards: say the answer, then tap</h3><div class="flips">${FLIPS[g].map(([a,b])=>`<button class="flip" aria-label="Flashcard: ${a}"><span class="in"><span class="fa">${a}</span><span class="ba">${b}</span></span></button>`).join("")}</div>`;
+function mountPlay(g){const v=$m.querySelector(".viz");if(v)VIZ[g](v);$m.querySelectorAll(".flip").forEach(f=>f.onclick=()=>f.classList.toggle("on"));
+  const c=$n.querySelector(".cur");if(c&&innerWidth<=820)$n.scrollLeft=c.offsetLeft-60;}
+
+/* ---------- mark scheme comparison ---------- */
+const optList=l=>`<div class="olist">${l.map(([t,ok,why])=>`<div class="${ok?"ok":"no"}"><b>${ok?"Best answer":"0 marks"}</b><span>${t}${why?`<br><small>${why}</small>`:""}</span></div>`).join("")}</div>`;
+function cmpHTML(c){
+  if(c.list)return `<div class="cmp"><h3>The best option, and the slip behind each wrong one</h3>${optList(c.list)}</div>`;
+  if(c.opts)return `<div class="cmp"><h3>The best option, and the slip behind each wrong one</h3>${optList(c.opts.map((o,i)=>[`<b>${"ABCD"[i]}</b>&nbsp; ${o}`,"ABCD"[i]===c.ans,c.fb[i]]))}</div>`;
+  return `<div class="cmp"><h3>You are the examiner${c.part?": "+c.part:""}</h3><p>Three students answered this question. Decide the marks yourself, then tap to check.</p>${c.cards.map(([v,m,of,a,p],i)=>`<details class="ex ${v.toLowerCase()}"><summary><b>Student ${"ABC"[i]}</b><span class="exa">${a}</span><span class="tapme">Tap to see the marks (out of ${of})</span></summary><p class="verdict">${v} answer: ${m}/${of}</p><ul>${p.map(([k,w])=>`<li class="${k?"y":"n"}">${w}</li>`).join("")}</ul></details>`).join("")}</div>`;
+}
+
+/* ---------- quiz maker ---------- */
+function mastery(){ // last 20 answers per concept
+  const m={};NAMES.forEach(n=>m[n]=[]);
+  LOG.forEach(a=>Object.entries(a.by).forEach(([n,[r,t]])=>{if(m[n])for(let i=0;i<t;i++)m[n].push(i<r?1:0);}));
+  return Object.fromEntries(NAMES.map(n=>{const l=m[n].slice(-20);return [n,[l.reduce((a,b)=>a+b,0),l.length]];}));
+}
+const weakNames=()=>{const m=mastery();return NAMES.filter(n=>m[n][1]&&pct(...m[n])<80);};
+function FR(a,b){return `<span class="fr"><span>${a}</span><span>${b}</span></span>`;}
+function SET(rows){return `<div class="set">${rows.map(([l,t])=>`<div class="${l.startsWith("Answer")?"ans":""}"><b>${l}</b><span>${t}</span></div>`).join("")}</div>`;}
+function makeQ(concept,last){ // new numbers every time; retry until four clearly different options
+  for(let i=0;i<200;i++){const gi=Math.floor(Math.random()*GEN[concept].length);if(gi===last&&GEN[concept].length>1&&i<20)continue;
+    const x=GEN[concept][gi](),all=[x.a,...x.w.map(w=>w[0])];
+    if(new Set(all).size!==4)continue;
+    if(x.vals&&x.vals.slice(1).some(v=>Math.abs(v-x.vals[0])<=.04*Math.abs(x.vals[0])))continue;
+    return {...x,concept,gi,opts:[[x.a,1,""],...x.w.map(w=>[w[0],0,w[1]])].sort(()=>Math.random()-.5)};}
+  throw new Error("no valid question for "+concept);
+}
+function makeQuiz(concepts,n,type){
+  const last={};let bag=[];const qs=[];
+  while(qs.length<n){if(!bag.length)bag=concepts.slice().sort(()=>Math.random()-.5);const c=bag.pop(),q=makeQ(c,last[c]);last[c]=q.gi;qs.push(q);}
+  return {qs,i:0,type,start:Date.now(),ans:[]};
+}
+function quizSetup(pre){
+  const m=mastery(),weak=weakNames(),on=pre||NAMES;
+  $m.innerHTML=`<div class="card"><h1>Quiz maker</h1><p>Pick your concepts. The numbers change every time, so you can't memorise the answers.</p>
+  ${S.name?"":`<h3>Your name</h3><input type="text" id="qnm" placeholder="your name">`}
+  <h3>Concepts</h3><div class="chips">${NAMES.map((n,i)=>`<label><input type="checkbox" value="${i}" ${on.includes(n)?"checked":""}><span>${n}${m[n][1]?` <i class="pill ${tone(pct(...m[n]))}">${pct(...m[n])}%</i>`:""}</span></label>`).join("")}</div>
+  <div class="btns"><button class="b" id="qall">All</button><button class="b" id="qnone">None</button>${weak.length?`<button class="b" id="qweak">Only my weak ones (${weak.length})</button>`:""}</div>
+  <h3>How many questions?</h3><div class="chips one">${[5,10,15,20].map(n=>`<label><input type="radio" name="qn" value="${n}" ${n===10?"checked":""}><span>${n}</span></label>`).join("")}</div>
+  <h3>Answer style</h3><div class="chips one"><label><input type="radio" name="qt" value="" checked><span>Choose A to D</span></label><label><input type="radio" name="qt" value="1"><span>Type the number (harder)</span></label></div>
+  <div class="btns"><button class="b pri" id="qgo">Make my quiz</button></div><p class="note" id="qmsg" role="alert"></p></div>`;
+  const cs=[...$m.querySelectorAll(".chips:not(.one) input")],set=f=>cs.forEach(c=>c.checked=f(NAMES[+c.value]));
+  byId("qall").onclick=()=>set(()=>true);byId("qnone").onclick=()=>set(()=>false);if(weak.length)byId("qweak").onclick=()=>set(n=>weak.includes(n));
+  byId("qgo").onclick=()=>{const c=cs.filter(x=>x.checked).map(x=>NAMES[+x.value]);if(!c.length){byId("qmsg").textContent="Tick at least one concept.";return;}
+    if(byId("qnm")){S.name=byId("qnm").value.trim();save();}
+    QUIZ=makeQuiz(c,+$m.querySelector("[name=qn]:checked").value,!!$m.querySelector("[name=qt]:checked").value);quizQ();window.scrollTo(0,0);};
+}
+/* accepts 0.0012, 1.2e-3, 1.2 x 10^-3 and 1.2×10−3 */
+function readNum(s){s=s.replace(/[−–]/g,"-").replace(/[,\s]/g,"").replace(/[x×*]10\^?\(?([-+]?\d+)\)?$/i,"e$1");return s!==""&&isFinite(+s)?+s:NaN;}
+function quizQ(){
+  const Q=QUIZ,q=Q.qs[Q.i],typed=Q.type&&q.num!==undefined;
+  $m.innerHTML=`<div class="card qz"><div class="qhead"><h2>Question ${Q.i+1} of ${Q.qs.length}</h2><span class="tag">${q.concept}</span><button class="b quit" id="quit">Quit</button></div>
+  <div class="timerbar"><div style="width:${Q.i/Q.qs.length*100}%"></div></div><p class="qq">${q.q}</p>
+  ${typed?`<form id="tf"><input type="text" id="ta" autocomplete="off" aria-label="Your answer"> <b>${q.unit}</b> <button class="b pri">Check</button><p class="note" id="tm">3 significant figures. For powers of ten type 1.2e-3 or 1.2 x 10^-3.</p></form>`:q.opts.map((o,k)=>`<button class="opt" data-k="${k}"><b>${"ABCD"[k]}</b>&nbsp; ${o[0]}</button>`).join("")}
+  <div id="qf" aria-live="polite"></div></div>`;
+  const finish=(ok,why)=>{Q.ans.push(ok?1:0);
+    byId("qf").innerHTML=`<div class="fb ${ok?"ok":"no"} pop"><b>${ok?"Correct!":"Not this time."}</b> ${why||""}${Array.isArray(q.sol)?SET([...q.sol,["Answer",`<b>${q.a}</b>`]])+`<p class="note">In the exam, write every line. A slip at the end can still leave you the method marks.</p>`:SET([["Why",q.sol],["Answer",`<b>${q.a}</b>`]])}<details class="why"><summary>Why each option is right or wrong</summary>${optList(q.opts)}</details>${ok?"":`<div class="trick"><span>Memory trick</span><div>${TRICKS[q.concept]}</div></div>`}</div><div class="btns"><button class="b pri" id="qnx">${Q.i+1<Q.qs.length?"Next question":"See my result"}</button></div>`;
+    $m.querySelector(".timerbar div").style.width=(Q.i+1)/Q.qs.length*100+"%";
+    byId("qnx").onclick=()=>{Q.i++;Q.i<Q.qs.length?quizQ():quizEnd();window.scrollTo(0,0);};byId("qnx").focus({preventScroll:true});byId("qf").scrollIntoView({behavior:CALM?"auto":"smooth",block:"nearest"});};
+  if(typed){byId("tf").onsubmit=e=>{e.preventDefault();const v=readNum(byId("ta").value);if(isNaN(v)){byId("tm").textContent="Type a number, for example 0.0125 or 1.25e-2.";return;}
+    byId("ta").disabled=true;$m.querySelector("#tf button").disabled=true;finish(Math.abs(v-q.num)<=.01*Math.abs(q.num),`You typed ${clean(byId("ta").value)}.`);};byId("ta").focus({preventScroll:true});}
+  else $m.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const o=q.opts[+b.dataset.k];$m.querySelectorAll(".opt").forEach((x,k)=>{x.disabled=true;if(q.opts[k][1])x.classList.add("ok");});if(!o[1])b.classList.add("no");finish(!!o[1],o[2]);});
+  const quit=byId("quit");quit.onclick=()=>{if(quit.dataset.sure){QUIZ=null;quizSetup();}else{quit.dataset.sure=1;quit.textContent="Tap again to quit";}};
+}
+function quizEnd(){
+  const Q=QUIZ,by={};Q.qs.forEach((q,i)=>{const b=by[q.concept]||(by[q.concept]=[0,0]);b[0]+=Q.ans[i];b[1]++;});
+  const now=new Date(),a={d:dayKey(now),t:now.toTimeString().slice(0,5),r:Q.ans.reduce((x,y)=>x+y,0),n:Q.qs.length,by,min:Math.max(1,Math.round((Date.now()-Q.start)/60000)),typed:Q.type,sent:false};
+  LOG.push(a);saveLog();QUIZ=null;drawTabs();showResult(LOG.length-1);
+}
+const rows=by=>Object.entries(by).map(([n,[r,t]])=>`<div class="mrow"><span>${n}</span><div class="mbar"><div class="${tone(pct(r,t))}" style="--w:${pct(r,t)}%"></div></div><b>${r}/${t}</b></div>`).join("");
+function resultText(i){
+  const a=LOG[i],today=LOG.slice(0,i+1).filter(x=>x.d===a.d).length,weak=Object.entries(a.by).filter(([,[r,t]])=>pct(r,t)<80).map(([n])=>n);
+  return `${TOPIC_NAME} quiz: ${clean(S.name)||"Student"}\n${dayName(a.d)}, ${a.t}. Attempt ${today} today, ${i+1} in total\nScore: ${a.r}/${a.n} (${pct(a.r,a.n)}%) in ${a.min} min${a.typed?", typed answers":""}\n\n${Object.entries(a.by).map(([n,[r,t]])=>`- ${n}: ${r}/${t}`).join("\n")}\n\n${weak.length?"Needs work: "+weak.join(", "):"No weak concepts this time."}\n\n${daysText()}`;
+}
+function sendBtn(id,label,text,mark){return {html:`<a class="b pri send" id="${id}" href="${wa(text)}" target="_blank" rel="noopener">${label}</a>`,bind(){byId(id).addEventListener("click",()=>{mark.forEach(a=>a.sent=true);saveLog();setTimeout(()=>{const n=byId("sentmsg");if(n)n.textContent="WhatsApp opened. Press send there to finish.";},300);});}};}
+function showResult(i){
+  const a=LOG[i],p=pct(a.r,a.n),s=sendBtn("snd","Send result to Sir on WhatsApp",resultText(i),[a]),miss=Object.entries(a.by).filter(([,[r,t]])=>r<t).map(([n])=>n);
+  $m.innerHTML=`<div class="card"><h1>${p>=80?"Great work":p>=50?"Getting there":"Good practice"}${S.name?", "+clean(S.name):""}!</h1>
+  <div class="ring ${tone(p)}" style="--p:${p}"><b>${a.r}/${a.n}</b><small>${p}%</small></div><h3>By concept</h3>${rows(a.by)}
+  <div class="btns">${s.html}${miss.length?`<button class="b" id="again2">Practise what I missed</button>`:""}<button class="b" id="newq">New quiz</button></div><p class="note" id="sentmsg" role="status">Send every attempt, even the bad ones. That is how Sir knows what to teach next.</p></div>`;
+  s.bind();byId("newq").onclick=()=>quizSetup();if(miss.length)byId("again2").onclick=()=>quizSetup(miss);
+}
+
+/* ---------- day by day progress ---------- */
+function days(){const d={};LOG.forEach(a=>{const x=d[a.d]||(d[a.d]={r:0,n:0,k:0});x.r+=a.r;x.n+=a.n;x.k++;});return d;}
+function lastDays(n){return Array.from({length:n},(_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(n-1-i));return dayKey(d);});}
+function streak(){const d=days(),d0=new Date();d0.setHours(12,0,0,0);let n=0;if(!d[dayKey(d0)])d0.setDate(d0.getDate()-1);while(d[dayKey(d0)]){n++;d0.setDate(d0.getDate()-1);}return n;}
+function daysText(){const d=days(),l=lastDays(7).filter(k=>d[k]);return `Last 7 days (${l.length} of 7 practised):\n`+l.map(k=>`- ${dayName(k)}: ${d[k].r}/${d[k].n} (${pct(d[k].r,d[k].n)}%), ${d[k].k} quiz${d[k].k>1?"zes":""}`).join("\n");}
+function progress(){
+  const d=days(),l=lastDays(14),mx=Math.max(10,...l.map(k=>d[k]?d[k].n:0)),m=mastery(),un=LOG.filter(a=>!a.sent),done=S.q.filter(x=>x.finished).length;
+  if(!LOG.length){$m.innerHTML=`<div class="card"><h1>My progress</h1><p>No quizzes yet. Finish one and your chart starts here.</p><div class="btns"><button class="b pri" id="pq">Make a quiz</button></div></div>`;byId("pq").onclick=()=>{VIEW="quiz";render();};return;}
+  const seen=Object.fromEntries(NAMES.filter(n=>m[n][1]).map(n=>[n,m[n]])),weak=weakNames();
+  const text=`${TOPIC_NAME} progress: ${clean(S.name)||"Student"}\nStreak: ${streak()} day${streak()===1?"":"s"}. Walkthrough: ${done}/${PAPER.length} questions\n\n${daysText()}\n\nBy concept (last 20 answers):\n${Object.entries(seen).map(([n,[r,t]])=>`- ${n}: ${pct(r,t)}%`).join("\n")}\n\n${weak.length?"Needs work: "+weak.join(", "):"No weak concepts."}`;
+  const s=sendBtn("snd","Send progress to Sir on WhatsApp",text,un);
+  $m.innerHTML=`<div class="card"><h1>My progress</h1><div class="stats"><div><b>${streak()}</b>day streak</div><div><b>${LOG.length}</b>quizzes</div><div><b>${LOG.reduce((x,a)=>x+a.n,0)}</b>questions</div><div><b>${pct(LOG.reduce((x,a)=>x+a.r,0),LOG.reduce((x,a)=>x+a.n,0))}%</b>correct</div></div>
+  <h3>Last 14 days</h3><div class="days">${l.map(k=>{const x=d[k],p=x?pct(x.r,x.n):0;return `<div title="${dayName(k)}: ${x?`${x.r}/${x.n}`:"no quiz"}"><small>${x?p+"%":""}</small><i class="${x?tone(p):"z"}" style="--h:${x?Math.max(6,x.n/mx*100):2}%"></i><small>${+k.slice(8)}</small></div>`;}).join("")}</div><p class="note">Taller bar = more questions. Green 80% or more, amber 50% or more, red below 50%.</p>
+  <h3>Concept strength (last 20 answers)</h3>${rows(seen)}
+  <div class="btns">${s.html}${weak.length?`<button class="b" id="pw">Practise weak concepts</button>`:""}</div><p class="note" id="sentmsg" role="status">${un.length?`${un.length} result${un.length>1?"s":""} not sent to Sir yet.`:""}</p>
+  <h3>Every attempt</h3><table><tr><th>Day</th><th>Time</th><th>Score</th><th>Sent</th></tr>${LOG.map(a=>`<tr><td>${dayName(a.d)}</td><td>${a.t}</td><td><span class="pill ${tone(pct(a.r,a.n))}">${a.r}/${a.n}</span></td><td>${a.sent?"Yes":"No"}</td></tr>`).reverse().slice(0,30).join("")}</table></div>`;
+  s.bind();if(weak.length)byId("pw").onclick=()=>{VIEW="quiz";QUIZ=null;render();quizSetup(weak);};
+}
+render();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WMA11 P1 Past-Paper Walkthrough | The Classes</title>
+<style>
+:root{--navy:#14213d;--teal:#0f8b8d;--teal2:#e3f4f4;--amber:#f4a259;--amb2:#fdf1e4;--red:#c0392b;--red2:#fbeaea;--green:#2e8b57;--green2:#e7f5ec;--ink:#1d2433;--mute:#5d6678;--line:#dde2ea;--bg:#f5f7fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.55}
+header{background:var(--navy);color:#fff;padding:10px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header .brand{font-weight:700;letter-spacing:.3px}
+header .brand small{font-weight:400;opacity:.75;margin-left:8px}
+header .sp{flex:1}
+.clock{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.1);padding:4px 10px;border-radius:6px;font-size:15px}
+.clock b{font-size:17px}
+.clock.over b{color:#ff8a7a}
+.ctrl{display:flex;align-items:center;gap:8px;font-size:14px}
+.ctrl select,.ctrl button{font:inherit;font-size:14px}
+.wrap{display:grid;grid-template-columns:230px 1fr;gap:22px;max-width:1180px;margin:20px auto;padding:0 18px}
+nav{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;align-self:start;position:sticky;top:70px}
+nav h4{margin:4px 6px 8px;font-size:13px;text-transform:uppercase;color:var(--mute);letter-spacing:.6px}
+nav button{display:flex;width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:6px;cursor:pointer;font:inherit;font-size:14px;gap:8px;align-items:center;color:var(--ink)}
+nav button:hover{background:var(--bg)}
+nav button.cur{background:var(--teal2);font-weight:600}
+nav .dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+nav .dot.done{background:var(--green)}
+nav .dot.part{background:var(--amber)}
+nav .mk{margin-left:auto;color:var(--mute);font-size:12px}
+main{min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin-bottom:18px}
+.qhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.tag{background:var(--teal2);color:var(--teal);font-weight:600;font-size:13px;padding:3px 10px;border-radius:20px}
+.tag.m{background:var(--amb2);color:#a85d12}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:21px;margin:0}
+h3{font-size:17px;margin:18px 0 8px;color:var(--teal)}
+.qtext p{margin:8px 0}
+.qtext .pt{display:flex;gap:10px;margin:10px 0}
+.qtext .pt .l{font-weight:700;min-width:26px}
+.qtext .pt .mks{margin-left:auto;color:var(--mute);white-space:nowrap}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button.b{font:inherit;font-size:15px;border-radius:8px;padding:9px 16px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+button.b:hover{border-color:var(--teal)}
+button.b.pri{background:var(--teal);color:#fff;border-color:var(--teal)}
+button.b.pri:hover{background:#0c7476}
+button.b.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+.hint{background:var(--amb2);border-left:4px solid var(--amber);padding:10px 14px;border-radius:6px;margin-top:12px}
+.hint b{color:#a85d12}
+.step{border-left:4px solid var(--teal);background:#fbfdfd;padding:10px 14px;margin:10px 0;border-radius:6px;display:flex;gap:12px;align-items:flex-start}
+.step .txt{flex:1}
+.step .code{background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:5px;white-space:nowrap;margin-top:3px}
+.step.tip{border-left-color:var(--amber);background:var(--amb2)}
+.step.tip .code{background:var(--amber)}
+.check{border:2px dashed var(--teal);border-radius:10px;padding:12px 16px;margin:12px 0}
+.new{animation:fade .35s}
+.check .cq{font-weight:600;margin-bottom:8px}
+.check .ck{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal);font-weight:700;margin-bottom:4px}
+.qdone{background:var(--green2);border-radius:8px;padding:10px 14px;width:100%}
+.opt{display:block;width:100%;text-align:left;font:inherit;margin:6px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.opt:hover{border-color:var(--teal)}
+.opt.ok{background:var(--green2);border-color:var(--green)}
+.opt.no{background:var(--red2);border-color:var(--red)}
+.fb{margin-top:6px;padding:8px 12px;border-radius:6px;font-size:15px}
+.fb.ok{background:var(--green2)}
+.fb.no{background:var(--red2)}
+.marks label{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:6px;cursor:pointer}
+.marks label:hover{background:var(--bg)}
+.marks .code{background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:5px;margin-top:3px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}
+.legend .code{background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:5px;justify-self:start}
+.note{font-size:14px;color:var(--mute)}
+.src{background:var(--teal2);border-radius:8px;padding:10px 14px;margin:6px 0 12px}
+.src .lab{font-weight:700;color:var(--teal)}
+.src .open{margin-top:4px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.rt{border-top:1.5px solid currentColor;padding:0 2px;margin-left:1px}
+sup{font-size:.72em}
+.timerbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px}
+.timerbar div{height:100%;background:var(--teal);width:0;transition:width .5s}
+.timerbar.over div{background:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+th{color:var(--mute);font-weight:600;font-size:13px;text-transform:uppercase}
+.big{font-size:44px;font-weight:700;color:var(--teal);line-height:1}
+.pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:13px;font-weight:600}
+.pill.g{background:var(--green2);color:var(--green)}
+.pill.a{background:var(--amb2);color:#a85d12}
+.pill.r{background:var(--red2);color:var(--red)}
+input[type=text]{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;width:260px}
+svg.sk{display:block;margin:8px 0;background:#fff;border:1px solid var(--line);border-radius:8px}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}nav{position:static}}
+:root{--acc:#b4530b}
+header{background:var(--acc);position:static}
+.tabs{position:sticky;top:0;z-index:6;display:flex;gap:6px;background:#fff;border-bottom:1px solid var(--line);padding:8px 18px;justify-content:center}
+.tabs button{font:inherit;font-weight:600;border:0;background:none;padding:8px 16px;border-radius:20px;cursor:pointer;color:var(--mute)}
+.tabs button.cur{background:var(--acc);color:#fff}.tabs small{font-weight:400;opacity:.85}
+nav{top:72px;max-height:calc(100vh - 90px);overflow:auto}nav h4{margin:12px 0 4px}nav button small{opacity:.7}
+body:not([data-view=""]) nav{display:none}body:not([data-view=""]) .wrap{grid-template-columns:minmax(0,760px);justify-content:center}
+button:focus-visible,a:focus-visible,.node:focus-visible,input:focus-visible+span{outline:3px solid #f4a259;outline-offset:2px}
+details.concept{border-left:5px solid var(--acc)}details.concept summary{cursor:pointer;font-weight:700;color:var(--acc)}
+details.concept th,details.concept td{border:1px solid #d5dbe5;padding:5px 8px}
+.trap{background:#fdecea;border-left:4px solid var(--red);padding:8px 10px;border-radius:0 6px 6px 0}
+.trick{background:#fff7d6;border:2px dashed #e5b800;border-radius:12px;padding:12px 14px;margin:14px 0}.trick span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#7a5b00}
+.viz{background:#eef6fc;border-radius:14px;padding:14px 16px;margin:14px 0;text-align:center}.viz svg{width:100%;max-width:420px;height:auto;overflow:hidden}
+.viz .vt{margin:0 0 8px;font-weight:600}.viz .vout{min-height:1.6em;margin:8px 0 0}.viz .veq{font-size:19px;margin:10px 0}.viz label{display:block;margin:8px 0;font-size:15px}.viz input[type=range]{width:100%;max-width:420px;display:block;margin:4px auto}
+.vbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.vbtns .b{padding:6px 12px}.vbtns .b[aria-pressed=true]{background:var(--acc);color:#fff}
+.win{color:var(--green);display:inline-block;animation:pop .45s}.op{background:var(--acc);color:#fff;border-radius:6px;padding:1px 8px}
+.ln{stroke:#a9c8e2;stroke-width:3;stroke-dasharray:6 6;animation:dash 1.2s linear infinite}.hub{fill:var(--acc)}.ht{fill:#fff;font-weight:700;font-size:15px;text-anchor:middle}
+.node{cursor:pointer}.node rect{fill:#fff;stroke:var(--acc);stroke-width:2;transition:fill .2s}.node text{text-anchor:middle;font-weight:600;fill:var(--ink)}.node.on rect{fill:#ffe38a}.ball{fill:#e4572e}
+.aeb{height:34px;border-radius:17px;background:#f0b8ae;overflow:hidden;margin:8px 0}.aeb .use{height:100%;width:0;background:var(--green);transition:width .9s cubic-bezier(.3,1.3,.5,1)}
+.stp{display:inline-flex;align-items:center;gap:4px;margin:0 3px}.stp .b{width:36px;height:36px;padding:0;font-size:18px}
+.arow{display:grid;grid-template-columns:24px 1fr 64px 1fr;gap:6px;align-items:center;padding:6px 8px;border-radius:8px;margin:4px 0;background:#fbeaea;transition:background .3s;font-size:14px}.arow.eq{background:#d8f1e1}.arow span{overflow-wrap:anywhere;color:var(--acc);letter-spacing:1px}.arow span:nth-child(3){color:var(--ink);font-weight:700}
+.beak{position:relative;height:130px;max-width:240px;margin:0 auto;border:3px solid #7fa8c9;border-top:0;border-radius:0 0 18px 18px;background:linear-gradient(#fff 12%,#cfe8f8 12%)}.dots{position:absolute;inset:24px 10px 10px}.dots i{position:absolute;width:7px;height:7px;border-radius:50%;background:#e4572e;transition:opacity .3s;animation:bob 2.4s ease-in-out infinite}
+.rhyme{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.rhyme span{padding:5px 12px;border-radius:16px;background:#fff;color:var(--mute);transition:.3s;font-size:14px}.rhyme span.on{background:#ffe38a;color:var(--ink);font-weight:700}
+.eft{margin:10px 0}.eft td{font-size:14px}.mols i{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font-style:normal;font-size:13px;font-weight:700;color:#fff;animation:pop .45s both;margin:1px}.aC{background:#333}.aH{background:#6b8fb0}.aO{background:#d43c2c}
+.cyl{fill:#fff;stroke:#7fa8c9;stroke-width:4}.pis{transition:transform .35s}.pis rect{fill:#5d6678}.gas{fill:#e4572e}
+.arm{transition:transform .8s cubic-bezier(.3,1.4,.5,1)}.arm line{stroke:#5d6678;stroke-width:5}.arm .end circle{fill:#fff;stroke:var(--acc);stroke-width:3}.al{text-anchor:middle;dominant-baseline:central;font-weight:700;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}.lp ellipse{fill:#ffe38a;stroke:#e5b800}.lp circle{fill:#333}.arm line,.arm .end,.arm .lp{transition:opacity .4s}
+.arm[data-t=b] .lp,.arm[data-t=l] .end,.arm[data-t=l] line,.arm[data-t=x]>*{opacity:0}.cen{fill:var(--acc)}.ct{fill:#fff;text-anchor:middle;font-weight:700;font-size:18px}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.flip{height:112px;border:0;background:none;padding:0;cursor:pointer;font:inherit;font-size:15px;perspective:700px}.flip .in{display:block;position:relative;height:100%;transition:transform .55s;transform-style:preserve-3d}.flip.on .in{transform:rotateY(180deg)}
+.fa,.ba{position:absolute;inset:0;display:grid;place-items:center;padding:10px;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden}.fa{background:var(--acc);color:#fff}.ba{background:#ffe38a;color:var(--ink);transform:rotateY(180deg);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips input{position:absolute;opacity:0}.chips label{cursor:pointer;position:relative}.chips label>span{display:block;padding:8px 14px;border:2px solid var(--line);border-radius:20px;background:#fff;font-size:15px}.chips input:checked+span{border-color:var(--acc);background:#e6f1fa;font-weight:600}.chips i{font-style:normal}
+.qq{font-size:20px;margin:18px 0}.quit{margin-left:auto}.opt:disabled{cursor:default;color:var(--ink)}#ta{width:200px}a.b{text-decoration:none;display:inline-block;font-size:15px;border-radius:8px;padding:9px 16px;background:var(--teal);color:#fff}a.send{background:#157a43}
+.opt.no{animation:shake .4s}.pop,.new{animation:pop .4s}.step .code{animation:pop .5s}
+.ring{--p:0;width:150px;height:150px;border-radius:50%;margin:14px auto;display:grid;place-content:center;text-align:center;background:radial-gradient(#fff 60%,transparent 61%),conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);animation:pop .6s}.ring b{font-size:32px;line-height:1}
+.g{--c:#2e8b57}.a{--c:#f4a259}.r{--c:#c0392b}.z{--c:#dde2ea}
+.mrow{display:grid;grid-template-columns:minmax(120px,240px) 1fr 52px;gap:10px;align-items:center;margin:8px 0;font-size:15px}.mbar{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.mbar div{height:100%;width:var(--w);background:var(--c);animation:grow .8s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-size:14px}.stats div{background:#eef6fc;border-radius:12px;padding:12px 4px}.stats b{display:block;font-size:28px;color:var(--acc)}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;height:170px}.days div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;min-width:0}.days i{display:block;width:100%;max-width:30px;height:calc(var(--h)*.75);background:var(--c);border-radius:5px 5px 0 0;transform-origin:bottom;animation:rise .7s}.days small{font-size:11px;color:var(--mute)}
+@keyframes pop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.04)}100%{transform:none;opacity:1}}@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}@keyframes bob{50%{transform:translateY(-7px)}}@keyframes dash{to{stroke-dashoffset:-12}}@keyframes grow{from{width:0}}@keyframes rise{from{transform:scaleY(0)}}
+.step .lb{flex:none;width:118px;font-weight:700;color:var(--acc);font-size:14px;padding-top:2px}
+.set{margin:10px 0;border:1px solid #cfe0ee;border-radius:10px;overflow:hidden;background:#fff}.set>div{display:grid;grid-template-columns:112px 1fr;gap:10px;padding:9px 12px;align-items:center;border-top:1px solid #e6eef5}.set>div:first-child{border-top:0}.set>div>b:first-child{color:var(--acc);font-size:14px}.set .ans{background:#e7f5ec}
+.why{margin-top:8px}.why summary{cursor:pointer;font-weight:600}.olist>div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:8px 12px;margin:6px 0;border-radius:8px;background:#fbeaea}.olist>div.ok{background:#e7f5ec}.olist>div>b{font-size:13px;color:#a8281b}.olist>.ok>b{color:#1c6b40}
+.cmp{border-top:2px solid var(--line);margin-top:16px}.ex{border:2px solid var(--line);border-radius:12px;margin:10px 0;padding:12px 14px;background:#fff}.ex summary{cursor:pointer;list-style:none;display:grid;gap:6px}.ex summary::-webkit-details-marker{display:none}.exa{background:#fffdf3;border-left:4px solid #e5b800;padding:8px 12px;line-height:2}.tapme{font-size:14px;color:var(--acc);font-weight:600}.ex[open] .tapme{display:none}
+.verdict{display:inline-block;margin:10px 0 4px;padding:4px 14px;border-radius:16px;font-weight:700;color:#fff;animation:pop .4s}.ex.best .verdict{background:#1c6b40}.ex.middle .verdict{background:#9a5a0c}.ex.worst .verdict{background:#a8281b}.ex.best[open]{border-color:#2e8b57}.ex.middle[open]{border-color:#f4a259}.ex.worst[open]{border-color:#c0392b}
+.ex ul{list-style:none;padding:0;margin:6px 0}.ex li{padding:4px 0 4px 28px;position:relative}.ex li::before{position:absolute;left:4px;font-weight:700}.ex .y::before{content:"✓";color:#1c6b40}.ex .n::before{content:"✗";color:#a8281b}
+.topics{font-size:14px;display:flex;gap:4px;align-items:center}.topics a,.topics b{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;color:#fff;text-decoration:none}.topics a{background:rgba(255,255,255,.2)}.topics b{background:#fff;color:var(--acc)}
+.orb{fill:none;stroke:#b9c9d8;stroke-dasharray:3 4}.spin{animation:spin linear infinite}.nuc{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle}.sm{font-size:12px;text-anchor:middle;fill:var(--ink)}.gl{stroke:var(--acc);stroke-width:2.5}
+.orbs{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin:10px 0}.obx{display:flex;align-items:center;gap:3px}.obx i{width:30px;height:30px;display:inline-grid;place-items:center;border:2px solid var(--acc);border-radius:5px;background:#fff;font-style:normal;letter-spacing:-1px}
+.acc{fill:var(--acc)}.accs{stroke:var(--acc);stroke-width:4;fill:none}.org{fill:#e4572e}.orgs{stroke:#e4572e;stroke-width:3;fill:none}.grs{stroke:#5d6678;stroke-width:4;fill:none}.tx{font-size:16px;font-weight:700;text-anchor:middle;fill:var(--ink)}.txw{font-size:15px;font-weight:700;text-anchor:middle;fill:#fff}.draw{stroke-dasharray:200;animation:draw 1s both}.slide{transition:transform .8s}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes draw{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
+@media (max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);margin:12px auto;padding:0 10px;gap:12px}.card{padding:16px}
+nav{display:flex;overflow-x:auto;gap:4px;padding:6px;max-height:none}nav h4,nav button small{display:none}nav button{width:auto;flex:none}.tabs{padding:6px 4px;gap:2px}.tabs button{padding:8px 10px;font-size:15px}.tabs small{display:none}.stats{grid-template-columns:repeat(2,1fr)}.mrow{grid-template-columns:1fr 50px}.mrow span{grid-column:1/-1}.step{flex-wrap:wrap}.step .lb{width:100%;padding:0}.set>div,.olist>div{grid-template-columns:1fr;gap:2px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.topics{flex-wrap:wrap}.viz svg .sm,.pl{font-size:16px}.pl{fill:#1d2433}.mgx{stroke:#5d6678;stroke-width:1.6;fill:none}.gl{stroke:var(--acc);stroke-width:3;fill:none}.gl2{stroke:#e4572e;stroke-width:2.5;fill:none}.dsh{stroke:#8a94a6;stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.mx{font-size:1.06em}.mx.nb{white-space:nowrap}.mx .fr{font-size:.95em}.mx sup,.mx sub{font-size:.76em;line-height:1}.mx sup{vertical-align:.5em}.mx sup .fr{font-size:.92em;vertical-align:middle}.rt{display:inline-block;line-height:1.08;margin-left:-1px;padding:1px 1px 0;border-top-width:1.4px}
+.wy{display:block;color:var(--mute);font-size:14.5px;margin-top:4px}.warm{background:#eef7f0;border-radius:14px;padding:6px 14px 12px;margin:14px 0}.fade{margin:8px 0}
+svg.plot{display:block;width:100%;max-width:430px;height:auto;margin:10px 0;background:#fff;border:1px solid var(--line);border-radius:8px}
+.step .txt{min-width:0}.exa{line-height:1.9}.legend{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:start;font-size:15px}
+.card p{overflow-wrap:anywhere}.mx{overflow-wrap:normal}
+td,th{padding:7px 6px}td .mx{font-size:.96em}
+.mx{text-transform:none}
+.trick .mx,.trick .mx span{font-size:inherit;font-weight:inherit;letter-spacing:0;color:inherit;text-transform:none}.trick .fr>span{font-size:.82em}
+.step:not(.tip){position:relative}.step:not(.tip) .code{position:absolute;top:8px;right:10px;margin:0}.step:not(.tip) .lb{padding-right:84px}.step:not(.tip) .txt{flex:1 1 100%;min-width:0}.rw{white-space:nowrap}
+.exa .mx{font-size:1em}
+</style>
+<script>(()=>{const wa=u=>String(u).startsWith("https://wa.me/")&&!navigator.onLine,go=u=>{const x=new URL(u),t=x.searchParams.get("text")||"";try{navigator.clipboard.writeText(t).catch(()=>{});}catch(e){}location.href="whatsapp://send?phone="+x.pathname.slice(1)+"&text="+encodeURIComponent(t);},o=window.open.bind(window);
+window.open=(u,...a)=>wa(u)?(go(u),null):o(u,...a);
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a");if(a&&wa(a.href)){e.preventDefault();go(a.href);}});})();</script></head>
+<body>
+<header>
+  <div class="brand">The Classes<small>WMA11 Pure Mathematics 1 &middot; Topic 4 Walkthrough</small></div>
+  <div class="sp"></div>
+  <div class="ctrl">
+    <label><input type="checkbox" id="voiceOn" checked> Voice</label>
+    <select id="rate" title="Speaking speed"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Fast</option></select>
+    <button class="b" id="stopBtn" style="padding:4px 10px">Stop voice</button>
+  </div>
+</header>
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<script>
+"use strict";
+const T=(t,m)=>({t,m:m?"1 mark":""});
+const M=t=>T(t,1);
+const TIP=tip=>({tip});
+const SVG=svg=>({svg});
+const CK=(k,q,o)=>({c:{k,q,o}});
+/* Helpers shared by every topic file. */
+const G=(n,page,group,session,marks,about,hints,steps)=>({n,page,group,topic:session,marks,src:session,hints,steps,
+ q:'<div class="src"><div><span class="lab">'+n+' · '+session+' · '+marks+' mark'+(marks>1?"s":"")+'</span></div><div class="open">Open your <b>Study Guide</b> at <b>page '+page+'</b>, question <b>'+n+'</b>.</div></div><p>'+about+'</p>'});
+const GM=(n,page,group,session,about,hint,opts,ans,fb,method)=>G(n,page,group,session,1,about,[hint],
+ [CK(group,"Which option is correct?",opts.map((o,i)=>["<b>"+"ABCD"[i]+"</b>&nbsp; "+o,"ABCD"[i]===ans?1:0,fb[i]])),...method,{cmp:{opts,ans,fb}}]);
+const FS=(l,t,m)=>({l,t,m:m?"1 mark":""});
+/* sample answers: [verdict, marks, out of, what the student wrote, [[1 or 0, why]...]] marked from the official scheme */
+const CMP=(...cards)=>({cmp:{cards}});
+/* a June 2025 question already written in wch11_paper.js (JUN), re-used under its study-guide number */
+const JQ=(n,page,group,jn,extra=[],about)=>{const j=JUN.find(q=>q.n===jn),c=j.steps[0].c,one=j.marks===1&&c&&c.o.length===4;
+ return G(n,page,group,"June 2025 · Q"+jn.replace(/\(.*/,""),j.marks,about||j.about,j.hints,[...j.steps,...(one?[{cmp:{list:c.o}}]:[]),...extra]);};
+
+/* concept notes sit above the questions of their group; open on the first one */
+const CONCEPT=i=>{const g=PAPER[i].group,first=i===0||PAPER[i-1].group!==g,ns=PAPER.filter(q=>q.group===g).map(q=>q.n);
+ return '<details class="card concept"'+(first&&S.q[i].phase==="attempt"?" open":"")+'><summary>Concept notes: '+g+' <span class="note">(for '+ns.join(", ")+')</span></summary>'+WARMUP(g)+playTop(g)+CONCEPTS[g]+(SETOUT[g]?'<h3>How to set it out</h3>'+SETOUT[g]:'')+YOURTURN(g)+playEnd(g)+'</details>';};
+
+/* ---------- visuals ---------- */
+const btnRow=(names,on)=>'<div class="vbtns">'+names.map((n,i)=>`<button class="b" data-v="${i}" aria-pressed="${i===on}">${n}</button>`).join("")+'</div>';
+const onRow=(el,fn)=>{const bs=[...el.querySelectorAll(".vbtns .b")];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute("aria-pressed",x===b));fn(+b.dataset.v);});};
+/* tap buttons, show a picture and a line of text: items = [button, svg inner html, text] */
+const showViz=(el,title,items,box="0 0 400 200",start=0)=>{el.innerHTML=`<p class="vt">${title}</p>${btnRow(items.map(x=>x[0]),start)}<svg viewBox="${box}" role="img"></svg><p class="vout" aria-live="polite"></p>`;
+ const go=i=>{el.querySelector("svg").innerHTML=items[i][1];el.querySelector(".vout").innerHTML=items[i][2];};onRow(el,go);go(start);};
+/* molecule sketch: item = [name, shape, angle, centre, outer, [[degrees, b|l]...], pairs in words] */
+function shapeViz(el,title,m,start){
+  el.innerHTML=`<p class="vt">${title}</p>${btnRow(m.map(x=>x[0]),start)}<svg viewBox="-110 -105 220 210" aria-label="Molecule sketch">${Array.from({length:6},()=>'<g class="arm"><line x1="22" y1="0" x2="62" y2="0"/><g class="end"><circle cx="78" cy="0" r="17"/><text class="al"></text></g><g class="lp"><ellipse cx="46" cy="0" rx="22" ry="15"/><circle cx="46" cy="-5" r="3.5"/><circle cx="46" cy="5" r="3.5"/></g></g>').join("")}<circle r="24" class="cen"/><text class="ct" y="6"></text></svg><p class="vout" aria-live="polite"></p><p class="note">Flat sketch: most real molecules are 3D.</p>`;
+  const arms=[...el.querySelectorAll(".arm")];
+  const go=i=>{const x=m[i];el.querySelector(".ct").textContent=x[3];arms.forEach((a,k)=>{const [d,t]=x[5][k]||[90,"x"];a.style.transform=`rotate(${d}deg)`;a.dataset.t=t;const l=a.querySelector(".al");l.textContent=x[4];l.style.transform=`translate(78px,0) rotate(${-d}deg)`;});
+    el.querySelector(".vout").innerHTML=`<b>${x[0]}</b>: ${x[6]} → ${x[1]}, <b class="win">${x[2]}</b>`;};
+  onRow(el,go);go(start);
+}
+/* step player: steps = [label, html] */
+function stepViz(el,title,steps,draw){let k=0;
+  el.innerHTML=`<p class="vt">${title}</p><div class="rhyme">${steps.map(s=>`<span>${s[0]}</span>`).join("")}</div><div class="stage"></div><p class="vout" aria-live="polite"></p><button class="b pri">Next step</button>`;
+  const go=()=>{el.querySelectorAll(".rhyme span").forEach((s,i)=>s.className=i===k?"on":"");el.querySelector(".stage").innerHTML=draw(k);el.querySelector(".vout").innerHTML=steps[k][1];el.querySelector("button").textContent=k===steps.length-1?"Play again":"Next step";};
+  el.querySelector("button").onclick=()=>{k=(k+1)%steps.length;go();};go();}
+
+/* ---------- quiz question generators ----------
+   num(question, answer, unit, [[wrong value, why]...], working)   txt(question, answer, [[wrong, why]...], working) */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const mix=a=>a.slice().sort(()=>Math.random()-.5);
+const fmt=x=>{if(x===0)return "0";const a=Math.abs(x);if(a>=.01&&a<1000)return String(x.toPrecision(3));let e=Math.floor(Math.log10(a)),m=(x/10**e).toPrecision(3);if(+m>=10){e++;m=(x/10**e).toPrecision(3);}return `${m} × 10<sup>${String(e).replace("-","−")}</sup>`;};
+const num=(q,a,unit,w,sol)=>({q,num:a,unit,a:fmt(a)+unit,w:w.map(([v,y])=>[fmt(v)+unit,y]),vals:[a,...w.map(x=>x[0])],sol});
+const txt=(q,a,w,sol)=>({q,a,w,sol});
+/* fixed-wording bank: rows of [question, answer, [wrong or [wrong, why]...], reason] */
+const BANK=rows=>()=>{const [q,a,w,s]=pick(rows);return txt(q,a,mix(w).slice(0,3).map(x=>Array.isArray(x)?x:[x,""]),s);};
+const L=6.02e23;
+const sb=n=>n===1?"":`<sub>${n}</sub>`;
+const alkane=n=>`C${sb(n)}H${sb(2*n+2)}`,alkene=n=>`C${sb(n)}H${sb(2*n)}`;
+/* random number from a to b in steps */
+const rnd=(a,b,st=1)=>+(a+st*Math.floor(Math.random()*(Math.round((b-a)/st)+1))).toFixed(6);
+
+/* small sketch graph for options: path data in a 110 x 70 box, time axis at height z */
+const GR=(d,z=60)=>`<svg class="mg" viewBox="0 0 110 70" aria-hidden="true"><path d="M10 4V66M10 ${z}H106" class="mgx"/><path d="${d}" class="mgl"/></svg>`;
+
+/* graph axes: returns scales, the axes and a curve maker. box = [left, top, right, bottom] */
+const AXES=({x,y,xl="",yl="",box=[44,18,390,180],xt=[],yt=[]})=>{const [l,t,r,b]=box,X=v=>+(l+(v-x[0])/(x[1]-x[0])*(r-l)).toFixed(1),Y=v=>+(b-(v-y[0])/(y[1]-y[0])*(b-t)).toFixed(1),z=Y(Math.max(y[0],Math.min(y[1],0)));
+ return {X,Y,z,base:`<path d="M${l} ${t-6}V${b}M${l} ${z}H${r+6}" class="mgx"/>${xt.map(v=>`<path d="M${X(v)} ${z}v5" class="mgx"/><text x="${X(v)}" y="${z+17}" class="sm">${v}</text>`).join("")}${yt.map(v=>`<path d="M${l} ${Y(v)}h-5" class="mgx"/><text x="${l-8}" y="${Y(v)+4}" class="sm" style="text-anchor:end">${String(v).replace("-","−")}</text>`).join("")}<text x="${l+6}" y="${t-6}" class="sm" style="text-anchor:start">${yl}</text><text x="${r}" y="${z-7}" class="sm" style="text-anchor:end">${xl}</text>`,
+  curve:(f,a,e,cls="gl",n=60)=>{let d="";for(let i=0;i<=n;i++){const v=a+(e-a)*i/n;d+=(i?"L":"M")+X(v)+" "+Y(f(v));}return `<path d="${d}" class="${cls}" fill="none"/>`;},
+  area:(f,a,e,fill,n=40)=>{let d=`M${X(a)} ${Y(0)}`;for(let i=0;i<=n;i++){const v=a+(e-a)*i/n;d+=`L${X(v)} ${Y(f(v))}`;}return `<path d="${d}L${X(e)} ${Y(0)}Z" fill="${fill}" opacity=".55"/>`;}};};
+const ARW=(x1,y1,x2,y2,c="#e4572e",w=4)=>{const L_=Math.hypot(x2-x1,y2-y1);if(L_<3)return "";const u=(x2-x1)/L_,v=(y2-y1)/L_,h=Math.min(12,L_*.6);
+ return `<path d="M${x1} ${y1}L${x2-u*h*.7} ${y2-v*h*.7}" stroke="${c}" stroke-width="${w}" fill="none"/><path d="M${x2} ${y2}L${x2-u*h-v*h*.55} ${y2-v*h+u*h*.55}L${x2-u*h+v*h*.55} ${y2-v*h-u*h*.55}Z" fill="${c}"/>`;};
+const TX=(x,y,t,a="middle",c="")=>`<text x="${x}" y="${y}" class="sm" style="text-anchor:${a}${c?";font-weight:700;fill:"+c:""}">${t}</text>`;
+
+/* sliders + moving picture. ctl = [label, min, max, step, start, unit]; draw(values, p from 0 to 1) gives svg; say(values) gives the line below */
+function simViz(el,title,ctl,draw,tell,box="0 0 400 220",ms=2600){
+  el.innerHTML=`<p class="vt">${title}</p>${ctl.map(([n,a,b,s,v,u],i)=>`<label>${n}: <b data-o="${i}"></b><input type="range" data-i="${i}" min="${a}" max="${b}" step="${s}" value="${v}" aria-label="${n}"></label>`).join("")}<svg viewBox="${box}" role="img" aria-label="${title}"></svg><p class="vout" aria-live="polite"></p><button class="b pri" type="button">Play</button>`;
+  const inp=[...el.querySelectorAll("input")],vals=()=>inp.map(i=>+i.value);let run=0;
+  const show=p=>{el.querySelector("svg").innerHTML=draw(vals(),p);};
+  const text=()=>{const v=vals();el.querySelectorAll("[data-o]").forEach((o,i)=>o.innerHTML=String(v[i]).replace("-","−")+(ctl[i][5]||""));el.querySelector(".vout").innerHTML=tell(v);};
+  const play=()=>{const me=++run;let t0=null;if(CALM)return show(1);const f=t=>{if(me!==run||!el.isConnected)return;if(t0===null)t0=t;const p=Math.min(1,(t-t0)/ms);show(p);if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);};
+  inp.forEach(i=>i.oninput=()=>{run++;show(1);text();});el.querySelector("button").onclick=play;show(1);text();play();
+}
+
+/* Page, marks and mark-scheme page are read from the headers of WMA11_Unit1_Study_Guide_and_Solved_Past_Papers.pdf.
+   name:[topic, page, marks, null, context, mark-scheme page, official mark codes by part] */
+const IDX={
+"Jun 2025 Q1":[1, 6, 5, null, "Powers with p and q", 9, "B1|M1 A1|M1 A1"],
+"Jan 2025 Q4":[1, 6, 9, null, "Index laws and a substitution", 10, "B1|B1 M1 A1|M1 A1*|B1 M1 A1"],
+"Oct 2024 Q2":[1, 7, 7, null, "Index fraction and a surd equation", 11, "B1 B1 B1|B1 M1 M1 A1cso"],
+"Jun 2024 Q2":[1, 7, 6, null, "Powers of 2 and a surd equation", 12, "B1|M1 A1|M1 M1 A1"],
+"Jan 2024 Q4":[1, 7, 6, null, "Substitution p = 2 to the x", 13, "B1 M1 A1*|M1 M1 A1"],
+"Oct 2023 Q3":[1, 8, 6, null, "Rationalise, then solve", 14, "M1 dM1 A1|M1 A1 A1ft"],
+"Oct 2023 Q2":[1, 8, 4, null, "Powers with a and b", 16, "B1|B1|M1 A1"],
+"Jun 2023 Q6":[1, 9, 7, null, "Expand, rationalise, prove", 17, "M1 A1|M1 A1|M1 dM1 A1"],
+"Oct 2025 Q5":[2, 22, 10, null, "Square, line through the minimum, region", 26, "B1 M1 A1|M1 M1 A1 ddM1 A1|B1ft B1ft"],
+"Oct 2025 Q4":[2, 23, 7, null, "Index equation and a hidden quadratic", 28, "M1 dM1 A1|M1 A1 dM1 A1"],
+"Jun 2025 Q10":[2, 23, 7, null, "Hidden quadratic with k", 29, "M1 A1 A1|M1 A1 dM1 A1"],
+"Jan 2024 Q7":[2, 23, 9, null, "Sketch, then no meeting points", 30, "M1 A1 B1 B1|M1 A1 dM1 ddM1 A1"],
+"Oct 2023 Q6":[2, 24, 6, null, "Two distinct roots with p", 31, "M1 dM1 A1*|M1 M1 A1"],
+"Jun 2023 Q3":[2, 24, 6, null, "Complete the square and sketch", 32, "B1 M1 A1|B1 B1 B1ft"],
+"Jan 2023 Q4":[2, 24, 4, null, "No real roots with k", 33, "M1 dM1 A1 A1"],
+"Oct 2022 Q9":[2, 25, 14, null, "Square, normal and region", 33, "B1 M1 A1|B1ft B1ft|B1 M1 A1 A1 dM1 A1|B1ft B1ft B1"],
+"Jan 2025 Q9":[3, 38, 13, null, "Quadratic, cosine curve and region", 43, "B1 M1 A1|B1ft B1ft|B1 B1 B1|M1 dM1 A1 B1ft B1"],
+"Jan 2025 Q7":[3, 39, 8, null, "Sketch, then two meeting points", 44, "B1 B1 B1|M1 dM1 A1 M1 A1"],
+"Oct 2024 Q6":[3, 39, 9, null, "Sketch, then at least one meeting point", 46, "M1 A1 B1|M1 A1 dM1 A1* M1 A1"],
+"Jun 2024 Q8":[3, 40, 7, null, "Cubic and four meeting points", 47, "B1 B1 B1|B1*|B1 M1 A1"],
+"Jun 2024 Q6":[3, 40, 7, null, "Line meets curve, then region", 48, "M1 dM1 dM1 A1|M1 A1 A1"],
+"Jun 2024 Q4":[3, 41, 6, null, "Two curves that touch once", 49, "M1 M1 A1*|B1 M1 A1"],
+"Oct 2023 Q11":[3, 41, 10, null, "Square, line and region", 50, "B1 M1 A1|B1ft|M1 dM1 A1|B1ft B1ft B1cso"],
+"Oct 2023 Q8":[3, 42, 7, null, "Two curves and a distance", 51, "M1 A1*|M1 B1 M1 dM1 A1"],
+"Oct 2025 Q9":[4, 55, 6, null, "Read a sine graph and move a point", 61, "M1 A1|B1 B1|B1 B1"],
+"Oct 2025 Q6":[4, 56, 9, null, "Reciprocal sketch and meeting a line", 62, "M1 A1 B1 B1|M1 A1 dM1 ddM1 A1"],
+"Jun 2025 Q9":[4, 56, 10, null, "Describe transformations, exact point", 63, "M1 A1 M1 A1|M1 dM1 A1* M1 A1 B1"],
+"Jun 2025 Q4":[4, 57, 6, null, "Cosine graph and counting solutions", 65, "B1|B1 B1|B1 B1 B1"],
+"Jun 2024 Q3":[4, 58, 6, null, "Sketch a moved and a flipped curve", 65, "B1 B1 B1|B1 B1 B1"],
+"Jan 2024 Q9":[4, 58, 10, null, "Quadratic meets cubic", 68, "B1 B1|M1 dM1 A1|M1 dM1 ddM1 A1 A1"],
+"Oct 2023 Q4":[4, 59, 7, null, "Cubic and reciprocal sketch", 70, "B1|M1 A1|B1 B1 B1|B1"],
+"Jun 2023 Q9":[4, 60, 9, null, "Two trigonometric graphs", 71, "M1 A1|B1 B1 B1|M1 A1|B1 B1"],
+"Oct 2025 Q10":[5, 75, 10, null, "Normal to a curve, parallel tangent", 80, "M1 A1 dM1 A1 ddM1 A1|M1 A1 dM1 A1"],
+"Jun 2025 Q5":[5, 76, 7, null, "Perpendicular and shortest distance", 81, "M1 A1|M1 A1 A1|M1 A1cso"],
+"Jan 2025 Q3":[5, 76, 5, null, "Population model", 82, "M1 A1 A1|M1 A1"],
+"Jan 2025 Q2":[5, 77, 5, null, "Gradient with roots", 83, "M1 A1|B1ft M1 A1"],
+"Oct 2024 Q1":[5, 77, 6, null, "Perpendicular bisector", 84, "M1 dM1 A1|B1ft M1 A1"],
+"Jan 2024 Q5":[5, 77, 10, null, "Perpendicular lines and a triangle", 84, "M1 dM1 A1|B1ft M1 A1 A1|M1 dM1 A1"],
+"Jun 2023 Q10":[5, 78, 10, null, "Two lines and a curve with b", 86, "B1|M1 A1 A1|M1 A1|M1 A1*|M1 A1"],
+"Oct 2022 Q3":[5, 79, 5, null, "Share price model", 87, "M1 A1 A1|M1 A1"],
+"Oct 2025 Q3":[6, 91, 5, null, "Sides in a ratio", 96, "M1 A1|B1ft M1 A1"],
+"Jan 2025 Q8":[6, 91, 13, null, "Badge: triangle and sector", 97, "M1 A1 A1|M1 A1|M1 M1 A1*|M1 A1 B1 dM1 A1"],
+"Jun 2024 Q11":[6, 92, 6, null, "Sine graph moved three ways", 99, "B1 B1|B1 B1|B1 B1"],
+"Jun 2024 Q9":[6, 93, 9, null, "Triangle on a grid", 100, "M1 M1 A1|M1 M1 A1 A1|M1 A1"],
+"Jan 2024 Q6":[6, 93, 6, null, "Cosine graph, moved and flipped", 102, "B1 B1|B1 B1 B1 B1"],
+"Jan 2024 Q2":[6, 94, 5, null, "Obtuse-angled triangle", 103, "M1 A1|M1 dM1 A1cso"],
+"Oct 2023 Q10":[6, 94, 6, null, "Wide cosine graph", 104, "B1 B1|B1 B1|M1 A1"],
+"Oct 2023 Q5":[6, 95, 7, null, "Roof frame", 105, "M1 A1*|B1 M1 A1 dM1 A1"],
+"Oct 2025 Q7":[7, 109, 9, null, "Swimming pool", 116, "M1 A1 A1*|M1 dM1 A1|M1 dM1 A1"],
+"Jun 2025 Q6":[7, 110, 9, null, "Helicopter landing pad", 117, "M1 dM1 A1*|M1 dM1 A1|M1 dM1 A1"],
+"Oct 2024 Q7":[7, 110, 8, null, "Cosine graph in radians", 118, "B1 B1 B1|B1 M1 A1|M1 A1"],
+"Oct 2024 Q5":[7, 112, 9, null, "Plot of land", 119, "M1 A1|M1 M1 A1*|M1 A1 M1 A1cso"],
+"Jun 2024 Q5":[7, 112, 7, null, "Garden: sector and two triangles", 121, "M1 A1|M1 A1|M1 M1 A1"],
+"Jan 2024 Q8":[7, 113, 9, null, "Platform: two sectors", 122, "M1 A1 A1*|M1 M1 A1|M1 M1 A1"],
+"Oct 2023 Q9":[7, 114, 7, null, "Ball-throwing target", 123, "B1*|B1 M1 A1*|B1 M1 A1"],
+"Jun 2023 Q5":[7, 115, 10, null, "Garden: sector and trapezium", 125, "M1 A1*|M1 M1 ddM1 A1|M1 M1 ddM1 A1"],
+"Oct 2025 Q8":[8, 130, 8, null, "Exact constant, normal and f(x)", 134, "M1 A1|M1 A1|M1 A1ft dM1 A1"],
+"Oct 2025 Q1":[8, 130, 6, null, "Tangent to a curve", 135, "M1 A1 A1|M1 dM1 A1"],
+"Jun 2025 Q8":[8, 130, 11, null, "Tangent, second derivative, f(x)", 136, "M1 A1* M1 A1|M1 A1ft A1|M1 A1ft dM1 A1"],
+"Jun 2025 Q2":[8, 131, 5, null, "Gradient and powers of 2", 137, "M1 A1|M1 A1 A1"],
+"Jan 2025 Q6":[8, 131, 10, null, "Two constants, then f(x)", 138, "M1 A1*|M1 A1 M1 dM1 A1ft M1 A1|B1"],
+"Jan 2025 Q5":[8, 132, 8, null, "Tangent and hidden quadratic", 139, "M1 A1|M1 A1*|M1 M1 dM1 A1"],
+"Oct 2024 Q9":[8, 132, 10, null, "Cubic with parallel tangents", 140, "B1|M1 M1 A1cso|M1 dM1 ddM1 A1cso|B1 B1"],
+"Oct 2024 Q8":[8, 133, 7, null, "Normal, then f(x)", 141, "B1 M1 A1*|M1 A1 dM1 A1"],
+"Oct 2025 Q2":[9, 145, 5, null, "Squared bracket", 148, "M1 A1 M1 A1ft A1"],
+"Jun 2025 Q7":[9, 145, 10, null, "Cubic from its roots, meeting points", 149, "M1 dM1 A1|M1 A1|B1ft M1 dM1 A1 A1"],
+"Jun 2025 Q3":[9, 146, 5, null, "Split over a root", 150, "M1 dM1 A1 A1 A1"],
+"Jan 2025 Q1":[9, 146, 4, null, "Roots and negative powers", 151, "M1 A1 A1 A1"],
+"Oct 2024 Q4":[9, 146, 10, null, "Quadratic and cubic from their roots", 151, "M1 dM1 A1|M1 dM1 A1|B1ft M1 A1 A1"],
+"Jun 2024 Q1":[9, 147, 3, null, "A negative power", 152, "M1 A1 A1"],
+"Jan 2024 Q10":[9, 147, 8, null, "Second derivative, then f(x)", 153, "M1 A1 dM1 A1|M1 A1ft dM1 A1"],
+"Jan 2024 Q1":[9, 148, 5, null, "Three brackets", 153, "M1 A1 M1 A1ft A1"],
+};
+/* Helpers shared by every WMA11 topic file. Page, marks, mark-scheme page and mark codes come from wma11_index.js.
+   Maths is written between dollar signs: $@f{3}{2}x^{-1} + @r{5}$. @f fraction, @r root, @c cube root, @t plain words,
+   ^ power, _ subscript, * times, <= >= != => -> +- pi theta deg int. */
+const WORDS={sin:"sin",cos:"cos",tan:"tan",pi:"π",theta:"θ",deg:"°",int:"∫",alpha:"α",beta:"β"},SIGNS={"=>":" ⇒ ","->":" → ","<=":"≤",">=":"≥","!=":"≠","+-":"±","-":"−","*":"×","<":"&lt;",">":"&gt;","'":"′"};
+const GRP=(s,i)=>{if(s[i]!=="{")return [s[i],i+1];let d=0,j=i;do{if(s[j]==="{")d++;if(s[j]==="}")d--;j++;}while(d&&j<s.length);if(d)throw new Error("open bracket in "+s);return [s.slice(i+1,j-1),j];};
+/* small = inside a power: no gaps round the signs there */
+function MXH(s,small){let o="",i=0,a,b,m;
+ while(i<s.length){const r=s.slice(i);
+  if(s[i]==="@"){const k=s[i+1];[a,i]=GRP(s,i+2);
+   if(k==="f"){[b,i]=GRP(s,i);o+=`<span class="fr"><span>${MXH(a,small)}</span><span>${MXH(b,small)}</span></span>`;}
+   else if(k==="r"||k==="c")o+=`<span class="rw">${k==="r"?"&radic;":"∛"}<span class="rt">${MXH(a,small)}</span></span>`;
+   else if(k==="t")o+=a;else throw new Error("unknown @"+k+" in "+s);}
+  else if(s[i]==="^"||s[i]==="_"){const t=s[i]==="^"?"sup":"sub";[a,i]=GRP(s,i+1);o+=`<${t}>${MXH(a,1)}</${t}>`;}
+  else if(m=/^(sin|cos|tan|pi|theta|deg|int|alpha|beta)/.exec(r)){o+=WORDS[m[0]];i+=m[0].length;}
+  else if(m=/^(=>|->|<=|>=|!=|\+-|[-*<>=+'])/.exec(r)){const c=SIGNS[m[0]]||m[0],two=!small&&m[0]!=="'"&&(!/^([-+]|\+-)$/.test(m[0])||/[^\s(=<>*+\-,\[]\s*$/.test(s.slice(0,i)));o+=two?" "+c.trim()+" ":c;i+=m[0].length;}
+  else if(m=/^[A-Za-z]+/.exec(r)){const w=m[0].replace(/(sin|cos|tan|pi|theta|deg).*/,"");o+=`<i>${w}</i>`;i+=w.length;}
+  else o+=s[i++];}
+ return o;}
+/* long lines break before an equals sign, not in the middle of a sum */
+const CUTEQ=s=>{const o=[""];let d=0;for(let i=0;i<s.length;i++){if(s[i]==="{")d++;if(s[i]==="}")d--;if(!d&&s[i]==="="&&!/[<>!]/.test(s[i-1]||"")&&o[o.length-1].trim())o.push("");o[o.length-1]+=s[i];}if(o.length>1&&o[0].trim().length<8)o.splice(0,2,o[0]+o[1]);return o;};
+/* about how many letters wide a formula is: a fraction is as wide as its longer part */
+const WIDTH=t=>{let p;do{p=t;t=t.replace(/@f\{([^{}]*)\}\{([^{}]*)\}/g,(m,a,b)=>a.length>b.length?a:b).replace(/@r\{([^{}]*)\}/g,"##$1");}while(p!==t);return t.replace(/@[a-z]|[{}^_]/g,"").length;};
+const MX=t=>{if((t.match(/\$/g)||[]).length%2)throw new Error("odd number of $ in: "+t);return t.replace(/\$([^$]+)\$/g,(m,s)=>{const n=WIDTH;return (n(s)<19?[s]:CUTEQ(s)).map(c=>`<span class="mx${n(c)<24?" nb":""}">${MXH(c)}</span>`).join(" ");});};
+const DEEP=o=>{if(typeof o==="string")return MX(o);if(o&&typeof o==="object")for(const k of Object.keys(o))o[k]=DEEP(o[k]);return o;};
+
+/* works out a formula written in the same notation. v = value of each letter */
+function EVAL(s,v={}){let i=0;const sp=()=>{while(s[i]===" ")i++;},grp=()=>{const [a,j]=GRP(s,i);i=j;return EVAL(a,v);},peek=()=>(sp(),s[i]);
+ const base=()=>{const c=peek();let m;
+  if(c==="@"){const k=s[i+1];i+=2;const a=grp();if(k==="f")return a/grp();if(k==="r")return Math.sqrt(a);if(k==="c")return Math.cbrt(a);throw new Error("@"+k);}
+  if(c==="("||c==="["){i++;const a=expr();if(!")]".includes(peek()))throw new Error("bracket in "+s);i++;return a;}
+  if(m=/^\d+(\.\d+)?/.exec(s.slice(i))){i+=m[0].length;return +m[0];}
+  if(m=/^(sin|cos|tan)/.exec(s.slice(i))){i+=3;let p=1;if(s[i]==="^"){i++;p=grp();}let a=fac();while(/[A-Za-z(@]/.test(peek()||"")&&!/^(sin|cos|tan|deg)/.test(s.slice(i)))a*=fac();if(s.startsWith("deg",i)){i+=3;a*=Math.PI/180;}return Math[m[0]](a)**p;}
+  if(s.startsWith("pi",i)){i+=2;return Math.PI;}if(s.startsWith("theta",i)){i+=5;return v.theta;}
+  if(/[A-Za-z]/.test(c||"")){i++;if(v[c]===undefined)throw new Error("no value for "+c+" in "+s);return v[c];}
+  throw new Error("cannot read "+JSON.stringify(s.slice(i))+" in "+s);};
+ const fac=()=>{const b=base();if(peek()==="^"){i++;const e=grp();return Math.pow(b,e);}if(s.startsWith("deg",i)){i+=3;return b*Math.PI/180;}return b;};
+ const term=()=>{let a=fac();for(;;){const c=peek();if(c==="*"){i++;a*=fac();}else if(c==="/"){i++;a/=fac();}else if(c&&/[A-Za-z0-9(@\[]/.test(c))a*=fac();else return a;}};
+ const expr=()=>{let g=1,a=0,first=1;for(;;){const c=peek();if(c==="+"||c==="-"){g=c==="-"?-1:1;i++;}else if(!first)return a;a+=g*term();g=1;first=0;}};
+ const r=expr();sp();if(i<s.length)throw new Error("left over "+s.slice(i)+" in "+s);return r;}
+const LETTERS=(t=1)=>Object.fromEntries([..."abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((c,i)=>[c,1.3+((i*7+t*5)%23)/11]).concat([["theta",.4+t/7]]));
+
+/* numbers in exact form */
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1;};
+const FQ=(n,d)=>{if(d<0){n=-n;d=-d;}const g=gcd(n,d);n/=g;d/=g;return d===1?String(n):(n<0?"-":"")+`@f{${Math.abs(n)}}{${d}}`;};
+const nf=x=>{if(Math.abs(x-Math.round(x))<1e-9)return String(Math.round(x));for(let d=2;d<=128;d++)if(Math.abs(x*d-Math.round(x*d))<1e-9)return FQ(Math.round(x*d),d);return String(+x.toPrecision(3));};
+const sg=(b,t="")=>b===0?"":(b<0?" - ":" + ")+(t&&Math.abs(b)===1?"":nf(Math.abs(b)))+t;   /* + 3x, - x, + 4 */
+const co=(a,t)=>a===1?t:a===-1?"-"+t:nf(a)+t;                                             /* x, -x, 3x */
+const pw=(b,n)=>n===1?b:n===0?"1":`${b}^{${nf(n)}}`;
+const nz=(a,b)=>{let r;do r=rnd(a,b);while(!r);return r;};
+
+/* quiz questions. NUMQ: a number (can be typed). EXPQ: an expression. chk says how the self-check works the answer out again */
+const NUMQ=(q,a,w,sol,chk,o={})=>({q,num:a,unit:o.unit||"",tol:o.tol||1e-6,a:`$${o.show||nf(a)}$`+(o.unit||""),w:w.map(([v,y,s])=>[`$${s||nf(v)}$`+(o.unit||""),y]),vals:[a,...w.map(x=>x[0])],sol,chk});
+const EXPQ=(q,a,w,sol,chk)=>({q,a:`$${a}$`,w:w.map(([v,y])=>[`$${v}$`,y]),vals:[a,...w.map(x=>x[0])].map(e=>EVAL(e,LETTERS())),eq:1,sol,chk});
+const TXTQ=(q,a,w,sol,chk)=>({q,a,w,sol,chk});
+const MXQ=x=>({...x,q:MX(x.q),a:MX(x.a),w:x.w.map(([a,b])=>[MX(a),MX(b)]),sol:Array.isArray(x.sol)?x.sol.map(r=>r.map(MX)):MX(x.sol)});
+
+/* options in a fixed mixed order (never at run time: saved progress stores the place of each option) */
+const HASH=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h;};
+const MIXUP=(o,seed)=>o.map(x=>[HASH(seed+x[0])%9973,x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+
+/* past-paper questions */
+const BADGE={M:"method",A:"answer",B:"fact"};
+const ST=(l,line,why,code)=>({l,line,code,t:line+(why?`<small class="wy">${why}</small>`:""),m:code?code.replace("cso","")+" "+BADGE[code.replace(/^d+/,"")[0]]:""});
+const K=(q,...o)=>({k:q,o});
+const NOCALC=cost=>`<p class="trap"><b>Show full working.</b> ${cost}</p>`;
+const LONG=n=>n.replace(/^(\w+) (\d+) Q/,(m,a,y)=>({Jan:"January",Jun:"June",Oct:"October"}[a]+" "+y+" · Q"));
+/* mid and worst: [what the student wrote, "1101" = marks won, a reason for each lost mark]. The best answer is built from the steps */
+const MQ=(n,group,about,hints,steps,mid,worst)=>{
+ if(!IDX[n])throw new Error("not in the guide: "+n);
+ const [,page,marks,,ctx,sp,codes]=IDX[n],won=steps.filter(s=>s.code);
+ if(won.map(s=>s.code).join(" ")!==codes.replace(/\|/g," "))throw new Error(n+": steps give "+won.map(s=>s.code).join(" ")+" but the mark scheme has "+codes);
+ const name=s=>`<b>${s.code.replace("cso","")}</b> ${s.l.replace(/^(\([a-z]+\))+ */,"")}`;
+ const card=(v,[a,k,...why])=>{if(k.length!==marks||why.length!==k.split("0").length-1)throw new Error(n+" "+v+": "+k.length+" marks, "+why.length+" reasons");let j=0;
+  return [v,k.split("1").length-1,marks,a,[...k].map((c,i)=>c==="1"?[1,name(won[i])]:[0,`<b>${won[i].code.replace("cso","")}</b> lost. ${why[j++]}`])];};
+ let part="";const best=steps.filter(s=>s.line).map(s=>{const p=(/^(\([a-z]+\))+/.exec(s.l)||[""])[0],h=p&&p!==part?`<b>${p}</b> `:"";if(p)part=p;return h+s.line;}).join("<br>");
+ about=about.replace(/ (?=<b>\([a-z]+\))/g,"<br>");
+ const c=[card("Best",[best,"1".repeat(marks)]),card("Middle",mid),card("Worst",worst)],r=HASH(n)%3;
+ return {...G(LONG(n),page,group,ctx,marks,about,hints,[...steps.map(s=>s.k?CK(group,s.k,MIXUP(s.o,n+s.k)):s),{cmp:{cards:[...c.slice(r),...c.slice(0,r)]}}]),n,src:LONG(n),sp};};
+
+/* ---------- scaffold: warm-up before the notes, worked example, then the same type with gaps ----------
+   WARM[g] = {skill, qs:[[question, [option, 1 or 0, why]...]...]}   EG(question, rows)   FADE[g] = {q, rows:[[what, line, why] | [what, [[line, 1 or 0, why]...]]]} */
+const EG=(q,rows)=>`<p>${q}</p>`+SET(rows.map(([l,t,w])=>[l,t+(w?`<small class="wy">${w}</small>`:"")]));
+const MCS={},TRIED=id=>((S.mc||(S.mc={}))[id]||[]),MCOK=id=>TRIED(id).some(k=>MCS[id][k][1]);
+const MCH=(id,q)=>{const t=TRIED(id),k=t[t.length-1],o=MCS[id];return `<div class="cq">${q}</div>${o.map((x,i)=>`<button class="opt ${t.includes(i)?(x[1]?"ok":"no"):""}" data-k="${i}">${x[0]}</button>`).join("")}${k===undefined?"":`<div class="fb ${o[k][1]?"ok":"no"}">${o[k][1]?"&#10003; ":"&#10007; "}${o[k][2]}${o[k][1]?"":" Try again."}</div>`}`;};
+const WARMUP=g=>`<div class="warm"><h3>Start here: the skill you need first</h3>${WARM[g].skill}${WARM[g].qs.map(([q],k)=>`<div class="check mc" data-id="W|${g}|${k}">${MCH(`W|${g}|${k}`,q)}</div>`).join("")}</div>`;
+const FADEH=g=>{const f=FADE[g];let h="",open=0;f.rows.forEach(([l,t,w],k)=>{if(open)return;const id=`F|${g}|${k}`;
+  if(typeof t==="string")h+=`<div class="step"><div class="lb">${l}</div><div class="txt">${t}${w?`<small class="wy">${w}</small>`:""}</div></div>`;
+  else if(MCOK(id)){const o=MCS[id].find(x=>x[1]);h+=`<div class="step"><div class="lb">${l}</div><div class="txt">${o[0]}<small class="wy">&#10003; ${o[2]}</small></div></div>`;}
+  else{open=1;h+=`<div class="check mc" data-id="${id}">${MCH(id,`<b>${l.endsWith("?")?l:l+"."}</b> Choose the missing line.`)}</div>`;}});
+ return h+(open?"":`<p class="win"><b>Done. Now try the past-paper question on your own paper.</b></p>`);};
+const YOURTURN=g=>`<h3>Your turn: fill the gaps</h3><p>${FADE[g].q}</p><div class="fade" data-g="${g}">${FADEH(g)}</div>`;
+function SETUP(){ // turn the maths notation into html, mix the options once, register them
+ [CONCEPTS,TRICKS,FLIPS,SETOUT,WARM,FADE,PAPER].forEach(DEEP);
+ for(const g in FLIPS)FLIPS[g]=FLIPS[g].map(c=>c.map(t=>`<span>${t}</span>`));
+ for(const g in WARM){WARM[g].qs.forEach(([q,...o],k)=>MCS[`W|${g}|${k}`]=MIXUP(o,q));FADE[g].rows.forEach((r,k)=>{if(typeof r[1]!=="string")MCS[`F|${g}|${k}`]=MIXUP(r[1],FADE[g].q+k);});}
+ if(typeof document==="undefined")return;
+ document.addEventListener("click",e=>{const b=e.target.closest(".mc .opt");if(!b)return;const box=b.closest(".mc"),id=box.dataset.id,g=id.split("|")[1];if(MCOK(id))return;
+  const t=S.mc[id]||(S.mc[id]=[]),k=+b.dataset.k;if(t.includes(k))t.splice(t.indexOf(k),1);t.push(k);save();
+  if(id[0]==="W")box.innerHTML=MCH(id,WARM[g].qs[+id.split("|")[2]][0]);else box.closest(".fade").innerHTML=FADEH(g);});
+}
+
+/* ---------- pictures ---------- */
+const MN=t=>String(t).replace(/-/g,"−");
+/* x and y axes that cross at zero. marks: xt, yt = numbers to print */
+const PLANE=({x,y,w=400,h=260,xt=[],yt=[],xl="x",yl="y"})=>{const X=v=>+(14+(v-x[0])/(x[1]-x[0])*(w-28)).toFixed(1),Y=v=>+(h-14-(v-y[0])/(y[1]-y[0])*(h-28)).toFixed(1),x0=X(Math.max(x[0],Math.min(x[1],0))),y0=Y(Math.max(y[0],Math.min(y[1],0)));
+ const t=(a,b,s,an="middle",c="")=>`<text x="${a}" y="${b}" class="pl" style="text-anchor:${an}${c?";font-weight:700;fill:"+c:""}">${MN(s)}</text>`;
+ return {X,Y,t,base:`<path d="M4 ${y0}H${w-4}M${x0} ${h-4}V4" class="mgx"/>${t(w-8,y0-7,xl)}${t(x0+12,18,yl)}${xt.map(v=>`<path d="M${X(v)} ${y0-4}v8" class="mgx"/>${t(X(v),y0+18,v)}`).join("")}${yt.map(v=>`<path d="M${x0-4} ${Y(v)}h8" class="mgx"/>${t(x0-8,Y(v)+5,v,"end")}`).join("")}`,
+  curve:(f,a=x[0],b=x[1],cls="gl",n=160)=>{let d="",pen=0;for(let i=0;i<=n;i++){const u=a+(b-a)*i/n,v=f(u);if(!isFinite(v)||v<y[0]-1e-9||v>y[1]+1e-9){pen=0;continue;}d+=(pen?"L":"M")+X(u)+" "+Y(v);pen=1;}return `<path d="${d}" class="${cls}" fill="none"/>`;},
+  line:(a,b,c,d,cls="dsh")=>`<path d="M${X(a)} ${Y(b)}L${X(c)} ${Y(d)}" class="${cls}" fill="none"/>`,
+  pt:(a,b,s="",dx=8,dy=-8,c="#e4572e")=>`<circle cx="${X(a)}" cy="${Y(b)}" r="5" fill="${c}"/>${s?t(X(a)+dx,Y(b)+dy,s,dx<0?"end":dx>0?"start":"middle",c):""}`};};
+/* the same picture inside a worked answer */
+const PIC=(inner,name="Sketch",w=270,h=200)=>`<svg class="plot" viewBox="0 0 ${w} ${h}" role="img" aria-label="${name}">${inner}</svg>`;
+/* one line of maths that builds up step by step: steps = [short name, line, why] */
+const LINEVIZ=(title,steps)=>el=>stepViz(el,MX(title),steps.map(s=>[s[0],MX(s[2])]),k=>steps.slice(0,k+1).map((s,i)=>`<p class="veq${i===k?" win":""}">${MX(s[1])}</p>`).join(""));
+/* shaded region between two graphs lo and hi, from x = a to x = b */
+const AREA=(g,a,b,lo,hi,n=50)=>{const p=[];for(let i=0;i<=n;i++){const u=a+(b-a)*i/n;p.push(g.X(u)+" "+g.Y(hi(u)));}for(let i=n;i>=0;i--){const u=a+(b-a)*i/n;p.push(g.X(u)+" "+g.Y(lo(u)));}return `<path d="M${p.join("L")}Z" fill="#f5b942" opacity=".55"/>`;};
+/* axis marks with their own words: [[value, "2π"], ...] */
+const TICK=(g,L,dy=18)=>L.map(([v,s])=>`<path d="M${g.X(v)} ${g.Y(0)-4}v8" class="mgx"/>`+g.t(g.X(v),g.Y(0)+dy,s)).join("");
+/* n pi / d in page notation */
+const PF=(n,d=1)=>{const z=gcd(Math.abs(n),d)||1;n/=z;d/=z;const u=(Math.abs(n)===1?"":Math.abs(n))+"pi";return n===0?"0":(n<0?"-":"")+(d===1?u:`@f{${u}}{${d}}`);};
+/* sin and cos of degrees, and a question whose answer is rounded to dp decimal places */
+const sD=x=>Math.sin(x*Math.PI/180),cD=x=>Math.cos(x*Math.PI/180);
+const DEC=(q,a,w,sol,ind,unit="",dp=1)=>NUMQ(q,+a.toFixed(dp),w.map(([v,y])=>[+v.toFixed(dp),y,v.toFixed(dp)]),sol,{ind:()=>Math.abs(ind()-a)<1e-6},{unit,tol:.6*10**-dp,show:a.toFixed(dp)});
+/* a closed shape with words: P corners [x, y], L words [x, y, text, colour] */
+const SHAPE=(P,L,name,extra="",h=170)=>PIC(`<path d="M${P.map(p=>p.join(" ")).join("L")}Z" class="gl" fill="none"/>${extra}`+L.map(([x,y,s,c])=>`<text x="${x}" y="${y}" class="pl" style="text-anchor:middle${c?";fill:"+c:""}">${MN(s)}</text>`).join(""),name,270,h);
+/* sums of powers of x as lists of [number, power] */
+const POL=t=>t.filter(z=>z[0]).map(([c,p],i)=>(c<0?"-":i?"+":"")+(p===0?nf(Math.abs(c)):co(Math.abs(c),pw("x",p)))).join("")||"0",DIF=t=>t.map(([c,p])=>[c*p,p-1]).filter(z=>z[0]),INT=t=>t.map(([c,p])=>[c/(p+1),p+1]),AT=(t,x)=>t.reduce((s,[c,p])=>s+c*x**p,0);
+/* Topic 4 of the WMA11 Study Guide: graphs and transformations (8 questions, 63 marks). */
+const SC="Sketching curves",TF="Transforming graphs",TG="Sine and cosine graphs";
+const P270={w:270,h:200};
+const F3=u=>2/9*(u+1)*(u-3)**2;
+
+const CONCEPTS={
+[SC]:`<p>A <b>sketch</b> is not an exact plot. It must show the right <b>shape</b> and the <b>labels</b>: where the curve cuts the axes, and any asymptotes.</p>
+<p><b>Cubic in brackets.</b> Each bracket gives a root.</p>
+<table><tr><th>Bracket</th><th>At the $x$-axis</th></tr><tr><td>$(x-2)$ once</td><td><b>crosses</b> at $x=2$</td></tr><tr><td>$(x-2)^2$ twice</td><td><b>touches</b> at $x=2$ and turns back</td></tr></table>
+<p>$+x^3$: starts low on the left, ends high on the right. $-x^3$: the other way round. For the $y$ intercept put $x=0$.</p>
+<p><b>Reciprocal</b> $y=@f{k}{x-a}$: two separate branches. An <b>asymptote</b> is a line the curve gets close to but never meets.</p>
+<table><tr><th>Asymptote</th><th>How to find it</th></tr><tr><td>vertical, $x=a$</td><td>the bottom is 0</td></tr><tr><td>horizontal, $y=0$</td><td>$x$ is very big</td></tr></table>
+<p><b>Curves that meet:</b> the number of times two graphs meet is the number of real solutions of "left curve = right curve".</p>
+<p class="trap"><b>Trap:</b> an asymptote needs an <b>equation</b>. Writing $2k$ on the axis is not enough. Write $x=2k$. In October 2025 this was a common lost mark.</p>`,
+[TF]:`<p>Start with $y=f(x)$. A change <b>outside</b> the bracket changes $y$. A change <b>inside</b> the bracket changes $x$, and it does the <b>opposite</b> of what it looks like.</p>
+<table><tr><th>New graph</th><th>What happens</th><th>$(4, 6)$ goes to</th></tr>
+<tr><td>$f(x)+2$</td><td>up 2</td><td>$(4, 8)$</td></tr>
+<tr><td>$f(x+2)$</td><td>left 2</td><td>$(2, 6)$</td></tr>
+<tr><td>$f(x-2)$</td><td>right 2</td><td>$(6, 6)$</td></tr>
+<tr><td>$2f(x)$</td><td>$y$ values times 2</td><td>$(4, 12)$</td></tr>
+<tr><td>$f(2x)$</td><td>$x$ values divided by 2</td><td>$(2, 6)$</td></tr>
+<tr><td>$-f(x)$</td><td>flips over the $x$-axis</td><td>$(4, -6)$</td></tr>
+<tr><td>$f(-x)$</td><td>flips over the $y$-axis</td><td>$(-4, 6)$</td></tr></table>
+<p><b>To sketch the new graph:</b> move each labelled point first. Then draw the same kind of curve through the new points.</p>
+<p><b>"Describe fully"</b> needs three things: the <b>type</b> (translation, stretch, reflection), the <b>direction</b>, and the <b>size</b>.</p>
+<ul><li>Translation by the vector $(0, 12)$, or 12 units up.</li><li>Stretch parallel to the $x$-axis, scale factor $@f{1}{2}$.</li><li>Reflection in the $y$-axis.</li></ul>
+<p class="trap"><b>Trap:</b> a translation keeps the gaps between the points the same. A stretch changes them. If your "translation" has roots a different distance apart, it loses the mark.</p>`,
+[TG]:`<p>These graphs repeat. The <b>period</b> is how far along before the pattern starts again.</p>
+<table><tr><th></th><th>$y=sin x$</th><th>$y=cos x$</th></tr><tr><td>at $x=0$</td><td>0</td><td>1 (a maximum)</td></tr><tr><td>first maximum</td><td>$90deg$</td><td>$0deg$</td></tr><tr><td>first minimum</td><td>$270deg$</td><td>$180deg$</td></tr><tr><td>zeros</td><td>$0deg$, $180deg$, $360deg$</td><td>$90deg$, $270deg$</td></tr><tr><td>period</td><td>$360deg$</td><td>$360deg$</td></tr></table>
+<p><b>Radians:</b> $180deg=pi$. So $90deg=@f{pi}{2}$ and $360deg=2pi$. If the graph shows $pi$, answer in $pi$, not in degrees.</p>
+<p><b>Read the equation from a graph:</b></p>
+<ol><li>Height above the middle line is the number in front: $4 sin x$ goes from $-4$ to 4.</li><li>At $x=0$: a maximum means cos. Zero means sin.</li><li>Goes <b>down</b> from 0? Then there is a minus: $-4 sin x$.</li><li>Two full waves in $2pi$? Then it is $sin 2x$.</li></ol>
+<p><b>How many solutions?</b> Draw the horizontal line. Count the crossings in <b>one</b> period. Then multiply by the number of periods.</p>
+<p class="trap"><b>Trap:</b> at a value between the top and the bottom there are 2 crossings in each period. At the very top or the very bottom there is only 1.</p>`};
+
+const TRICKS={
+[SC]:`<b>"Once: cross. Twice: touch."</b> One bracket crosses the axis. A squared bracket touches it and turns back.`,
+[TF]:`<b>"Inside lies, outside is honest."</b> $f(x+2)$ looks like right 2 but goes left 2. $f(x)+2$ really does go up 2.`,
+[TG]:`<b>"Cos starts at the ceiling. Sin starts at sea level."</b> At $x=0$, cos is at its top and sin is at 0.`};
+const FLIPS={
+[SC]:[["$y=(x-1)(x+2)^2$ at $x=-2$","It touches the axis."],["Vertical asymptote of $@f{4}{x-3}$","$x=3$"],["$y$ intercept of $(x-2)^2(x+5)$","$4*5=20$, so $(0, 20)$"],["$y=-x^3$: which end is high?","The left end."]],
+[TF]:[["$(4, 6)$ on $f(x)$. Point on $f(x-3)$?","$(7, 6)$"],["$(4, 6)$ on $f(x)$. Point on $f(2x)$?","$(2, 6)$"],["$(4, 6)$ on $f(x)$. Point on $-f(x)$?","$(4, -6)$"],["\"Describe fully\" means","type, direction, size"],["$f(x)+4$","Translation, 4 units up."]],
+[TG]:[["$cos 0$","1"],["$sin 0$","0"],["Lowest point of $4 cos x$ after $x=0$","$(180deg, -4)$"],["$cos x=0.3$, how many in $360deg$?","2"],["$cos x=-1$, how many in $360deg$?","1"]]};
+
+const WARM={
+[SC]:{skill:`<p>To find where a curve cuts the <b>$y$-axis</b>, put $x=0$. To find where it cuts the <b>$x$-axis</b>, put $y=0$ and solve. Brackets make this easy.</p>`,
+ qs:[["Where does $y=(x-3)(x+1)$ cut the $x$-axis?",["$x=3$ and $x=-1$",1,"Each bracket is 0 there."],["$x=-3$ and $x=1$",0,"$x-3=0$ gives $x=+3$. The sign changes."],["$x=-3$",0,"That is the $y$ intercept: $-3*1=-3$."]],
+ ["What is the $y$ intercept of $y=(x-1)(x+2)^2$?",["$-4$",1,"$x=0$: $-1*2^2=-4$."],["4",0,"$(0-1)=-1$, so the answer is negative."],["$-2$",0,"Square the 2: $2^2=4$."]],
+ ["What happens to $@f{1}{x-2}$ at $x=2$?",["There is no value",1,"The bottom is 0, and you cannot divide by 0."],["It is 0",0,"A fraction is 0 when the <b>top</b> is 0."],["It is 1",0,"$2-2=0$, and $@f{1}{0}$ does not exist."]]]},
+[TF]:{skill:`<p>$f(x)$ means "put $x$ into the rule". If $f(x)=x^2$, then $f(x+3)=(x+3)^2$ and $f(x)+3=x^2+3$. They are not the same.</p>`,
+ qs:[["$f(x)=x^2$. What is $f(x)+5$?",["$x^2+5$",1,"The 5 is added outside, after the squaring."],["$(x+5)^2$",0,"That is $f(x+5)$. The 5 is inside."],["$5x^2$",0,"That is $5f(x)$."]],
+ ["$f(x)=x^2$. What is $f(2x)$?",["$4x^2$",1,"$(2x)^2=4x^2$. Both parts are squared."],["$2x^2$",0,"That is $2f(x)$. Here the 2 is inside, so it is squared too."],["$x^2+2$",0,"That is $f(x)+2$."]],
+ ["The point $(3, 0)$ moves 3 to the left. Where is it?",["$(0, 0)$",1,"Left changes $x$: $3-3=0$."],["$(6, 0)$",0,"That is 3 to the right."],["$(3, -3)$",0,"That is 3 down."]]]},
+[TG]:{skill:`<p>$cos x$ and $sin x$ are never above 1 and never below $-1$. So $4 cos x$ is never above 4 and never below $-4$.</p>`,
+ qs:[["What is $cos 180deg$?",["$-1$",1,"The cos graph is at its lowest point at $180deg$."],["0",0,"cos is 0 at $90deg$ and $270deg$."],["1",0,"cos is 1 at $0deg$ and $360deg$."]],
+ ["What is $180deg$ in radians?",["$pi$",1,"$180deg=pi$ radians. Learn this one."],["$2pi$",0,"That is $360deg$."],["$@f{pi}{2}$",0,"That is $90deg$."]],
+ ["What is the biggest value of $4 cos x$?",["4",1,"The biggest cos is 1, and $4*1=4$."],["1",0,"That is the biggest value of $cos x$. Multiply by 4."],["360",0,"360 is the period in degrees, not a height."]]]}};
+
+const SETOUT={
+[SC]:EG("Sketch $y=(x-1)(x+2)^2$. Show where it meets the axes.",[["Roots","$x-1=0$ gives $x=1$. &nbsp; $x+2=0$ gives $x=-2$."],["Cross or touch?","$(x-1)$ once: crosses at 1. &nbsp; $(x+2)^2$ twice: touches at $-2$."],["$y$ intercept","$x=0$: $y=(-1)*2^2=-4$, so $(0, -4)$"],["Shape","$x*x^2=+x^3$: starts low on the left, ends high on the right"],["Draw and label",PIC((g=>g.base+g.curve(u=>(u-1)*(u+2)**2,-4,2.2)+g.pt(-2,0,"−2",-4,-10)+g.pt(1,0,"1",10,18)+g.pt(0,-4,"−4",10,14))(PLANE({x:[-4,3],y:[-9,9],...P270})),"Cubic touching the x-axis at -2 and crossing at 1")],["Answer","Meets the axes at $(-2, 0)$, $(1, 0)$ and $(0, -4)$. It touches at $(-2, 0)$."]]),
+[TF]:EG("$y=f(x)$ crosses the $x$-axis at $(2, 0)$ and $(6, 0)$, and has a minimum at $(4, -8)$. Find these points on $y=f(2x)$ and on $y=f(x)+3$.",[["$f(2x)$: inside or outside?","inside, so $x$ changes, and it does the opposite: <b>divide</b> by 2"],["Move the points","$(2, 0)$ to $(1, 0)$, &nbsp; $(6, 0)$ to $(3, 0)$, &nbsp; $(4, -8)$ to $(2, -8)$","$y$ stays the same."],["$f(x)+3$: inside or outside?","outside, so $y$ changes: <b>add</b> 3"],["Move the points","$(2, 0)$ to $(2, 3)$, &nbsp; $(6, 0)$ to $(6, 3)$, &nbsp; $(4, -8)$ to $(4, -5)$","$-8+3=-5$. $x$ stays the same."],["Answer","$f(2x)$: minimum $(2, -8)$, a stretch parallel to the $x$-axis, scale factor $@f{1}{2}$. &nbsp; $f(x)+3$: minimum $(4, -5)$, a translation 3 units up."]]),
+[TG]:EG("How many solutions does $5 cos x=2$ have for $0<x<=1080deg$? And $5 cos x=-5$?",[["Make cos alone","$cos x=@f{2}{5}=0.4$"],["One period","0.4 is between $-1$ and 1, so 2 crossings in every $360deg$"],["How many periods?","$1080/360=3$"],["Multiply","$3*2=6$ solutions"],["Second equation","$cos x=-1$: this is the very bottom, so 1 in every period"],["Multiply","$3*1=3$ solutions","They are $180deg$, $540deg$ and $900deg$."],["Answer","6 solutions and 3 solutions"]])};
+
+const FADE={
+[SC]:{q:"Sketch $y=@f{6}{x+2}$. Show the asymptotes and the $y$ intercept.",rows:[["Vertical asymptote",[["$x=-2$",1,"$x+2=0$ gives $x=-2$."],["$x=2$",0,"Solve $x+2=0$. The sign changes."],["$y=-2$",0,"A vertical line is $x=$ a number."]]],["Horizontal asymptote","$y=0$ (the $x$-axis)","When $x$ is very big, $@f{6}{x+2}$ is nearly 0."],["$y$ intercept",[["$(0, 3)$",1,"$@f{6}{0+2}=3$."],["$(0, 6)$",0,"Divide by 2: $@f{6}{2}=3$."],["$(3, 0)$",0,"The $y$ intercept has $x=0$."]]],["Which side is up?",[["right branch above the axis, left branch below",1,"$x=0$ gives $+3$ and $x=-3$ gives $-6$."],["left branch above the axis, right branch below",0,"Test $x=0$: $y=3$, which is positive."],["both branches above the axis",0,"Test $x=-3$: $@f{6}{-1}=-6$, which is negative."]]],["Answer","Two branches, $x=-2$ dashed and labelled, $(0, 3)$ labelled"]]},
+[TF]:{q:"$y=f(x)$ has a maximum at $(6, 4)$. Find the maximum or minimum on each new graph.",rows:[["$y=f(x+2)$",[["$(4, 4)$",1,"Inside: opposite, so left 2."],["$(8, 4)$",0,"Inside does the opposite. $+2$ inside moves <b>left</b>."],["$(6, 6)$",0,"That is $f(x)+2$."]]],["$y=@f{1}{2}f(x)$",[["$(6, 2)$",1,"Outside: $y$ values times $@f{1}{2}$."],["$(3, 4)$",0,"That changes $x$. The $@f{1}{2}$ is outside, so $y$ changes."],["$(3, 2)$",0,"Only $y$ changes."]]],["$y=-f(x)$",[["$(6, -4)$, a minimum",1,"It flips over the $x$-axis, so the top becomes the bottom."],["$(-6, 4)$, a maximum",0,"That is $f(-x)$."],["$(6, -4)$, a maximum",0,"The point is right, but after the flip it is the lowest point."]]],["$y=f(3x)$","$(2, 4)$","Inside: divide $x$ by 3."],["Answer","$(4, 4)$, $(6, 2)$, $(6, -4)$, $(2, 4)$"]]},
+[TG]:{q:PIC((g=>g.base+g.curve(u=>3*Math.sin(u),0,2*Math.PI)+TICK(g,[[Math.PI,"π"],[2*Math.PI,"2π"]])+g.pt(Math.PI/2,3,"P",8,4))(PLANE({x:[-.5,6.9],y:[-4,4],yt:[3,-3],...P270})),"One wave from 0 to 2 pi with height 3")+"This is $y=f(x)$, a trigonometric graph. $P$ is the maximum point. Find $f(x)$ and $P$. Then find where $P$ goes on $y=f(x-@f{pi}{4})$.",rows:[["Height",[["3",1,"It goes from $-3$ to 3."],["6",0,"6 is from the bottom to the top. Use the height from the middle."],["$2pi$",0,"That is the period."]]],["sin or cos?",[["$f(x)=3 sin x$",1,"At $x=0$ it is 0 and goes up."],["$f(x)=3 cos x$",0,"cos starts at its maximum."],["$f(x)=-3 sin x$",0,"That goes down first."]]],["$P$","$(@f{pi}{2}, 3)$","The first maximum of sin is at $90deg=@f{pi}{2}$."],["New $x$",[["$@f{pi}{2}+@f{pi}{4}=@f{3pi}{4}$",1,"Inside $-$ moves right, so add. $@f{pi}{2}=@f{2pi}{4}$."],["$@f{pi}{2}-@f{pi}{4}=@f{pi}{4}$",0,"Inside does the opposite: $-@f{pi}{4}$ moves right."],["$@f{pi}{2}+@f{pi}{4}=@f{2pi}{6}$",0,"Use a common bottom: $@f{2pi}{4}+@f{pi}{4}$."]]],["Answer","$f(x)=3 sin x$, $P=(@f{pi}{2}, 3)$, new point $(@f{3pi}{4}, 3)$"]]}};
+
+const VIZ={
+[SC]:el=>simViz(el,"Which root touches and which one crosses?",[["p, the squared bracket",-3,3,1,-2,""],["q, the single bracket",-3,3,1,1,""]],([p,q],k)=>{const g=PLANE({x:[-4.5,4.5],y:[-22,22]}),f=u=>(u-p)**2*(u-q);
+  return g.base+g.curve(f,-4.5,-4.5+9*k)+(k===1?g.pt(p,0,"touch",0,-14)+(p===q?"":g.pt(q,0,"cross",0,24,"#0f766e")):"");},
+  ([p,q])=>MX(`$y=${p?`(x${sg(-p)})^2`:"x^2"}${q?`(x${sg(-q)})`:"* x"}$. `+(p===q?"Three equal brackets: it flattens and crosses.":`It touches at $x=${p}$ and crosses at $x=${q}$.`)+` $y$ intercept: $${-p*p*q||0}$.`),"0 0 400 260"),
+[TF]:el=>simViz(el,"Dashed is f(x). What does each change do?",[["1 f(x)+a, 2 f(x+a), 3 a f(x), 4 f(ax), 5 −f(x), 6 f(−x)",1,6,1,2,""],["a",1,3,1,2,""]],([m,a],k)=>{const g=PLANE({x:[-6.5,6.5],y:[-7,10],xt:[-5,5],yt:[-5,5]}),f=F3,A=1+(a-1)*k,h=[u=>f(u)+a*k,u=>f(u+a*k),u=>A*f(u),u=>f(A*u),u=>f(u)*(1-2*k),u=>f(u*(1-2*k))][m-1];
+  return g.base+g.curve(f,-6.5,6.5,"dsh")+g.curve(h);},
+  ([m,a])=>MX([`$f(x)+${a}$: every point goes <b>up ${a}</b>.`,`$f(x+${a})$: every point goes <b>left ${a}</b>.`,`$${co(a,"f(x)")}$: every $y$ is multiplied by ${a}. Points on the $x$-axis do not move.`,`$f(${co(a,"x")})$: every $x$ is divided by ${a}. The point on the $y$-axis does not move.`,"$-f(x)$: a reflection in the $x$-axis.","$f(-x)$: a reflection in the $y$-axis."][m-1]),"0 0 400 260"),
+[TG]:el=>simViz(el,"How many solutions does 4 cos x = c have?",[["c",-5,5,1,3,""],["number of periods",1,3,1,2,""]],([c,n],k)=>{const g=PLANE({x:[-45*n,360*n+20],y:[-6,6],yt:[4,-4]}),a=Math.abs(c)<=4?Math.acos(c/4)*180/Math.PI:NaN,S=[];
+  for(let i=0;i<n;i++)for(const v of new Set([a,360-a])){const x=360*i+(v===0?360:v);if(!isNaN(x)&&x<=360*(i+1)&&!S.includes(x))S.push(x);}
+  return g.base+g.curve(u=>4*Math.cos(u*Math.PI/180),0,360*n,"gl",400)+g.line(-45*n,c,-45*n+(405*n+20)*k,c,"gl2")+TICK(g,Array.from({length:n},(_,i)=>[360*(i+1),360*(i+1)+"°"]))+(k===1?S.map(x=>g.pt(x,c)).join(""):"");},
+  ([c,n])=>{const e=Math.abs(c)>4?0:Math.abs(c)===4?1:2;return MX(`For $0<x<=${360*n}deg$: `+(e?`${e} in each period, and $${n}*${e}=${n*e}$, so <b>${n*e}</b> solution${n*e>1?"s":""}.`:"<b>none</b>. The line is outside the wave."));},"0 0 400 260")};
+
+const S_=v=>v===0?"x":`(x${sg(-v)})`;
+const GEN={
+[SC]:[
+ ()=>{const a=rnd(1,4),b=nz(-4,4);return NUMQ(`What is the $y$ intercept of $y=(x${sg(-a)})^2(x${sg(-b)})$?`,-a*a*b,[[a*a*b,"Check the sign: put $x=0$ in each bracket."],[a*b,`Square the first bracket: $(${-a})^2=${a*a}$.`],[-a*a-b,"Multiply the brackets. Do not add them."]],[["Put x = 0",`$(${-a})^2*(${-b})$`],["Work it out",`$${a*a}*(${-b})=${-a*a*b}$`]],{ind:()=>(0-a)**2*(0-b)});},
+ ()=>{const a=nz(-6,6);let b;do b=nz(-6,6);while(Math.abs(b)===Math.abs(a));return TXTQ(`Where does $y=(x${sg(-a)})^2(x${sg(-b)})$ <b>touch</b> the $x$-axis and turn back?`,`$x=${a}$`,[[`$x=${b}$`,"It crosses there. The squared bracket is the one that touches."],[`$x=${-a}$`,`$x${sg(-a)}=0$ gives $x=${a}$. Check the sign.`],[`$x=${-b}$`,"Look at the squared bracket."]],[["Squared bracket",`$(x${sg(-a)})^2$`],["Solve",`$x=${a}$`]],{ind:()=>{const f=u=>(u-a)**2*(u-b),h=.01;return f(a)===0&&f(a-h)*f(a+h)>0;}});},
+ ()=>{const a=nz(-7,7),k=rnd(2,9);return TXTQ(`What is the vertical asymptote of $y=@f{${k}}{x${sg(-a)}}$?`,`$x=${a}$`,[[`$x=${-a}$`,`The bottom is 0 when $x=${a}$. Check the sign.`],[`$y=${a}$`,"A vertical line is $x=$ a number."],[`$x=${k===Math.abs(a)?k+1:k}$`,"The top does not give the asymptote. Look at the bottom."]],[["Bottom is 0",`$x${sg(-a)}=0$`],["Solve",`$x=${a}$`]],{ind:()=>a-a===0&&!isFinite(k/(a-a))});},
+ ()=>{const a=nz(-5,5),c=nz(-4,4),k=-a*c;return NUMQ(`Where does $y=@f{${k}}{x${sg(-a)}}$ cut the $y$-axis? Give the $y$ value.`,c,[[-c,`$${k}/(${-a})=${c}$. Check the signs.`],[k,`Divide by ${MN(-a)} as well.`],[a,"That is where the vertical asymptote is."]],[["Put x = 0",`$@f{${k}}{${-a}}$`],["Divide",`$${c}$`]],{ind:()=>k/(0-a)});},
+ ()=>{const h=rnd(1,4),A=-rnd(1,5),H=-A*h*h;return NUMQ(`A quadratic curve passes through the origin and has its maximum at $(${h}, ${H})$. Its equation is $y=Ax(x-${2*h})$. Find $A$.`,A,[[-A,"A maximum means an upside-down U, so $A$ is negative."],[A*h||1,`$x(x-${2*h})$ at $x=${h}$ is $${h}*(${-h})=${-h*h}$. Divide by that.`],[H/(h*h)+1,`Put $x=${h}$ and $y=${H}$ into the equation.`]],[["Use the maximum",`$${H}=A*${h}*(${h}-${2*h})$`],["Work out",`$${H}=${-h*h}A$`],["Divide",`$A=${A}$`]],{ind:()=>H/(h*(h-2*h))});}],
+[TF]:[
+ ()=>{const p=nz(-6,6)*2,q=nz(-5,5)*2,c=rnd(1,5),P=(a,b)=>`$(${a}, ${b})$`,T=pick([["f(x)+"+c,[p,q+c],[[p+c,q],[p-c,q],[p,q-c]],"outside: $y$ goes up "+c],["f(x)-"+c,[p,q-c],[[p-c,q],[p+c,q],[p,q+c]],"outside: $y$ goes down "+c],["f(x+"+c+")",[p-c,q],[[p+c,q],[p,q+c],[p,q-c]],"inside: opposite, so left "+c],["f(x-"+c+")",[p+c,q],[[p-c,q],[p,q-c],[p,q+c]],"inside: opposite, so right "+c]]);return TXTQ(`$(${p}, ${q})$ is on $y=f(x)$. Which point is on $y=${T[0]}$?`,P(...T[1]),T[2].map(w=>[P(...w),"The change is "+T[3]+"."]),[["Which way",T[3]],["New point",P(...T[1])]],{ind:()=>{const F=z=>z===p?q:NaN,S={["f(x)+"+c]:z=>F(z)+c,["f(x)-"+c]:z=>F(z)-c,["f(x+"+c+")"]:z=>F(z+c),["f(x-"+c+")"]:z=>F(z-c)};return S[T[0]](T[1][0])===T[1][1];}});},
+ ()=>{const p=nz(-4,4)*6,q=nz(-4,4)*6,k=pick([2,3]),P=(a,b)=>`$(${a}, ${b})$`;if(Math.abs(p)===Math.abs(q))return GEN[TF][1]();const T=pick([[`${k}f(x)`,[p,q*k],[[p*k,q],[p/k,q],[p,q/k]],`outside: $y$ is multiplied by ${k}`,z=>z===p?k*q:NaN],[`f(${k}x)`,[p/k,q],[[p*k,q],[p,q*k],[p,q/k]],`inside: opposite, so $x$ is divided by ${k}`,z=>z*k===p?q:NaN],["-f(x)",[p,-q],[[-p,q],[-p,-q],[q,p]],"outside: $y$ changes sign",z=>z===p?-q:NaN],["f(-x)",[-p,q],[[p,-q],[-p,-q],[q,p]],"inside: $x$ changes sign",z=>-z===p?q:NaN]]);return TXTQ(`$(${p}, ${q})$ is on $y=f(x)$. Which point is on $y=${T[0]}$?`,P(...T[1]),T[2].map(w=>[P(...w),"The change is "+T[3]+"."]),[["Which way",T[3]],["New point",P(...T[1])]],{ind:()=>T[4](T[1][0])===T[1][1]});},
+ ()=>{const c=rnd(2,9),T=pick([[`f(x)+${c}`,`translation, ${c} up`,[[`translation, ${c} left`,`That is $f(x+${c})$. Here the ${c} is outside.`],[`translation, ${c} right`,`That is $f(x-${c})$.`],[`stretch parallel to the $y$-axis, factor ${c}`,`That is $${c}f(x)$. Adding is a translation.`]],(f,g)=>g(0)===f(0)+c],[`f(x+${c})`,`translation, ${c} left`,[[`translation, ${c} right`,"Inside does the opposite."],[`translation, ${c} up`,`That is $f(x)+${c}$.`],[`stretch parallel to the $x$-axis, factor ${c}`,"Adding is a translation, not a stretch."]],(f,g)=>g(-c)===f(0)],[`${c}f(x)`,`stretch parallel to the $y$-axis, factor ${c}`,[[`stretch parallel to the $x$-axis, factor ${c}`,`The ${c} is outside, so $y$ changes.`],[`stretch parallel to the $x$-axis, factor $@f{1}{${c}}$`,`That is $f(${c}x)$.`],[`translation, ${c} up`,`That is $f(x)+${c}$.`]],(f,g)=>g(1)===c*f(1)],[`f(${c}x)`,`stretch parallel to the $x$-axis, factor $@f{1}{${c}}$`,[[`stretch parallel to the $x$-axis, factor ${c}`,"Inside does the opposite: divide, not multiply."],[`stretch parallel to the $y$-axis, factor ${c}`,`That is $${c}f(x)$.`],[`translation, ${c} left`,`That is $f(x+${c})$.`]],(f,g)=>g(1)===f(c)]]);return TXTQ(`Describe the transformation from $y=f(x)$ to $y=${T[0]}$.`,T[1],T[2],[["Inside or outside?",T[0].startsWith("f(x)")||/^\d/.test(T[0])?"outside: $y$ changes":"inside: $x$ changes, the opposite way"],["Answer",T[1]]],{ind:()=>{const f=u=>u*u+3*u+1,g={[`f(x)+${c}`]:u=>f(u)+c,[`f(x+${c})`]:u=>f(u+c),[`${c}f(x)`]:u=>c*f(u),[`f(${c}x)`]:u=>f(c*u)}[T[0]];return T[3](f,g);}});},
+ ()=>{const r=nz(-4,4),k=rnd(2,4);if(Math.abs(r)===1||r===k*k)return GEN[TF][3]();return NUMQ(`$y=f(x)$ crosses the $x$-axis at $x=${r*k}$. Where does $y=f(${-k}x)$ cross the $x$-axis?`,-r,[[r,"The minus sign inside also flips $x$ to the other side."],[-r*k*k,`Divide by $${-k}$. Do not multiply.`],[-r*k,`You used the minus. Now divide by ${k} too.`]],[["Inside must equal the old root",`$${-k}x=${r*k}$`],["Divide",`$x=${-r}$`]],{ind:()=>r*k/-k});},
+ ()=>{const a=nz(-5,5),b=nz(-5,5);if(Math.abs(a)===Math.abs(b))return GEN[TF][4]();return TXTQ(`What are the asymptotes of $y=@f{1}{x${sg(-a)}}${sg(b)}$?`,`$x=${a}$ and $y=${b}$`,[[`$x=${-a}$ and $y=${b}$`,`The bottom is 0 when $x=${a}$.`],[`$x=${a}$ and $y=0$`,`The $${b>0?"+":""}${b}$ moves the whole graph, asymptote too.`],[`$x=${b}$ and $y=${a}$`,"They are the wrong way round."]],[["Vertical",`$x${sg(-a)}=0$, so $x=${a}$`],["Horizontal",`from $y=0$, moved to $y=${b}$`]],{ind:()=>Math.abs(1/(1e9-a)+b-b)<1e-6&&!isFinite(1/(a-a))});}],
+[TG]:[
+ ()=>{const A=rnd(2,7),c=pick([rnd(1,A-1)*pick([1,-1]),A,-A]),n=rnd(2,20),e=Math.abs(c)===A?1:2,fn=pick(["sin","cos"]);return NUMQ(`How many solutions does $${A} ${fn} x=${c}$ have for $0<x<=${360*n}deg$?`,n*e,[[n*(3-e),e===1?"This is the very top or bottom of the wave, so 1 in each period.":"The line cuts each wave twice."],[e,`That is for one period. There are ${n} periods.`],[n*e+1,`$${360*n}/360=${n}$ periods, with ${e} in each.`]],[["Value",`$${fn} x=${nf(c/A)}$`],["In each period",`${e}`],["Periods",`$${360*n}/360=${n}$`],["Multiply",`$${n}*${e}=${n*e}$`]],{ind:()=>{let k=0,F=x=>A*(fn==="sin"?Math.sin(x*Math.PI/180):Math.cos(x*Math.PI/180))-c;if(e===1){for(let x=1;x<=360*n;x++)if(Math.abs(F(x))<1e-6)k++;return k;}for(let x=0;x<360*n;x++)if(F(x+.013)*F(x+1.013)<0)k++;return k;}});},
+ ()=>{const A=rnd(2,9),T=pick([["cos","0deg",A,"starts at its maximum"],["sin","90deg",A,"goes up from 0"]]),m=T[0]==="cos"?180:270;return TXTQ(`What is the first <b>minimum</b> point of $y=${A} ${T[0]} x$ for $x>0$?`,`$(${m}deg, -${A})$`,[[`$(${m}deg, -1)$`,`The height is multiplied by ${A}.`],[`$(${m===180?270:180}deg, -${A})$`,`${T[0]} ${T[3]}. Its first minimum is at $${m}deg$.`],[`$(${m}deg, 0)$`,"A minimum is the lowest point. It is not on the axis."]],[["Shape",`${T[0]} ${T[3]}`],["Lowest at",`$${m}deg$`],["Height",`$${A}*(-1)=-${A}$`]],{ind:()=>Math.abs((T[0]==="cos"?Math.cos:Math.sin)(m*Math.PI/180)+1)<1e-9});},
+ ()=>{const A=rnd(2,6),T=pick([["starts at a maximum","cos","","sin"],["goes <b>up</b> from the origin","sin","","cos"],["goes <b>down</b> from the origin","sin","-","cos"]]);return TXTQ(`A trigonometric graph goes from $-${A}$ to $${A}$, has period $2pi$, and at $x=0$ it ${T[0]}. What is $f(x)$?`,`$${T[2]}${A} ${T[1]} x$`,[[`$${T[2]?"":"-"}${A} ${T[1]} x$`,"The sign is wrong. Check which way it goes after $x=0$."],[`$${A} ${T[3]} x$`,`At $x=0$, sin is 0 and cos is at its top.`],[`$${T[2]} ${T[1]} ${A}x$`,`The ${A} is the height, so it goes in front.`]],[["Height",`${A}`],["At x = 0",T[1]==="cos"?"a maximum, so cos":"zero, so sin"],["Answer",`$${T[2]}${A} ${T[1]} x$`]],{ind:()=>{const f=x=>(T[2]?-1:1)*A*(T[1]==="sin"?Math.sin(x):Math.cos(x)),h=.01;return T[0].includes("maximum")?f(0)===A:T[0].includes("up")?f(h)>0:f(h)<0;}});},
+ ()=>{const d=pick([3,4,6]),A=rnd(2,6),right=Math.random()<.5,n=right?d/1+2:d-2,D=2*d,m=right?n:n;const X=PF(right?d+2:d-2,D);return TXTQ(`$P=(@f{pi}{2}, ${A})$ is on $y=f(x)$. Where does $P$ go on $y=f(x${right?"-":"+"}@f{pi}{${d}})$?`,`$(${X}, ${A})$`,[[`$(${PF(right?d-2:d+2,D)}, ${A})$`,"Inside does the opposite."],[`$(@f{pi}{2}, ${A}${right?"-":"+"}@f{pi}{${d}})$`,"The change is inside, so $x$ changes, not $y$."],[`$(@f{pi}{${2*d}}, ${A})$`,right?"Add the fractions with a common bottom.":"Take away. Do not multiply."]],[["Which way",right?"right, so add":"left, so take away"],["Common bottom",`$@f{${d}pi}{${D}}${right?"+":"-"}@f{2pi}{${D}}=${X}$`]],{ind:()=>{const v=right?1/2+1/d:1/2-1/d;return Math.abs((right?d+2:d-2)/D-v)<1e-12;}});},
+ ()=>{const A=2*rnd(1,8),T=pick([["sin",30,1/2],["cos",60,1/2],["cos",0,1],["sin",90,1]]);return NUMQ(`Where does $y=${A} ${T[0]}(x${T[1]?"+"+T[1]+"deg":""})$ cut the $y$-axis?`,A*T[2],[[T[2]===1?0:A,T[2]===1?`$${T[0]} ${T[1]}deg=1$, not 0.`:`$${T[0]} ${T[1]}deg=@f{1}{2}$, so halve it.`],[T[2],`Multiply by ${A}.`],[-A*T[2],"The value is positive."]],[["Put x = 0",`$${A} ${T[0]} ${T[1]}deg$`],["Value",`$${A}*${nf(T[2])}=${nf(A*T[2])}$`]],{ind:()=>A*(T[0]==="sin"?Math.sin:Math.cos)(T[1]*Math.PI/180)});}]};
+
+const PAPER=[
+MQ("Oct 2023 Q4",SC,PIC((g=>g.base+g.curve(u=>1/(u+2),-6,-2.05)+g.curve(u=>1/(u+2),-1.95,4)+g.line(-2,-6,-2,6)+g.t(g.X(3),g.Y(.2)-8,"C"))(PLANE({x:[-6,4.5],y:[-6,6],...P270})),"Curve C, y = 1/(x+2), with its vertical asymptote dashed")+"The curve $C$ has equation $y=@f{1}{x+2}$. <b>(a)</b> State the equation of the asymptote of $C$ that is parallel to the $y$-axis (1). <b>(b)</b> Factorise fully $x^3+4x^2+4x$ (2). <b>(c)</b> On the diagram, add a sketch of $y=x^3+4x^2+4x$. State the coordinates of each point where it cuts or meets the axes (3). <b>(d)</b> Hence state the number of real solutions of $(x+2)(x^3+4x^2+4x)=1$, giving a reason (1).",
+ ["(a) The bottom is 0 there. Write an equation.","(b) Take out $x$. Then factorise the quadratic too.","(c) One bracket is squared. What happens at that root?","(d) Divide both sides by $(x+2)$. You get cubic = reciprocal. Count the crossings."],
+ [ST("(a) Asymptote","$x=-2$","$x+2=0$. Just \"$-2$\" is not enough.","B1"),
+ ST("(b) Take out x","$x(x^2+4x+4)$","","M1"),
+ ST("(b) Factorise the rest","$x(x+2)^2$","$2*2=4$ and $2+2=4$. Some students stopped at $(x+2)^2$ and lost the $x$.","A1"),
+ K("(c) What does $y=x(x+2)^2$ do at $x=-2$?",["touches the $x$-axis and turns back",1,"The bracket is squared, so the root is repeated."],["crosses the $x$-axis",0,"It crosses for a single bracket. This one is squared."],["has an asymptote",0,"That is the other curve, $C$."]),
+ ST("(c) Shape",PIC((g=>g.base+g.curve(u=>1/(u+2),-6,-2.05,"dsh")+g.curve(u=>1/(u+2),-1.95,4,"dsh")+g.line(-2,-6,-2,6)+g.curve(u=>u*(u+2)**2,-4,2)+g.pt(-2,0,"−2",-8,-8)+g.pt(0,0,"0",8,18))(PLANE({x:[-6,4.5],y:[-6,6],...P270})),"Cubic touching the x-axis at -2 and passing through the origin")+"a positive cubic: low on the left, high on the right","","B1"),
+ ST("(c) Position","it touches at $x=-2$, on the dashed asymptote, and goes through $(0, 0)$","The turning point is where the asymptote meets the $x$-axis.","B1"),
+ ST("(c) Label","$(-2, 0)$ is written on the sketch","Label the point. The words $x=-2$ on the asymptote do not count for this mark.","B1"),
+ ST("(d) Link the equation to the graphs","$x^3+4x^2+4x=@f{1}{x+2}$","Divide both sides by $(x+2)$. So the solutions are where the two curves meet."),
+ ST("(d) Count and give the reason","<b>2</b> solutions, because the two curves intersect twice","Once on the left of $x=-2$ and once on the right of $x=0$. The number and the reason are both needed.","B1")],
+ ["(a) $x=-2$<br>(b) $x(x^2+4x+4)=x(x+2)^2$<br>(c) Correct cubic, touching at $(-2, 0)$ and through the origin, both labelled<br>(d) 2","1111110","A reason is needed: the curves intersect twice."],
+ ["(a) $y=-2$<br>(b) $x(x^2+4x+4)$, so $x=0$ and $x=-2$<br>(c) A U shape through $-2$ and 0<br>(d) 3, because it is a cubic","0100000","A line parallel to the $y$-axis is $x=$ a number.","Factorise fully: $x(x+2)^2$.","It has two roots, but it is a cubic. One root is repeated.","It must touch at $-2$.","The point $(-2, 0)$ is not labelled.","Count where the two curves meet. Do not use the power."]),
+MQ("Jan 2024 Q9",SC,"$C_1$ has equation $y=f(x)$. $f(x)$ is a quadratic. $C_1$ has a maximum turning point at $(2, 20)$ and passes through the origin. <b>(a)</b> Sketch $C_1$, showing the coordinates of any points where it cuts the axes (2). <b>(b)</b> Find an expression for $f(x)$ (3). $C_2$ has equation $y=x(x^2-4)$. $C_1$ and $C_2$ meet at the origin, at $P$ and at $Q$. The $x$ coordinate of $P$ is negative. <b>(c)</b> Using algebra and showing all stages of your working, find the coordinates of $P$ (5)."+NOCALC("In (c) write the equation after you collect: $x^3+5x^2-24x=0$. Then take out $x$. If you go straight from \"equal\" to $x=-8$, you get only 1 of the 5 marks."),
+ ["(a) A quadratic is symmetrical. If one root is 0 and the middle is 2, where is the other root?","(b) Write $y=Ax(x-4)$. Use the point $(2, 20)$ to find $A$.","(c) Put the two curves equal. Move everything to one side and take out $x$.","(c) Choose the negative $x$. Then find $y$."],
+ [ST("(a) Other root","0 to 2 is 2 steps, so the other root is $2+2=4$","The turning point is in the middle of the two roots."),
+ ST("(a) Shape",PIC((g=>g.base+g.curve(u=>-5*u*(u-4),-1,5)+g.pt(2,20,"(2, 20)",0,-9)+g.pt(4,0,"4",9,-8)+g.pt(0,0))(PLANE({x:[-1.5,6],y:[-14,26],...P270})),"Upside down U through 0 and 4 with maximum (2, 20)")+"an upside-down U through $(0, 0)$","","B1"),
+ ST("(a) Label","$(4, 0)$ on the $x$-axis","This was the mark most often missed.","B1"),
+ ST("(b) Use the roots","$y=Ax(x-4)$","The roots are 0 and 4. Do not forget the $A$.","M1"),
+ ST("(b) Use (2, 20)","$20=A*2*(2-4)$, so $20=-4A$, so $A=-5$","","dM1"),
+ ST("(b) Answer","$f(x)=-5x(x-4)$","The same as $20x-5x^2$.","A1"),
+ ST("(c) Put them equal","$x(x^2-4)=-5x(x-4)$","","M1"),
+ ST("(c) Expand","$x^3-4x=-5x^2+20x$","$-5x*(-4)=+20x$."),
+ ST("(c) One side 0, take out x","$x^3+5x^2-24x=0$, so $x(x^2+5x-24)=0$","$-4x-20x=-24x$. Write this line. It carries a method mark.","dM1"),
+ K("(c) How does $x^2+5x-24$ factorise?",["$(x+8)(x-3)$",1,"$8*(-3)=-24$ and $8-3=5$."],["$(x-8)(x+3)$",0,"This gives $-5x$."],["$(x+6)(x-4)$",0,"$6-4=2$, not 5."]),
+ ST("(c) Solve","$(x+8)(x-3)=0$, so $x=-8$ or $x=3$","","ddM1"),
+ ST("(c) Choose P","$x=-8$","$P$ has a negative $x$ coordinate.","A1"),
+ ST("(c) Find y","$y=-8*((-8)^2-4)=-8*60=-480$, so $P=(-8, -480)$","Use $C_2$. Check with $C_1$: $-5*(-8)*(-12)=-480$.","A1")],
+ ["(a) Upside-down U through $(0, 0)$ and $(4, 0)$<br>(b) $f(x)=20-5(x-2)^2$<br>(c) $x(x^2-4)=20-5(x-2)^2$, so $x=-8$, $P=(-8, -480)$","1111110000","No cubic is shown and no $x$ is taken out.","No quadratic is solved. The question asks for all stages.","A calculator answer with no working does not earn this mark.","This mark needs a correct cubic or quadratic to be shown first."],
+ ["(a) Upside-down U through the origin<br>(b) $f(x)=-x(x-4)$<br>(c) $x(x^2-4)=0$, so $x=-2$, $P=(-2, 0)$","1010000000","The second crossing point is not labelled.","Do not guess $A=-1$. Use the point $(2, 20)$ to find it.","$A=-5$.","Put the two curves equal. This finds where $C_2$ cuts the $x$-axis.","The cubic $x^3+5x^2-24x=0$ is not reached.","The quadratic $x^2+5x-24=0$ is not solved.","$x=-8$.","$P=(-8, -480)$."]),
+MQ("Oct 2025 Q6",SC,"<b>(a)</b> Sketch the curve $C$ with equation $y=@f{4k}{x-2k}$, where $k$ is a <b>positive</b> constant. Show the coordinates of any points where $C$ cuts the axes and the equation of the vertical asymptote (4). The line $l$ has equation $y=6-2x$. There is at least one point of intersection between $l$ and $C$. <b>(b)</b> Find the range of possible values of $k$ (5).",
+ ["(a) The bottom is 0 at $x=2k$. That is on the right, because $k$ is positive.","(a) Put $x=0$. The $k$ cancels.","(b) Put them equal, cross multiply, make one side 0. Then use $b^2-4ac>=0$.","(b) Outside the critical values. Then remember that $k$ is positive."],
+ [ST("(a) Vertical asymptote","$x-2k=0$, so $x=2k$"),
+ ST("(a) y intercept","$y=@f{4k}{0-2k}=-2$, so $(0, -2)$","$k$ cancels. The answer is $-2$, not $-2k$."),
+ ST("(a) Right branch",PIC((g=>g.base+g.curve(u=>8/(u-3),-5,2.9)+g.curve(u=>8/(u-3),3.1,10)+g.line(3,-9,3,9)+g.t(g.X(3)+8,186,"x = 2k","start")+g.pt(0,-8/3,"−2",-9,14))(PLANE({x:[-5,10],y:[-9,9],...P270})),"Reciprocal curve with asymptote x = 2k and y intercept -2")+"the right branch is above the $x$-axis","It must not cross either axis.","M1"),
+ ST("(a) Left branch","the left branch is below the $x$-axis and cuts the $y$-axis once","The ends get close to $x=2k$ and to the $x$-axis.","A1"),
+ ST("(a) Label the intercept","$-2$ on the $y$-axis","","B1"),
+ ST("(a) Label the asymptote","$x=2k$ written next to the dashed line","Not just $2k$ on the axis.","B1"),
+ ST("(b) Put them equal","$@f{4k}{x-2k}=6-2x$, so $4k=(6-2x)(x-2k)$","Multiply both sides by $(x-2k)$.","M1"),
+ ST("(b) Expand","$4k=6x-12k-2x^2+4kx$","$-2x*(-2k)=+4kx$.","A1"),
+ ST("(b) Make one side 0","$2x^2-(4k+6)x+16k=0$","Move everything to the left side. $4k+12k=16k$."),
+ ST("(b) Discriminant","$(4k+6)^2-4*2*16k>=0$","$a=2$, $b=-(4k+6)$, $c=16k$. At least one point means $>=0$.","dM1"),
+ ST("(b) Expand","$16k^2+48k+36-128k>=0$, so $16k^2-80k+36>=0$, so $4k^2-20k+9>=0$","Divide by 4 at the end."),
+ K("(b) $(2k-1)(2k-9)>=0$. Which region?",["$k<=@f{1}{2}$ or $k>=@f{9}{2}$",1,"More than or equal to 0 is outside."],["$@f{1}{2}<=k<=@f{9}{2}$",0,"That is where it is less than or equal to 0."],["$k>=@f{9}{2}$ only",0,"There are two pieces outside."]),
+ ST("(b) Critical values, outside","$(2k-1)(2k-9)=0$, so $k=@f{1}{2}$ or $k=@f{9}{2}$. Outside.","","ddM1"),
+ ST("(b) Use k is positive","$0<k<=@f{1}{2}$ or $k>=@f{9}{2}$","$k$ is a positive constant, so the first piece starts at 0.","A1")],
+ ["(a) Correct curve, $-2$ on the $y$-axis, $2k$ marked on the $x$-axis<br>(b) $4k=(6-2x)(x-2k)$, $4k=6x-12k-2x^2+4kx$, $(4k+6)^2-128k>=0$, $4k^2-20k+9>=0$, $k<=@f{1}{2}$ or $k>=@f{9}{2}$","111011110","Write the equation $x=2k$, not only $2k$.","$k$ is positive, so the first piece is $0<k<=@f{1}{2}$."],
+ ["(a) Curve with asymptote at $x=-2k$ and intercept $-2k$<br>(b) $@f{4k}{x-2k}=@f{4}{x-2}$, so $4=(6-2x)(x-2)$","000000000","The right branch must be in the top right part only.","The left branch must cut the $y$-axis below 0.","$@f{4k}{-2k}=-2$. The $k$ cancels.","The bottom is 0 at $x=+2k$.","You cannot cancel $k$ here. It does not multiply the $x$.","The expansion is wrong.","There is no discriminant in $k$.","There are no critical values.","There is no range."]),
+MQ("Jun 2024 Q3",TF,PIC((g=>g.base+g.curve(F3,-2,5)+g.pt(-1,0,"−1",-6,18)+g.pt(0,2,"2",-9,-4)+g.pt(3,0,"3",0,20))(PLANE({x:[-3,6],y:[-3,5],...P270})),"Curve y = f(x) through (-1, 0) and (0, 2), touching the x-axis at (3, 0)")+"The curve $y=f(x)$ passes through $(-1, 0)$ and $(0, 2)$ and touches the $x$-axis at $(3, 0)$. On separate diagrams, sketch <b>(a)</b> $y=f(x+3)$ (3) <b>(b)</b> $y=f(-3x)$ (3). Show the coordinates of all the points where each curve cuts or touches the axes.",
+ ["(a) $+3$ is inside. Which way does it move?","(a) Move $(-1, 0)$ and $(3, 0)$.","(b) $-3$ is inside. Divide each $x$ by $-3$.","(b) $(0, 2)$ does not move. Is the highest point left or right of the $y$-axis?"],
+ [K("(a) What does $f(x+3)$ do?",["moves 3 to the left",1,"Inside does the opposite."],["moves 3 to the right",0,"Inside does the opposite of what it looks like."],["moves 3 up",0,"That is $f(x)+3$. Here the 3 is inside."]),
+ ST("(a) Move the points","$(3, 0)$ to $(0, 0)$ and $(-1, 0)$ to $(-4, 0)$","Subtract 3 from each $x$."),
+ ST("(a) Same shape, moved left",PIC((g=>g.base+g.curve(u=>F3(u+3),-5,2)+g.pt(-4,0,"−4",-6,18)+g.pt(0,0,"0",8,18))(PLANE({x:[-6,3],y:[-3,5],...P270})),"The same curve moved 3 left, touching at the origin")+"the roots are still 4 apart","If the gap changes, it is not a translation.","B1"),
+ ST("(a) Minimum","it touches the axis at the origin","","B1"),
+ ST("(a) Label","it passes through $(-4, 0)$","","B1"),
+ K("(b) Where does $(3, 0)$ go on $y=f(-3x)$?",["$(-1, 0)$",1,"$-3x=3$ gives $x=-1$."],["$(-9, 0)$",0,"Divide by $-3$. Do not multiply."],["$(1, 0)$",0,"The minus sign flips it to the other side."]),
+ ST("(b) Move the points","$-3x=3$ gives $x=-1$. &nbsp; $-3x=-1$ gives $x=@f{1}{3}$. &nbsp; $(0, 2)$ stays.","What is inside the bracket must equal the old $x$ value."),
+ ST("(b) Flipped shape",PIC((g=>g.base+g.curve(u=>F3(-3*u),-1.8,.75,"gl",300)+g.pt(-1,0,"−1",0,20)+g.pt(0,2,"2",9,-3)+g.pt(1/3,0,"⅓",9,-8))(PLANE({x:[-2.2,1.6],y:[-3,5],...P270})),"Reflected and squashed curve touching at -1 and crossing at one third")+"high on the left, low on the right, with the highest point just <b>left</b> of the $y$-axis","The old highest point was just right of the $y$-axis. It flips. Most students drew it on the $y$-axis and lost this mark.","B1"),
+ ST("(b) Minimum","it touches the axis at $(-1, 0)$","","B1"),
+ ST("(b) Label","it passes through $(0, 2)$ and $(@f{1}{3}, 0)$","Both are needed.","B1")],
+ ["(a) Correct sketch, $-4$ and the origin labelled<br>(b) Flipped curve with its highest point exactly on the $y$-axis at 2, touching at $-1$, crossing at $@f{1}{3}$","111011","The highest point must be a little to the left of the $y$-axis."],
+ ["(a) Moved 3 right: touches at 6, crosses at 2<br>(b) A curve through $(0, 2)$ that touches at $-9$ and crosses at 3","100000","The minimum should be at the origin. $f(x+3)$ moves left.","It should cross at $-4$.","Not the right shape: a reflection and a squash are needed.","Divide by $-3$: the minimum is at $-1$.","The crossing point is $@f{1}{3}$."]),
+MQ("Jun 2025 Q9",TF,NOCALC("In (b)(i) the answer is printed, so every step must be there. In (b)(ii) give exact values, not decimals.")+PIC((g=>g.base+g.curve(u=>Math.sqrt(2*u),0,44)+g.curve(u=>12-Math.sqrt(u),0,44,"gl2")+g.pt(24.7,7.03,"P",0,-12)+g.t(g.X(8),g.Y(2.2),"C₁")+g.t(g.X(8),g.Y(10.6),"C₂"))(PLANE({x:[-3,46],y:[-1,14],...P270})),"C1 rising from the origin, C2 falling from (0, 12), meeting at P")+"$C_1$ has equation $y=@r{2x}$ and $C_2$ has equation $y=12-@r{x}$. <b>(a)</b> Describe fully the single transformation that would transform (i) $y=@r{x}$ onto $C_1$ (ii) $y=-@r{x}$ onto $C_2$ (4). $C_1$ and $C_2$ meet at $P$. <b>(b)</b> (i) Show that the $x$ coordinate of $P$ is a solution of $@r{x}=12(@r{2}-1)$. (ii) Hence find, in simplest form, the exact coordinates of $P$ (6).",
+ ["(a) Give the type, the direction and the size.","(a)(i) The 2 is inside with the $x$. (ii) The 12 is added outside.","(b)(i) Write $@r{2x}=@r{2}@r{x}$. Collect the $@r{x}$ terms and take out $@r{x}$.","(b)(ii) Square both sides. For $y$ use $12-@r{x}$. It is quicker."],
+ [ST("(a)(i) Type","<b>Stretch</b>","$@r{x}$ becomes $@r{2x}$. The 2 is inside and multiplies, so it is a stretch.","M1"),
+ ST("(a)(i) Direction and size","parallel to the $x$-axis, scale factor $@f{1}{2}$","Inside does the opposite. You can also say: parallel to the $y$-axis, scale factor $@r{2}$.","A1"),
+ ST("(a)(ii) Type","<b>Translation</b>","12 is added outside.","M1"),
+ ST("(a)(ii) Direction and size","12 units up (vector $(0, 12)$)","\"Add 12 to $y$\" is not a description and gets no mark.","A1"),
+ ST("(b)(i) Put them equal","$@r{2x}=12-@r{x}$, so $@r{2}@r{x}+@r{x}=12$","$@r{2x}=@r{2}@r{x}$. Add $@r{x}$ to both sides."),
+ ST("(b)(i) Take out root x","$@r{x}(@r{2}+1)=12$","","M1"),
+ K("(b)(i) How do you rationalise $@f{12}{@r{2}+1}$?",["multiply top and bottom by $@r{2}-1$",1,"Same numbers, middle sign changed."],["multiply top and bottom by $@r{2}+1$",0,"The root stays in the bottom."],["multiply top and bottom by $@r{2}$",0,"There are two terms in the bottom, so you need both of them."]),
+ ST("(b)(i) Rationalise","$@r{x}=@f{12}{@r{2}+1}*@f{@r{2}-1}{@r{2}-1}=@f{12(@r{2}-1)}{2-1}$","$(@r{2}+1)(@r{2}-1)=2-1=1$.","dM1"),
+ ST("(b)(i) Printed answer","$@r{x}=12(@r{2}-1)$","","A1*"),
+ ST("(b)(ii) Square","$x=12^2(@r{2}-1)^2=144(2-2@r{2}+1)$","Square the 12 <b>and</b> the bracket. The bracket has three terms.","M1"),
+ ST("(b)(ii) x","$x=144(3-2@r{2})=432-288@r{2}$","","A1"),
+ ST("(b)(ii) y","$y=12-12(@r{2}-1)=12-12@r{2}+12=24-12@r{2}$","$y=12-@r{x}$. Watch the sign: $-12*(-1)=+12$.","B1")],
+ ["(a) (i) Stretch, scale factor 2 (ii) Translation, 12 up<br>(b) $@r{2}@r{x}+@r{x}=12$, $@r{x}(@r{2}+1)=12$, $@r{x}=12(@r{2}-1)$. $x=144(3-2@r{2})$, $y=12(2-@r{2})$","1011100111","The direction is missing, and parallel to the $x$-axis the factor is $@f{1}{2}$.","The rationalising step is missing. The answer is printed, so it must be shown.","The proof is not complete."],
+ ["(a) (i) It moves 2 to the left (ii) Add 12 to the $y$ values<br>(b) $2x=144-x$, so $x=48$, $y=9.8$","0000000000","$@r{2x}$ is a stretch, not a move.","The type is wrong, so there is no mark for the size.","Use the word translation.","\"Add 12\" is not a description.","$(12-@r{x})^2$ is not $144-x$. It has a middle term.","There is no rationalising.","The printed answer is not reached.","Square $12(@r{2}-1)$.","The value is wrong.","Exact values are needed."]),
+MQ("Jun 2025 Q4",TG,PIC((g=>g.base+g.curve(u=>4*Math.cos(u*Math.PI/180),-360,360)+g.pt(270,0,"P",-6,-10)+g.pt(-180,-4,"Q",0,19))(PLANE({x:[-390,410],y:[-6,5],...P270})),"Part of y = 4 cos x with P on the x-axis and Q at a minimum")+"The curve has equation $y=4 cos x$, where $x$ is measured in <b>degrees</b>. $P$ is the second point on the right where the curve cuts the $x$-axis. $Q$ is the first minimum point on the left. <b>(a)</b> State the coordinates of $P$ (1). <b>(b)</b> State the coordinates of $Q$ (2). <b>(c)</b> State the <b>number</b> of solutions of (i) $4 cos x=3$ for $0<x<=18000deg$ (ii) $5+4 cos x=1$ for $-720deg<x<=720deg$ (iii) $4 cos x-3=1$ for $-1080deg<=x<=1080deg$ (3).",
+ ["(a) cos is 0 at $90deg$, then at ...","(b) The 4 changes $y$, not $x$.","(c) First make $cos x$ alone. Then count in one period of $360deg$.","(c) (ii) and (iii) are at the very bottom and the very top of the wave. List them."],
+ [ST("(a) P","$(270deg, 0)$","cos is 0 at $90deg$ and then at $270deg$. Write both coordinates.","B1"),
+ K("(b) What is $4 cos(-180deg)$?",["$-4$",1,"$cos 180deg=-1$ and $4*(-1)=-4$."],["$-1$",0,"Multiply by 4."],["$-720$",0,"The 4 multiplies the height, not the angle."]),
+ ST("(b) One coordinate","$x=-180deg$","The first minimum on the left.","B1"),
+ ST("(b) Both coordinates","$Q=(-180deg, -4)$","","B1"),
+ ST("(c)(i) One period","$cos x=0.75$: 2 solutions in each $360deg$"),
+ ST("(c)(i) All periods","$18000/360=50$ periods, and $50*2=100$","","B1"),
+ ST("(c)(ii) Make cos alone","$4 cos x=-4$, so $cos x=-1$","Only the lowest points."),
+ ST("(c)(ii) Count","$-540deg$, $-180deg$, $180deg$, $540deg$: <b>4</b> solutions","","B1"),
+ ST("(c)(iii) Make cos alone","$4 cos x=4$, so $cos x=1$","Only the highest points."),
+ ST("(c)(iii) Count","$-1080deg$, $-720deg$, $-360deg$, $0deg$, $360deg$, $720deg$, $1080deg$: <b>7</b> solutions","Both ends are included here, because both signs are $<=$. That is why it is 7, not 6.","B1")],
+ ["(a) $(270deg, 0)$ (b) $(-180deg, -4)$<br>(c) (i) 100 (ii) 4 (iii) 6","111110","$0deg$ and both ends count: 7 solutions."],
+ ["(a) 270 (b) $(-720deg, -1)$<br>(c) (i) 2 (ii) 8 (iii) 14","000000","Write both coordinates: $(270deg, 0)$.","The 4 multiplies $y$, not $x$.","$Q$ is $(-180deg, -4)$.","That is one period only. There are 50.","At the very bottom there is only 1 in each period.","At the very top there is only 1 in each period, plus the extra end."]),
+MQ("Oct 2025 Q9",TG,PIC((g=>g.base+g.curve(u=>-4*Math.sin(u),-Math.PI,2*Math.PI)+TICK(g,[[-Math.PI,"−π"],[Math.PI,"π"],[2*Math.PI,"2π"]])+g.pt(1.5*Math.PI,4,"P",0,-9))(PLANE({x:[-3.7,7],y:[-5,6],yt:[4,-4],...P270})),"Wave of height 4 going down through the origin, with P at a maximum between pi and 2 pi")+"The diagram shows part of a trigonometric graph, $y=f(x)$. <b>(a)</b> Write down an expression for $f(x)$ (2). $P$ is a maximum point on $y=f(x)$. <b>(b)</b> State the coordinates of the point to which $P$ is transformed on (i) $y=f(x-@f{pi}{6})$ (2) (ii) $y=-@f{1}{2}f(x)$ (2).",
+ ["(a) What is the height? At $x=0$, is it going up or down?","(b) First find $P$. It is halfway between $pi$ and $2pi$.","(b)(i) Inside: only $x$ changes. Which way?","(b)(ii) Outside: only $y$ changes. Give a single number."],
+ [ST("(a) Height and type","height 4, and 0 at $x=0$, so $+-4 sin x$","","M1"),
+ ST("(a) Sign","$f(x)=-4 sin x$","It goes <b>down</b> after $x=0$, so there is a minus. Many students wrote $4 sin x$ and lost this mark.","A1"),
+ ST("(b) Find P","$P=(@f{3pi}{2}, 4)$","Halfway between $pi$ and $2pi$ is $@f{3pi}{2}$."),
+ K("(b)(i) What does $f(x-@f{pi}{6})$ do?",["adds $@f{pi}{6}$ to $x$",1,"Inside does the opposite: it moves right."],["subtracts $@f{pi}{6}$ from $x$",0,"Inside does the opposite."],["subtracts $@f{pi}{6}$ from $y$",0,"The change is inside, so $x$ changes."]),
+ ST("(b)(i) One coordinate","$y=4$","$y$ does not change.","B1"),
+ ST("(b)(i) Both coordinates","$x=@f{3pi}{2}+@f{pi}{6}=@f{9pi}{6}+@f{pi}{6}=@f{10pi}{6}=@f{5pi}{3}$, so $(@f{5pi}{3}, 4)$","One single fraction is needed. Use $pi$, not degrees.","B1"),
+ ST("(b)(ii) One coordinate","$x=@f{3pi}{2}$","$x$ does not change.","B1"),
+ ST("(b)(ii) Both coordinates","$y=-@f{1}{2}*4=-2$, so $(@f{3pi}{2}, -2)$","Work it out. $-@f{1}{2}*4$ is not a finished answer.","B1")],
+ ["(a) $4 sin x$<br>(b) (i) $(@f{5pi}{3}, 4)$ (ii) $(@f{3pi}{2}, -2)$","101111","The graph goes down first, so it is $-4 sin x$."],
+ ["(a) $-4x^2+4$<br>(b) (i) $(4, @f{4pi}{3})$ (ii) $(-@f{3pi}{4}, 4)$","000000","It is a wave, so use sin or cos.","The expression is wrong.","The coordinates are the wrong way round.","Add $@f{pi}{6}$. Do not subtract it.","The $-@f{1}{2}$ is outside, so $x$ does not change.","$y$ is $-2$."]),
+MQ("Jun 2023 Q9",TG,"<b>(i)</b>"+PIC((g=>g.base+g.curve(u=>3*Math.cos(u),-2*Math.PI,2*Math.PI)+TICK(g,[[-2*Math.PI,"−2π"],[-Math.PI,"−π"],[Math.PI,"π"],[2*Math.PI,"2π"]]))(PLANE({x:[-6.9,6.9],y:[-4,4],yt:[3,-3],...P270})),"y = f(x), a wave of height 3 with a maximum at x = 0")+"The graph shows $y=f(x)$, a trigonometric function. <b>(a)</b> Write down an expression for $f(x)$ (2). <b>(b)</b> Sketch, for $-2pi<x<2pi$, $y=f(x+@f{pi}{4})$. Show the coordinates of all the points where it intersects the axes (3). <b>(ii)</b>"+PIC((g=>g.base+g.curve(u=>Math.sin(2*u),-2*Math.PI,2*Math.PI,"gl",260)+TICK(g,[[-2*Math.PI,"−2π"],[-Math.PI,"−π"],[Math.PI,"π"],[2*Math.PI,"2π"]],22))(PLANE({x:[-6.9,6.9],y:[-2,2],yt:[1,-1],...P270})),"y = g(x), a wave of height 1 with four full waves from -2 pi to 2 pi")+"The graph shows $y=g(x)$. <b>(a)</b> Write down an expression for $g(x)$ (2). <b>(b)</b> Sketch, for $-2pi<x<2pi$, $y=g(x)-2$. Show the $y$ intercept (2).",
+ ["(i)(a) At $x=0$ it is at the top, and the top is 3.","(i)(b) It moves left by $@f{pi}{4}$. Take $@f{pi}{4}$ away from each zero.","(ii)(a) How many full waves are there from 0 to $2pi$?","(ii)(b) It moves down 2. The number of waves stays the same."],
+ [ST("(i)(a) Type","a cos graph, because it is at its maximum at $x=0$","","M1"),
+ ST("(i)(a) Height","$f(x)=3 cos x$","","A1"),
+ ST("(i)(b) Old zeros","$-@f{3pi}{2}$, $-@f{pi}{2}$, $@f{pi}{2}$, $@f{3pi}{2}$","cos is 0 at every odd number of $@f{pi}{2}$."),
+ K("(i)(b) Where does the zero at $@f{pi}{2}$ go on $f(x+@f{pi}{4})$?",["$@f{pi}{4}$",1,"$@f{pi}{2}-@f{pi}{4}=@f{2pi}{4}-@f{pi}{4}=@f{pi}{4}$. It moves left."],["$@f{3pi}{4}$",0,"$+@f{pi}{4}$ inside moves it left, so take away."],["$@f{pi}{8}$",0,"Take away. Do not multiply."]),
+ ST("(i)(b) Shape",PIC((g=>g.base+g.curve(u=>3*Math.cos(u+Math.PI/4),-2*Math.PI,2*Math.PI)+[-7,-3,1,5].map(n=>g.pt(n*Math.PI/4,0)).join("")+g.pt(0,3*Math.SQRT1_2)+g.t(g.X(-5.5)+4,g.Y(0)-11,"−7π/4")+g.t(g.X(-2.36)-4,g.Y(0)+22,"−3π/4")+g.t(g.X(.785)+6,g.Y(0)+22,"π/4")+g.t(g.X(3.93)-6,g.Y(0)-11,"5π/4"))(PLANE({x:[-6.9,6.9],y:[-4,4],yt:[3,-3],...P270})),"The cos wave moved pi over 4 to the left")+"the same wave moved left, so the maximum is not on the $y$-axis now","","B1"),
+ ST("(i)(b) All four zeros","$(-@f{7pi}{4}, 0)$, $(-@f{3pi}{4}, 0)$, $(@f{pi}{4}, 0)$, $(@f{5pi}{4}, 0)$","Take $@f{pi}{4}$ away from each old zero. All four are needed.","B1"),
+ ST("(i)(b) y intercept","$3 cos@f{pi}{4}=3*@f{@r{2}}{2}=@f{3@r{2}}{2}$, so $(0, @f{3@r{2}}{2})$","Exact. Do not forget the 3.","B1"),
+ ST("(ii)(a) Type","a sin graph: 0 at $x=0$, going up, height 1","","M1"),
+ ST("(ii)(a) Number of waves","$g(x)=sin 2x$","2 full waves from 0 to $2pi$. A common mistake was $sin@f{x}{2}$.","A1"),
+ ST("(ii)(b) Shape",PIC((g=>g.base+g.curve(u=>Math.sin(2*u)-2,-2*Math.PI,2*Math.PI,"gl",260)+g.pt(0,-2,"−2",8,20))(PLANE({x:[-6.9,6.9],y:[-4,1.2],...P270})),"The sin 2x wave moved down 2, below the x-axis")+"the same four waves, all below the $x$-axis","It goes from $-3$ to $-1$. Keep the same number of waves.","B1"),
+ ST("(ii)(b) y intercept","$(0, -2)$ labelled","$0-2=-2$.","B1")],
+ ["(i) (a) $3 cos x$ (b) Wave moved left, zeros at $-@f{7pi}{4}$, $-@f{3pi}{4}$, $@f{pi}{4}$, $@f{5pi}{4}$, $y$ intercept $@f{@r{2}}{2}$<br>(ii) (a) $sin@f{x}{2}$ (b) Four waves moved down, $-2$ labelled","111101011","Multiply by 3: $@f{3@r{2}}{2}$.","More waves means a bigger number: $sin 2x$."],
+ ["(i) (a) $3f(x)$ (b) The same graph moved up<br>(ii) (a) $g(x)=2x$ (b) A straight line through $-2$","000000000","Write sin or cos. The rule is not given by $f$.","The answer is $3 cos x$.","$+@f{pi}{4}$ inside moves it left, not up.","The zeros are not labelled.","The $y$ intercept is missing.","It is a wave, so use sin.","The answer is $sin 2x$.","The shape must be the same wave.","The $y$ intercept must be on the correct kind of sketch."])];
+
+SETUP();
+
+
+const TOPIC_NAME="WMA11 Topic 4",TOPIC_NO=4;
+
+const TOTAL=PAPER.reduce((s,q)=>s+q.marks,0);
+
+const sketch=s=>s;
+/* ---------- state ---------- */
+const KEY="wma11_topic4_v1";
+let S={name:"",started:false,done:false,cur:0,q:PAPER.map(()=>({phase:"attempt",hints:0,step:0,checks:{},finished:false}))};
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&o.q&&o.q.length===PAPER.length)S=o;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ---------- voice ---------- */
+const synth=window.speechSynthesis||null;let voice=null;
+function pickVoice(){if(!synth)return;const v=synth.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice;}
+function speakable(html){
+  const d=document.createElement("div");d.innerHTML=html;
+  d.querySelectorAll("svg").forEach(e=>e.remove());[...d.querySelectorAll(".fr,.rt,sup")].reverse().forEach(e=>{const s=e.children,t=e.textContent.trim();e.replaceWith(e.className==="fr"?" "+s[0].textContent+" over "+s[1].textContent+", ":e.className==="rt"?" "+t+" ":t==="2"?" squared ":t==="3"?" cubed ":" to the power "+t+" ");});
+  d.querySelectorAll(".mks").forEach(e=>e.replaceWith(" for "+e.textContent.replace(/[()]/g,"")+" marks. "));
+  let t=d.textContent;
+  const map=[[/WMA11\/01 · /g,""],[/ · Q(\d+) · /g," question $1, "],[/marksOpen/g,"marks. Open"],[/√/g," root "],[/∛/g," cube root of "],[/²/g," squared "],[/³/g," cubed "],[/⁴/g," to the fourth "],[/⁵/g," to the fifth "],[/−/g," minus "],[/×/g," times "],[/÷/g," divided by "],[/≥/g," greater than or equal to "],[/≤/g," less than or equal to "],[/>/g," greater than "],[/</g," less than "],[/≠/g," not equal to "],[/⇒/g,", so "],[/→/g," becomes "],[/θ/g," theta "],[/½/g," a half "],[/¼/g," a quarter "],[/¾/g," three quarters "],[/°/g," degrees "],[/±/g," plus or minus "],[/\+/g," plus "],[/=/g," equals "],[/∫/g," integral of "],[/″/g," double dash "],[/′/g," dash "],[/₁/g," 1 "],[/₂/g," 2 "],[/π/g," pi "],[/\(a\)/g,"part a."],[/\(b\)/g,"part b."],[/\(c\)/g,"part c."],[/\bf\(/g,"f of ("],[/\s+/g," "]];
+  for(const [a,b] of map)t=t.replace(a,b);
+  return t.trim();
+}
+function say(html){if(!synth||!document.getElementById("voiceOn").checked)return;synth.cancel();const u=new SpeechSynthesisUtterance(speakable(html));u.rate=+document.getElementById("rate").value;if(voice)u.voice=voice;u.lang=voice?voice.lang:"en-GB";synth.speak(u);}
+document.getElementById("stopBtn").onclick=()=>synth&&synth.cancel();
+
+/* ---------- helpers ---------- */
+const $m=document.getElementById("main"),$n=document.getElementById("nav");
+const checkIdx=i=>PAPER[i].steps.map((s,j)=>s.c?j:-1).filter(j=>j>=0);
+function solved(i,idx){const ch=S.q[i].checks[idx];return !!(ch&&ch.tried.some(k=>PAPER[i].steps[idx].c.o[k][1]));}
+function firstRight(i,idx){const ch=S.q[i].checks[idx];return !!(ch&&ch.tried.length&&PAPER[i].steps[idx].c.o[ch.tried[0]][1]);}
+function qScore(i){const ids=checkIdx(i);return [ids.filter(j=>firstRight(i,j)).length,ids.length];}
+
+/* ---------- rendering ---------- */
+function renderNav(){
+  let h=`<h4>Topic 4 questions</h4>`;
+  PAPER.forEach((q,i)=>{const st=S.q[i];const cls=st.finished?"done":st.phase!=="attempt"?"part":"";const [a,b]=qScore(i);
+    if(i===0||PAPER[i-1].group!==q.group)h+=`<h4>${q.group}</h4>`;
+    h+=`<button class="${S.started&&!S.done&&S.cur===i?"cur":""}" data-i="${i}"><span class="dot ${cls}"></span>${q.n} <small>${q.topic}</small><span class="mk">${st.finished?a+"/"+b:""}</span></button>`;});
+  h+=`<button data-i="res" class="${S.done?"cur":""}" style="margin-top:8px;font-weight:600">Concept report</button>`;
+  $n.innerHTML=h;
+  $n.querySelectorAll("button").forEach(b=>b.onclick=()=>{S.started=true;if(b.dataset.i==="res")S.done=true;else{S.done=false;S.cur=+b.dataset.i;}save();render();});
+}
+function render(){synth&&synth.cancel();renderNav();drawTabs();if(VIEW){drawView();return;}if(!S.started)renderStart();else if(S.done)renderResults();else{renderQ();window.scrollTo(0,0);}}
+
+function renderStart(){
+  const n=PAPER.reduce((s,q,i)=>s+checkIdx(i).length,0);
+  $m.innerHTML=`<div class="card"><h1>Topic 4 · Graphs and Transformations</h1>
+  <p><b>Every past-paper question of Topic 4</b> from your Study Guide (${TOTAL} marks), grouped by concept, with <b>${n} checks</b>. Page numbers are for the PDF <b>WMA11_Unit1_Study_Guide_and_Solved_Past_Papers</b> from Sir Wasi's study pack (160 pages; ask on WhatsApp for a copy). Keep it open next to this page.</p>
+  <ol><li><b>Do the warm-up and read the concept notes</b>. Fill in the gaps in "Your turn". Then try the question in your guide. Take a hint if you need one.</li>
+  <li><b>Walk through the answer</b> step by step, read aloud. Each badge is one mark in the official mark scheme.</li>
+  <li><b>Answer the checks.</b> You can't move on until each one is right. Your first try is what counts in the report.</li></ol>
+  <h3>What the badges mean</h3><div class="legend"><span class="code">M1</span><span>Method mark: you used a correct method, even with a small slip.</span><span class="code">dM1</span><span>Method mark you can only get if you got the method mark before it.</span><span class="code">A1</span><span>Answer mark: a correct result. You need the method mark first.</span><span class="code">A1*</span><span>The answer is given in the question, so every line of working must be there.</span><span class="code">B1</span><span>A mark on its own for one correct fact or result.</span><span class="code">ft</span><span>Follow through: you can still get it with your own earlier wrong value.</span></div>
+  <p>Then use the <b>Quiz maker</b> for fresh questions, and <b>My progress</b> to see each day. Everything saves in this browser, so always use the same phone or laptop.</p>
+  <h3>Your name</h3><input type="text" id="nm" placeholder="your name" value="${S.name.replace(/[<>&"]/g,"")}">
+  <div class="btns"><button class="b pri" id="go">Start</button></div>
+  <p class="note" style="margin-top:18px">Questions are Pearson Edexcel WMA11/01 past-paper items (© Pearson), read from your Study Guide. The marks follow Pearson's official mark scheme. The explanations, warm-ups and sample answers are your tutor's own. Not produced or endorsed by Pearson. Prepared by The Classes.</p></div>`;
+  document.getElementById("go").onclick=()=>{S.name=document.getElementById("nm").value.trim();S.started=true;S.cur=0;save();render();};
+}
+
+function renderQ(){
+  const i=S.cur,q=PAPER[i],st=S.q[i];
+  let h=`${CONCEPT(i)}<div class="card"><div class="qhead"><h2>${q.n}</h2><span class="tag">${q.topic}</span><span class="tag m">${q.marks} marks</span></div>
+  <div class="qtext">${q.q}</div>`;
+  for(let k=0;k<st.hints;k++)h+=`<div class="hint"><b>Hint ${k+1}:</b> ${q.hints[k]}</div>`;
+  if(st.phase==="attempt"){
+    h+=`<div class="btns"><button class="b" id="read">Read aloud</button>
+    ${st.hints<q.hints.length?`<button class="b" id="hint">Show hint ${st.hints+1} of ${q.hints.length}</button>`:""}
+    <button class="b pri" id="walk">Start the walkthrough</button></div>
+    <p class="note">Try it on paper first, even part of it. You'll learn more from the walkthrough if you've had a go.</p>`;
+  }
+  h+=`</div>`;
+  if(st.phase!=="attempt")h+=`<div class="card"><h3 style="margin-top:0">Walkthrough</h3><div id="steps"></div><div class="btns" id="stepBtns"></div></div>`;
+  $m.innerHTML=h;
+  const on=(id,fn)=>{const e=document.getElementById(id);if(e)e.onclick=fn;};
+  on("read",()=>say(q.q));
+  on("hint",()=>{st.hints++;save();renderQ();say(q.hints[st.hints-1]);});
+  on("walk",()=>{st.phase="walk";st.step=0;save();renderQ();advance(true);});
+  if(st.phase!=="attempt")drawSteps(false);
+  mountPlay(q.group);
+}
+
+function stepHTML(s,idx,i){
+  if(s.svg)return `<div>${sketch(s.svg)}</div>`;
+  if(s.tip)return `<div class="step tip"><span class="code">TIP</span><div class="txt">${s.tip}</div></div>`;
+  if(s.c){const ch=S.q[i].checks[idx]||{tried:[]};
+    let h=`<div class="check" data-idx="${idx}"><div class="ck">Concept: ${s.c.k}</div><div class="cq">${s.c.q}</div>`;
+    s.c.o.forEach((o,k)=>{const t=ch.tried.includes(k);h+=`<button class="opt ${t?(o[1]?"ok":"no"):""}" data-k="${k}">${o[0]}</button>`;});
+    const lastK=ch.tried[ch.tried.length-1];
+    if(lastK!==undefined){const o=s.c.o[lastK];h+=`<div class="fb ${o[1]?"ok":"no"}">${o[1]?"&#10003; ":"&#10007; "}${o[2]}${o[1]?"":" Try again."}</div>`;}
+    return h+`</div>`;}
+  if(s.cmp)return cmpHTML(s.cmp);
+  return `<div class="step">${s.l?`<div class="lb">${s.l}</div>`:""}<div class="txt">${s.t}</div>${s.m?`<span class="code">${s.m}</span>`:""}</div>`;
+}
+function drawSteps(speakLast){
+  const i=S.cur,q=PAPER[i],st=S.q[i],box=document.getElementById("steps");
+  let h="";for(let k=0;k<st.step;k++)h+=stepHTML(q.steps[k],k,i);box.innerHTML=h;
+  box.querySelectorAll(".check").forEach(c=>{const idx=+c.dataset.idx;c.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(solved(i,idx))return;const ch=st.checks[idx]||(st.checks[idx]={tried:[]});const k=+b.dataset.k;
+    if(!ch.tried.includes(k))ch.tried.push(k);else{ch.tried.splice(ch.tried.indexOf(k),1);ch.tried.push(k);}
+    save();drawSteps(false);const o=q.steps[idx].c.o[k];say((o[1]?"Correct. ":"Not quite. ")+o[2]);});});
+  const blocked=st.step>0&&q.steps[st.step-1].c&&!solved(i,st.step-1);
+  const btns=document.getElementById("stepBtns");
+  if(st.step<q.steps.length){btns.innerHTML=`<button class="b pri" id="next" ${blocked?"disabled":""}>${blocked?"Answer the concept check to continue":"Next step"}</button><button class="b" id="again">Repeat aloud</button>`;}
+  else if(blocked){btns.innerHTML=`<span class="note">Answer the concept check to finish this question.</span>`;}
+  else{if(!st.finished){st.finished=true;save();renderNav();drawTabs();}const [a,b]=qScore(i);
+    btns.innerHTML=`<div class="qdone"><b>${q.n} complete.</b> Concept checks right first time: ${a} of ${b}. Compare your paper with the official mark scheme on Study Guide page ${q.sp}.</div>
+    <button class="b navy" id="nextq">${i<PAPER.length-1?"Next question":"See my concept report"}</button><button class="b" id="again">Repeat aloud</button>`;}
+  const on=(id,fn)=>{const e=document.getElementById(id);if(e)e.onclick=fn;};
+  on("next",()=>advance(true));
+  on("again",()=>{const s=q.steps[st.step-1];if(s)say(s.t||s.tip||(s.c&&s.c.q)||"");});
+  on("nextq",()=>{if(i<PAPER.length-1)S.cur=i+1;else S.done=true;save();render();});
+  if(speakLast&&st.step>0){const s=q.steps[st.step-1];say(s.t||s.tip||(s.c&&s.c.q)||"");
+    const el=box.lastElementChild;if(el){el.classList.add("new");el.scrollIntoView({behavior:"smooth",block:"center"});}}
+}
+function advance(sp){const st=S.q[S.cur],q=PAPER[S.cur];if(st.step<q.steps.length)st.step++;
+  while(st.step<q.steps.length&&q.steps[st.step-1].svg)st.step++;save();drawSteps(sp);}
+
+function renderResults(){
+  const con={};
+  PAPER.forEach((q,i)=>checkIdx(i).forEach(j=>{const k=q.steps[j].c.k;const c=con[k]||(con[k]={n:0,first:0,tried:0,qs:new Set()});
+    if(S.q[i].checks[j]&&S.q[i].checks[j].tried.length){c.tried++;c.qs.add(q.n);if(firstRight(i,j))c.first++;}c.n++;}));
+  const list=Object.entries(con).filter(([k,c])=>c.tried>0);
+  const weak=list.filter(([k,c])=>c.first<c.tried).sort((a,b)=>(a[1].first/a[1].tried)-(b[1].first/b[1].tried));
+  const strong=list.filter(([k,c])=>c.first===c.tried);
+  const tot=list.reduce((s,[k,c])=>s+c.tried,0),right=list.reduce((s,[k,c])=>s+c.first,0);
+  const finished=S.q.filter(x=>x.finished).length;
+  let h=`<div class="card"><h1>Concept report${S.name?" for "+S.name.replace(/[<>&]/g,""):""}</h1>
+  <div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-end;margin:12px 0 6px">
+   <div><div class="big">${right}/${tot}</div><div class="note">concept checks right first time</div></div>
+   <div><div class="big" style="font-size:30px">${finished}/${PAPER.length}</div><div class="note">questions walked through</div></div>
+   <div><div class="big" style="font-size:30px">${S.q.reduce((s,x)=>s+x.hints,0)}</div><div class="note">hints used</div></div></div>
+  <h3>Revisit these concepts</h3>`;
+  if(!list.length)h+=`<p>No concept checks answered yet.</p>`;
+  else if(!weak.length)h+=`<p>Every concept you met was right first time. Reread the TIP boxes once more before tomorrow.</p>`;
+  else{h+=`<table><tr><th>Concept</th><th>Right first time</th><th>Seen in</th></tr>`;
+    weak.forEach(([k,c])=>h+=`<tr><td><b>${k}</b></td><td><span class="pill ${c.first?"a":"r"}">${c.first}/${c.tried}</span></td><td>${[...c.qs].join(", ")}</td></tr>`);h+=`</table>`;}
+  h+=`<h3>Secure</h3>${strong.length?`<p>${strong.map(([k])=>k).join(" · ")}</p>`:`<p class="note">None yet.</p>`}`;
+  h+=`<h3>By question</h3><table><tr><th>Q</th><th>Source</th><th>Topic</th><th>Checks right first time</th><th>Hints</th></tr>`;
+  PAPER.forEach((q,i)=>{const [a,b]=qScore(i);const st=S.q[i];h+=`<tr><td>${q.n}</td><td>${q.src}</td><td>${q.topic}</td><td>${st.finished?`<span class="pill ${a===b?"g":a>=b/2?"a":"r"}">${a}/${b}</span>`:`<span class="note">not done</span>`}</td><td>${st.hints}</td></tr>`;});
+  h+=`</table><div class="btns"><button class="b pri" id="wa">Send report to Sir on WhatsApp</button><button class="b" id="cp">Copy summary</button><button class="b" id="rs">Reset everything</button></div><p class="note" id="cpm"></p></div>`;
+  $m.innerHTML=h;
+  const summary=`WMA11 Topic 4 walkthrough${S.name?" ("+S.name+")":""}: ${finished}/${PAPER.length} questions, concept checks right first time ${right}/${tot}.`+
+    (weak.length?`\nRevisit: ${weak.map(([k,c])=>`${k} (${c.first}/${c.tried})`).join(", ")}`:"\nNo weak concepts.");
+  document.getElementById("wa").onclick=()=>window.open("https://wa.me/923363861205?text="+encodeURIComponent(summary),"_blank");
+  document.getElementById("cp").onclick=()=>{const ok=()=>document.getElementById("cpm").textContent="Copied.";
+    if(navigator.clipboard)navigator.clipboard.writeText(summary).then(ok,()=>{document.getElementById("cpm").textContent=summary;});else document.getElementById("cpm").textContent=summary;};
+  document.getElementById("rs").onclick=()=>{const b=document.getElementById("rs");if(b.dataset.sure){try{localStorage.removeItem(KEY);}catch(e){}location.reload();}else{b.dataset.sure=1;b.textContent="Click again to erase all progress";}};
+  say(weak.length?`You got ${right} of ${tot} concept checks right first time. Revisit ${weak.slice(0,3).map(([k])=>k).join(", ")}.`:`You got ${right} of ${tot} concept checks right first time.`);
+}
+/* Student layer shared by every topic page: tabs, concept extras, quiz maker, daily progress.
+   Needs from the topic files: TRICKS, FLIPS, VIZ, GEN (keyed by concept) and TOPIC_NAME. */
+const SIR="923363861205"; // results open in WhatsApp addressed to this number
+const CALM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const LOGKEY=KEY+"_quiz";
+let VIEW="",QUIZ=null,LOG=[];
+try{const o=JSON.parse(localStorage.getItem(LOGKEY));if(Array.isArray(o))LOG=o;}catch(e){}
+const saveLog=()=>{try{localStorage.setItem(LOGKEY,JSON.stringify(LOG));}catch(e){}};
+const NAMES=Object.keys(GEN),byId=id=>document.getElementById(id);
+const clean=s=>String(s||"").replace(/[<>&"]/g,"");
+const pct=(r,t)=>t?Math.round(r/t*100):0;
+const tone=p=>p>=80?"g":p>=50?"a":"r";
+const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const dayName=k=>new Date(k+"T12:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+const wa=t=>`https://wa.me/${SIR}?text=${encodeURIComponent(t)}`;
+
+/* ---------- tabs ---------- */
+const TABS=document.createElement("div");TABS.className="tabs";document.querySelector("header").after(TABS);
+const links=document.createElement("div");links.className="topics";links.innerHTML="Topics "+[1,2,3,4,5,6,7,8,9].map(n=>n===TOPIC_NO?`<b>${n}</b>`:`<a href="WMA11_Topic${n}_Walkthrough.html">${n}</a>`).join("");document.querySelector("header .sp").after(links);
+function drawTabs(){
+  document.body.dataset.view=VIEW;const done=S.q.filter(x=>x.finished).length;
+  TABS.innerHTML=[["","Learn",`${done}/${PAPER.length}`],["quiz","Quiz maker",""],["prog","My progress",streak()?`${streak()} day streak`:""]].map(([v,n,x])=>`<button data-v="${v}" ${VIEW===v?'class="cur" aria-current="page"':""}>${n}${x?` <small>${x}</small>`:""}</button>`).join("");
+  TABS.querySelectorAll("button").forEach(b=>b.onclick=()=>{VIEW=b.dataset.v;render();window.scrollTo(0,0);});
+}
+function drawView(){VIEW==="quiz"?(QUIZ?quizQ():quizSetup()):progress();}
+
+/* ---------- concept card extras ---------- */
+const playTop=g=>`<div class="trick"><span>Memory trick</span><div>${TRICKS[g]}</div></div><div class="viz"></div>`;
+const playEnd=g=>`<h3>Flashcards: say the answer, then tap</h3><div class="flips">${FLIPS[g].map(([a,b])=>`<button class="flip" aria-label="Flashcard: ${a.replace(/<[^>]+>/g,"")}"><span class="in"><span class="fa">${a}</span><span class="ba">${b}</span></span></button>`).join("")}</div>`;
+function mountPlay(g){const v=$m.querySelector(".viz");if(v)VIZ[g](v);$m.querySelectorAll(".flip").forEach(f=>f.onclick=()=>f.classList.toggle("on"));
+  const c=$n.querySelector(".cur");if(c&&innerWidth<=820)$n.scrollLeft=c.offsetLeft-60;}
+
+/* ---------- mark scheme comparison ---------- */
+const optList=l=>`<div class="olist">${l.map(([t,ok,why])=>`<div class="${ok?"ok":"no"}"><b>${ok?"Best answer":"0 marks"}</b><span>${t}${why?`<br><small>${why}</small>`:""}</span></div>`).join("")}</div>`;
+function cmpHTML(c){
+  if(c.list)return `<div class="cmp"><h3>Mark scheme: the best option, and the slip behind each wrong one</h3>${optList(c.list)}</div>`;
+  if(c.opts)return `<div class="cmp"><h3>Mark scheme: the best option, and the slip behind each wrong one</h3>${optList(c.opts.map((o,i)=>[`<b>${"ABCD"[i]}</b>&nbsp; ${o}`,"ABCD"[i]===c.ans,c.fb[i]]))}</div>`;
+  return `<div class="cmp"><h3>You are the examiner</h3><p>Three students answered this question. Decide the marks yourself, then tap to check.</p>${c.cards.map(([v,m,of,a,p],i)=>`<details class="ex ${v.toLowerCase()}"><summary><b>Student ${"ABC"[i]}</b><span class="exa">${a}</span><span class="tapme">Tap to see the marks (out of ${of})</span></summary><p class="verdict">${v} answer: ${m}/${of}</p><ul>${p.map(([k,w])=>`<li class="${k?"y":"n"}">${w}</li>`).join("")}</ul></details>`).join("")}</div>`;
+}
+
+/* ---------- quiz maker ---------- */
+function mastery(){ // last 20 answers per concept
+  const m={};NAMES.forEach(n=>m[n]=[]);
+  LOG.forEach(a=>Object.entries(a.by).forEach(([n,[r,t]])=>{if(m[n])for(let i=0;i<t;i++)m[n].push(i<r?1:0);}));
+  return Object.fromEntries(NAMES.map(n=>{const l=m[n].slice(-20);return [n,[l.reduce((a,b)=>a+b,0),l.length]];}));
+}
+const weakNames=()=>{const m=mastery();return NAMES.filter(n=>m[n][1]&&pct(...m[n])<80);};
+function FR(a,b){return `<span class="fr"><span>${a}</span><span>${b}</span></span>`;}
+function SET(rows){return `<div class="set">${rows.map(([l,t])=>`<div class="${l.startsWith("Answer")?"ans":""}"><b>${l}</b><span>${t}</span></div>`).join("")}</div>`;}
+function makeQ(concept,last){ // new numbers every time; retry until four clearly different options
+  for(let i=0;i<200;i++){const gi=Math.floor(Math.random()*GEN[concept].length);if(gi===last&&GEN[concept].length>1&&i<20)continue;
+    const x=MXQ(GEN[concept][gi]()),all=[x.a,...x.w.map(w=>w[0])];
+    if(new Set(all).size!==4)continue;
+    if(x.vals&&x.vals.slice(1).some(v=>Math.abs(v-x.vals[0])<=.04*Math.abs(x.vals[0])))continue;
+    return {...x,concept,gi,opts:[[x.a,1,""],...x.w.map(w=>[w[0],0,w[1]])].sort(()=>Math.random()-.5)};}
+  throw new Error("no valid question for "+concept);
+}
+function makeQuiz(concepts,n,type){
+  const last={};let bag=[];const qs=[];
+  while(qs.length<n){if(!bag.length)bag=concepts.slice().sort(()=>Math.random()-.5);const c=bag.pop(),q=makeQ(c,last[c]);last[c]=q.gi;qs.push(q);}
+  return {qs,i:0,type,start:Date.now(),ans:[]};
+}
+function quizSetup(pre){
+  const m=mastery(),weak=weakNames(),on=pre||NAMES;
+  $m.innerHTML=`<div class="card"><h1>Quiz maker</h1><p>Pick your concepts. The numbers change every time, so you can't memorise the answers.</p>
+  ${S.name?"":`<h3>Your name</h3><input type="text" id="qnm" placeholder="your name">`}
+  <h3>Concepts</h3><div class="chips">${NAMES.map((n,i)=>`<label><input type="checkbox" value="${i}" ${on.includes(n)?"checked":""}><span>${n}${m[n][1]?` <i class="pill ${tone(pct(...m[n]))}">${pct(...m[n])}%</i>`:""}</span></label>`).join("")}</div>
+  <div class="btns"><button class="b" id="qall">All</button><button class="b" id="qnone">None</button>${weak.length?`<button class="b" id="qweak">Only my weak ones (${weak.length})</button>`:""}</div>
+  <h3>How many questions?</h3><div class="chips one">${[5,10,15,20].map(n=>`<label><input type="radio" name="qn" value="${n}" ${n===10?"checked":""}><span>${n}</span></label>`).join("")}</div>
+  <h3>Answer style</h3><div class="chips one"><label><input type="radio" name="qt" value="" checked><span>Choose A to D</span></label><label><input type="radio" name="qt" value="1"><span>Type the number (harder)</span></label></div>
+  <div class="btns"><button class="b pri" id="qgo">Make my quiz</button></div><p class="note" id="qmsg" role="alert"></p></div>`;
+  const cs=[...$m.querySelectorAll(".chips:not(.one) input")],set=f=>cs.forEach(c=>c.checked=f(NAMES[+c.value]));
+  byId("qall").onclick=()=>set(()=>true);byId("qnone").onclick=()=>set(()=>false);if(weak.length)byId("qweak").onclick=()=>set(n=>weak.includes(n));
+  byId("qgo").onclick=()=>{const c=cs.filter(x=>x.checked).map(x=>NAMES[+x.value]);if(!c.length){byId("qmsg").textContent="Tick at least one concept.";return;}
+    if(byId("qnm")){S.name=byId("qnm").value.trim();save();}
+    QUIZ=makeQuiz(c,+$m.querySelector("[name=qn]:checked").value,!!$m.querySelector("[name=qt]:checked").value);quizQ();window.scrollTo(0,0);};
+}
+/* accepts 0.0012, 1.2e-3, 1.2 x 10^-3 and 1.2×10−3 */
+function readNum(s){s=s.replace(/[−–]/g,"-").replace(/[,\s]/g,"");const fr=/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/.exec(s);if(fr)return fr[1]/fr[2];s=s.replace(/[x×*]10\^?\(?([-+]?\d+)\)?$/i,"e$1");return s!==""&&isFinite(+s)?+s:NaN;}
+function quizQ(){
+  const Q=QUIZ,q=Q.qs[Q.i],typed=Q.type&&q.num!==undefined;
+  $m.innerHTML=`<div class="card qz"><div class="qhead"><h2>Question ${Q.i+1} of ${Q.qs.length}</h2><span class="tag">${q.concept}</span><button class="b quit" id="quit">Quit</button></div>
+  <div class="timerbar"><div style="width:${Q.i/Q.qs.length*100}%"></div></div><p class="qq">${q.q}</p>
+  ${typed?`<form id="tf"><input type="text" id="ta" autocomplete="off" aria-label="Your answer"> <b>${q.unit}</b> <button class="b pri">Check</button><p class="note" id="tm">Type a number. Fractions like 3/4 or -5/2 are fine.</p></form>`:q.opts.map((o,k)=>`<button class="opt" data-k="${k}"><b>${"ABCD"[k]}</b>&nbsp; ${o[0]}</button>`).join("")}
+  <div id="qf" aria-live="polite"></div></div>`;
+  const finish=(ok,why)=>{Q.ans.push(ok?1:0);
+    byId("qf").innerHTML=`<div class="fb ${ok?"ok":"no"} pop"><b>${ok?"Correct!":"Not this time."}</b> ${why||""}${Array.isArray(q.sol)?SET([...q.sol,["Answer",`<b>${q.a}</b>`]])+`<p class="note">In the exam, write every line. A slip at the end can still leave you the method marks.</p>`:SET([["Why",q.sol],["Answer",`<b>${q.a}</b>`]])}<details class="why"><summary>Why each option is right or wrong</summary>${optList(q.opts)}</details>${ok?"":`<div class="trick"><span>Memory trick</span><div>${TRICKS[q.concept]}</div></div>`}</div><div class="btns"><button class="b pri" id="qnx">${Q.i+1<Q.qs.length?"Next question":"See my result"}</button></div>`;
+    $m.querySelector(".timerbar div").style.width=(Q.i+1)/Q.qs.length*100+"%";
+    byId("qnx").onclick=()=>{Q.i++;Q.i<Q.qs.length?quizQ():quizEnd();window.scrollTo(0,0);};byId("qnx").focus({preventScroll:true});byId("qf").scrollIntoView({behavior:CALM?"auto":"smooth",block:"nearest"});};
+  if(typed){byId("tf").onsubmit=e=>{e.preventDefault();const v=readNum(byId("ta").value);if(isNaN(v)){byId("tm").textContent="Type a number, for example -3, 0.75 or 3/4.";return;}
+    byId("ta").disabled=true;$m.querySelector("#tf button").disabled=true;finish(Math.abs(v-q.num)<=q.tol,`You typed ${clean(byId("ta").value)}.`);};byId("ta").focus({preventScroll:true});}
+  else $m.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const o=q.opts[+b.dataset.k];$m.querySelectorAll(".opt").forEach((x,k)=>{x.disabled=true;if(q.opts[k][1])x.classList.add("ok");});if(!o[1])b.classList.add("no");finish(!!o[1],o[2]);});
+  const quit=byId("quit");quit.onclick=()=>{if(quit.dataset.sure){QUIZ=null;quizSetup();}else{quit.dataset.sure=1;quit.textContent="Tap again to quit";}};
+}
+function quizEnd(){
+  const Q=QUIZ,by={};Q.qs.forEach((q,i)=>{const b=by[q.concept]||(by[q.concept]=[0,0]);b[0]+=Q.ans[i];b[1]++;});
+  const now=new Date(),a={d:dayKey(now),t:now.toTimeString().slice(0,5),r:Q.ans.reduce((x,y)=>x+y,0),n:Q.qs.length,by,min:Math.max(1,Math.round((Date.now()-Q.start)/60000)),typed:Q.type,sent:false};
+  LOG.push(a);saveLog();QUIZ=null;drawTabs();showResult(LOG.length-1);
+}
+const rows=by=>Object.entries(by).map(([n,[r,t]])=>`<div class="mrow"><span>${n}</span><div class="mbar"><div class="${tone(pct(r,t))}" style="--w:${pct(r,t)}%"></div></div><b>${r}/${t}</b></div>`).join("");
+function resultText(i){
+  const a=LOG[i],today=LOG.slice(0,i+1).filter(x=>x.d===a.d).length,weak=Object.entries(a.by).filter(([,[r,t]])=>pct(r,t)<80).map(([n])=>n);
+  return `${TOPIC_NAME} quiz: ${clean(S.name)||"Student"}\n${dayName(a.d)}, ${a.t}. Attempt ${today} today, ${i+1} in total\nScore: ${a.r}/${a.n} (${pct(a.r,a.n)}%) in ${a.min} min${a.typed?", typed answers":""}\n\n${Object.entries(a.by).map(([n,[r,t]])=>`- ${n}: ${r}/${t}`).join("\n")}\n\n${weak.length?"Needs work: "+weak.join(", "):"No weak concepts this time."}\n\n${daysText()}`;
+}
+function sendBtn(id,label,text,mark){return {html:`<a class="b pri send" id="${id}" href="${wa(text)}" target="_blank" rel="noopener">${label}</a>`,bind(){byId(id).addEventListener("click",()=>{mark.forEach(a=>a.sent=true);saveLog();setTimeout(()=>{const n=byId("sentmsg");if(n)n.textContent="WhatsApp opened. Press send there to finish.";},300);});}};}
+function showResult(i){
+  const a=LOG[i],p=pct(a.r,a.n),s=sendBtn("snd","Send result to Sir on WhatsApp",resultText(i),[a]),miss=Object.entries(a.by).filter(([,[r,t]])=>r<t).map(([n])=>n);
+  $m.innerHTML=`<div class="card"><h1>${p>=80?"Great work":p>=50?"Getting there":"Good practice"}${S.name?", "+clean(S.name):""}!</h1>
+  <div class="ring ${tone(p)}" style="--p:${p}"><b>${a.r}/${a.n}</b><small>${p}%</small></div><h3>By concept</h3>${rows(a.by)}
+  <div class="btns">${s.html}${miss.length?`<button class="b" id="again2">Practise what I missed</button>`:""}<button class="b" id="newq">New quiz</button></div><p class="note" id="sentmsg" role="status">Send every attempt, even the bad ones. That is how Sir knows what to teach next.</p></div>`;
+  s.bind();byId("newq").onclick=()=>quizSetup();if(miss.length)byId("again2").onclick=()=>quizSetup(miss);
+}
+
+/* ---------- day by day progress ---------- */
+function days(){const d={};LOG.forEach(a=>{const x=d[a.d]||(d[a.d]={r:0,n:0,k:0});x.r+=a.r;x.n+=a.n;x.k++;});return d;}
+function lastDays(n){return Array.from({length:n},(_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(n-1-i));return dayKey(d);});}
+function streak(){const d=days(),d0=new Date();d0.setHours(12,0,0,0);let n=0;if(!d[dayKey(d0)])d0.setDate(d0.getDate()-1);while(d[dayKey(d0)]){n++;d0.setDate(d0.getDate()-1);}return n;}
+function daysText(){const d=days(),l=lastDays(7).filter(k=>d[k]);return `Last 7 days (${l.length} of 7 practised):\n`+l.map(k=>`- ${dayName(k)}: ${d[k].r}/${d[k].n} (${pct(d[k].r,d[k].n)}%), ${d[k].k} quiz${d[k].k>1?"zes":""}`).join("\n");}
+function progress(){
+  const d=days(),l=lastDays(14),mx=Math.max(10,...l.map(k=>d[k]?d[k].n:0)),m=mastery(),un=LOG.filter(a=>!a.sent),done=S.q.filter(x=>x.finished).length;
+  if(!LOG.length){$m.innerHTML=`<div class="card"><h1>My progress</h1><p>No quizzes yet. Finish one and your chart starts here.</p><div class="btns"><button class="b pri" id="pq">Make a quiz</button></div></div>`;byId("pq").onclick=()=>{VIEW="quiz";render();};return;}
+  const seen=Object.fromEntries(NAMES.filter(n=>m[n][1]).map(n=>[n,m[n]])),weak=weakNames();
+  const text=`${TOPIC_NAME} progress: ${clean(S.name)||"Student"}\nStreak: ${streak()} day${streak()===1?"":"s"}. Walkthrough: ${done}/${PAPER.length} questions\n\n${daysText()}\n\nBy concept (last 20 answers):\n${Object.entries(seen).map(([n,[r,t]])=>`- ${n}: ${pct(r,t)}%`).join("\n")}\n\n${weak.length?"Needs work: "+weak.join(", "):"No weak concepts."}`;
+  const s=sendBtn("snd","Send progress to Sir on WhatsApp",text,un);
+  $m.innerHTML=`<div class="card"><h1>My progress</h1><div class="stats"><div><b>${streak()}</b>day streak</div><div><b>${LOG.length}</b>quizzes</div><div><b>${LOG.reduce((x,a)=>x+a.n,0)}</b>questions</div><div><b>${pct(LOG.reduce((x,a)=>x+a.r,0),LOG.reduce((x,a)=>x+a.n,0))}%</b>correct</div></div>
+  <h3>Last 14 days</h3><div class="days">${l.map(k=>{const x=d[k],p=x?pct(x.r,x.n):0;return `<div title="${dayName(k)}: ${x?`${x.r}/${x.n}`:"no quiz"}"><small>${x?p+"%":""}</small><i class="${x?tone(p):"z"}" style="--h:${x?Math.max(6,x.n/mx*100):2}%"></i><small>${+k.slice(8)}</small></div>`;}).join("")}</div><p class="note">Taller bar = more questions. Green 80% or more, amber 50% or more, red below 50%.</p>
+  <h3>Concept strength (last 20 answers)</h3>${rows(seen)}
+  <div class="btns">${s.html}${weak.length?`<button class="b" id="pw">Practise weak concepts</button>`:""}</div><p class="note" id="sentmsg" role="status">${un.length?`${un.length} result${un.length>1?"s":""} not sent to Sir yet.`:""}</p>
+  <h3>Every attempt</h3><table><tr><th>Day</th><th>Time</th><th>Score</th><th>Sent</th></tr>${LOG.map(a=>`<tr><td>${dayName(a.d)}</td><td>${a.t}</td><td><span class="pill ${tone(pct(a.r,a.n))}">${a.r}/${a.n}</span></td><td>${a.sent?"Yes":"No"}</td></tr>`).reverse().slice(0,30).join("")}</table></div>`;
+  s.bind();if(weak.length)byId("pw").onclick=()=>{VIEW="quiz";QUIZ=null;render();quizSetup(weak);};
+}
+render();
+
+</script>
+</body>
+</html>

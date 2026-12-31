@@ -12,6 +12,7 @@ import { WhatsAppIcon } from "@/components/layout/whatsapp-icon";
 const navLinks = [
   { href: "/courses", label: "Courses" },
   { href: "/ai-learning-programs", label: "Programs" },
+  { href: "/learn", label: "Learn" },
   { href: "/admissions", label: "Admissions" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },

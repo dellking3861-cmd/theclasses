@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WMA11 P1 Past-Paper Walkthrough | The Classes</title>
+<style>
+:root{--navy:#14213d;--teal:#0f8b8d;--teal2:#e3f4f4;--amber:#f4a259;--amb2:#fdf1e4;--red:#c0392b;--red2:#fbeaea;--green:#2e8b57;--green2:#e7f5ec;--ink:#1d2433;--mute:#5d6678;--line:#dde2ea;--bg:#f5f7fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.55}
+header{background:var(--navy);color:#fff;padding:10px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header .brand{font-weight:700;letter-spacing:.3px}
+header .brand small{font-weight:400;opacity:.75;margin-left:8px}
+header .sp{flex:1}
+.clock{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.1);padding:4px 10px;border-radius:6px;font-size:15px}
+.clock b{font-size:17px}
+.clock.over b{color:#ff8a7a}
+.ctrl{display:flex;align-items:center;gap:8px;font-size:14px}
+.ctrl select,.ctrl button{font:inherit;font-size:14px}
+.wrap{display:grid;grid-template-columns:230px 1fr;gap:22px;max-width:1180px;margin:20px auto;padding:0 18px}
+nav{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;align-self:start;position:sticky;top:70px}
+nav h4{margin:4px 6px 8px;font-size:13px;text-transform:uppercase;color:var(--mute);letter-spacing:.6px}
+nav button{display:flex;width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:6px;cursor:pointer;font:inherit;font-size:14px;gap:8px;align-items:center;color:var(--ink)}
+nav button:hover{background:var(--bg)}
+nav button.cur{background:var(--teal2);font-weight:600}
+nav .dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+nav .dot.done{background:var(--green)}
+nav .dot.part{background:var(--amber)}
+nav .mk{margin-left:auto;color:var(--mute);font-size:12px}
+main{min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin-bottom:18px}
+.qhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.tag{background:var(--teal2);color:var(--teal);font-weight:600;font-size:13px;padding:3px 10px;border-radius:20px}
+.tag.m{background:var(--amb2);color:#a85d12}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:21px;margin:0}
+h3{font-size:17px;margin:18px 0 8px;color:var(--teal)}
+.qtext p{margin:8px 0}
+.qtext .pt{display:flex;gap:10px;margin:10px 0}
+.qtext .pt .l{font-weight:700;min-width:26px}
+.qtext .pt .mks{margin-left:auto;color:var(--mute);white-space:nowrap}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button.b{font:inherit;font-size:15px;border-radius:8px;padding:9px 16px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+button.b:hover{border-color:var(--teal)}
+button.b.pri{background:var(--teal);color:#fff;border-color:var(--teal)}
+button.b.pri:hover{background:#0c7476}
+button.b.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+.hint{background:var(--amb2);border-left:4px solid var(--amber);padding:10px 14px;border-radius:6px;margin-top:12px}
+.hint b{color:#a85d12}
+.step{border-left:4px solid var(--teal);background:#fbfdfd;padding:10px 14px;margin:10px 0;border-radius:6px;display:flex;gap:12px;align-items:flex-start}
+.step .txt{flex:1}
+.step .code{background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:5px;white-space:nowrap;margin-top:3px}
+.step.tip{border-left-color:var(--amber);background:var(--amb2)}
+.step.tip .code{background:var(--amber)}
+.check{border:2px dashed var(--teal);border-radius:10px;padding:12px 16px;margin:12px 0}
+.new{animation:fade .35s}
+.check .cq{font-weight:600;margin-bottom:8px}
+.check .ck{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal);font-weight:700;margin-bottom:4px}
+.qdone{background:var(--green2);border-radius:8px;padding:10px 14px;width:100%}
+.opt{display:block;width:100%;text-align:left;font:inherit;margin:6px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.opt:hover{border-color:var(--teal)}
+.opt.ok{background:var(--green2);border-color:var(--green)}
+.opt.no{background:var(--red2);border-color:var(--red)}
+.fb{margin-top:6px;padding:8px 12px;border-radius:6px;font-size:15px}
+.fb.ok{background:var(--green2)}
+.fb.no{background:var(--red2)}
+.marks label{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:6px;cursor:pointer}
+.marks label:hover{background:var(--bg)}
+.marks .code{background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:5px;margin-top:3px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}
+.legend .code{background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:5px;justify-self:start}
+.note{font-size:14px;color:var(--mute)}
+.src{background:var(--teal2);border-radius:8px;padding:10px 14px;margin:6px 0 12px}
+.src .lab{font-weight:700;color:var(--teal)}
+.src .open{margin-top:4px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.rt{border-top:1.5px solid currentColor;padding:0 2px;margin-left:1px}
+sup{font-size:.72em}
+.timerbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px}
+.timerbar div{height:100%;background:var(--teal);width:0;transition:width .5s}
+.timerbar.over div{background:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+th{color:var(--mute);font-weight:600;font-size:13px;text-transform:uppercase}
+.big{font-size:44px;font-weight:700;color:var(--teal);line-height:1}
+.pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:13px;font-weight:600}
+.pill.g{background:var(--green2);color:var(--green)}
+.pill.a{background:var(--amb2);color:#a85d12}
+.pill.r{background:var(--red2);color:var(--red)}
+input[type=text]{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;width:260px}
+svg.sk{display:block;margin:8px 0;background:#fff;border:1px solid var(--line);border-radius:8px}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}nav{position:static}}
+:root{--acc:#7b3fa0}
+header{background:var(--acc);position:static}
+.tabs{position:sticky;top:0;z-index:6;display:flex;gap:6px;background:#fff;border-bottom:1px solid var(--line);padding:8px 18px;justify-content:center}
+.tabs button{font:inherit;font-weight:600;border:0;background:none;padding:8px 16px;border-radius:20px;cursor:pointer;color:var(--mute)}
+.tabs button.cur{background:var(--acc);color:#fff}.tabs small{font-weight:400;opacity:.85}
+nav{top:72px;max-height:calc(100vh - 90px);overflow:auto}nav h4{margin:12px 0 4px}nav button small{opacity:.7}
+body:not([data-view=""]) nav{display:none}body:not([data-view=""]) .wrap{grid-template-columns:minmax(0,760px);justify-content:center}
+button:focus-visible,a:focus-visible,.node:focus-visible,input:focus-visible+span{outline:3px solid #f4a259;outline-offset:2px}
+details.concept{border-left:5px solid var(--acc)}details.concept summary{cursor:pointer;font-weight:700;color:var(--acc)}
+details.concept th,details.concept td{border:1px solid #d5dbe5;padding:5px 8px}
+.trap{background:#fdecea;border-left:4px solid var(--red);padding:8px 10px;border-radius:0 6px 6px 0}
+.trick{background:#fff7d6;border:2px dashed #e5b800;border-radius:12px;padding:12px 14px;margin:14px 0}.trick span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#7a5b00}
+.viz{background:#eef6fc;border-radius:14px;padding:14px 16px;margin:14px 0;text-align:center}.viz svg{width:100%;max-width:420px;height:auto;overflow:hidden}
+.viz .vt{margin:0 0 8px;font-weight:600}.viz .vout{min-height:1.6em;margin:8px 0 0}.viz .veq{font-size:19px;margin:10px 0}.viz label{display:block;margin:8px 0;font-size:15px}.viz input[type=range]{width:100%;max-width:420px;display:block;margin:4px auto}
+.vbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.vbtns .b{padding:6px 12px}.vbtns .b[aria-pressed=true]{background:var(--acc);color:#fff}
+.win{color:var(--green);display:inline-block;animation:pop .45s}.op{background:var(--acc);color:#fff;border-radius:6px;padding:1px 8px}
+.ln{stroke:#a9c8e2;stroke-width:3;stroke-dasharray:6 6;animation:dash 1.2s linear infinite}.hub{fill:var(--acc)}.ht{fill:#fff;font-weight:700;font-size:15px;text-anchor:middle}
+.node{cursor:pointer}.node rect{fill:#fff;stroke:var(--acc);stroke-width:2;transition:fill .2s}.node text{text-anchor:middle;font-weight:600;fill:var(--ink)}.node.on rect{fill:#ffe38a}.ball{fill:#e4572e}
+.aeb{height:34px;border-radius:17px;background:#f0b8ae;overflow:hidden;margin:8px 0}.aeb .use{height:100%;width:0;background:var(--green);transition:width .9s cubic-bezier(.3,1.3,.5,1)}
+.stp{display:inline-flex;align-items:center;gap:4px;margin:0 3px}.stp .b{width:36px;height:36px;padding:0;font-size:18px}
+.arow{display:grid;grid-template-columns:24px 1fr 64px 1fr;gap:6px;align-items:center;padding:6px 8px;border-radius:8px;margin:4px 0;background:#fbeaea;transition:background .3s;font-size:14px}.arow.eq{background:#d8f1e1}.arow span{overflow-wrap:anywhere;color:var(--acc);letter-spacing:1px}.arow span:nth-child(3){color:var(--ink);font-weight:700}
+.beak{position:relative;height:130px;max-width:240px;margin:0 auto;border:3px solid #7fa8c9;border-top:0;border-radius:0 0 18px 18px;background:linear-gradient(#fff 12%,#cfe8f8 12%)}.dots{position:absolute;inset:24px 10px 10px}.dots i{position:absolute;width:7px;height:7px;border-radius:50%;background:#e4572e;transition:opacity .3s;animation:bob 2.4s ease-in-out infinite}
+.rhyme{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.rhyme span{padding:5px 12px;border-radius:16px;background:#fff;color:var(--mute);transition:.3s;font-size:14px}.rhyme span.on{background:#ffe38a;color:var(--ink);font-weight:700}
+.eft{margin:10px 0}.eft td{font-size:14px}.mols i{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font-style:normal;font-size:13px;font-weight:700;color:#fff;animation:pop .45s both;margin:1px}.aC{background:#333}.aH{background:#6b8fb0}.aO{background:#d43c2c}
+.cyl{fill:#fff;stroke:#7fa8c9;stroke-width:4}.pis{transition:transform .35s}.pis rect{fill:#5d6678}.gas{fill:#e4572e}
+.arm{transition:transform .8s cubic-bezier(.3,1.4,.5,1)}.arm line{stroke:#5d6678;stroke-width:5}.arm .end circle{fill:#fff;stroke:var(--acc);stroke-width:3}.al{text-anchor:middle;dominant-baseline:central;font-weight:700;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}.lp ellipse{fill:#ffe38a;stroke:#e5b800}.lp circle{fill:#333}.arm line,.arm .end,.arm .lp{transition:opacity .4s}
+.arm[data-t=b] .lp,.arm[data-t=l] .end,.arm[data-t=l] line,.arm[data-t=x]>*{opacity:0}.cen{fill:var(--acc)}.ct{fill:#fff;text-anchor:middle;font-weight:700;font-size:18px}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.flip{height:112px;border:0;background:none;padding:0;cursor:pointer;font:inherit;font-size:15px;perspective:700px}.flip .in{display:block;position:relative;height:100%;transition:transform .55s;transform-style:preserve-3d}.flip.on .in{transform:rotateY(180deg)}
+.fa,.ba{position:absolute;inset:0;display:grid;place-items:center;padding:10px;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden}.fa{background:var(--acc);color:#fff}.ba{background:#ffe38a;color:var(--ink);transform:rotateY(180deg);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips input{position:absolute;opacity:0}.chips label{cursor:pointer;position:relative}.chips label>span{display:block;padding:8px 14px;border:2px solid var(--line);border-radius:20px;background:#fff;font-size:15px}.chips input:checked+span{border-color:var(--acc);background:#e6f1fa;font-weight:600}.chips i{font-style:normal}
+.qq{font-size:20px;margin:18px 0}.quit{margin-left:auto}.opt:disabled{cursor:default;color:var(--ink)}#ta{width:200px}a.b{text-decoration:none;display:inline-block;font-size:15px;border-radius:8px;padding:9px 16px;background:var(--teal);color:#fff}a.send{background:#157a43}
+.opt.no{animation:shake .4s}.pop,.new{animation:pop .4s}.step .code{animation:pop .5s}
+.ring{--p:0;width:150px;height:150px;border-radius:50%;margin:14px auto;display:grid;place-content:center;text-align:center;background:radial-gradient(#fff 60%,transparent 61%),conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);animation:pop .6s}.ring b{font-size:32px;line-height:1}
+.g{--c:#2e8b57}.a{--c:#f4a259}.r{--c:#c0392b}.z{--c:#dde2ea}
+.mrow{display:grid;grid-template-columns:minmax(120px,240px) 1fr 52px;gap:10px;align-items:center;margin:8px 0;font-size:15px}.mbar{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.mbar div{height:100%;width:var(--w);background:var(--c);animation:grow .8s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-size:14px}.stats div{background:#eef6fc;border-radius:12px;padding:12px 4px}.stats b{display:block;font-size:28px;color:var(--acc)}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;height:170px}.days div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;min-width:0}.days i{display:block;width:100%;max-width:30px;height:calc(var(--h)*.75);background:var(--c);border-radius:5px 5px 0 0;transform-origin:bottom;animation:rise .7s}.days small{font-size:11px;color:var(--mute)}
+@keyframes pop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.04)}100%{transform:none;opacity:1}}@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}@keyframes bob{50%{transform:translateY(-7px)}}@keyframes dash{to{stroke-dashoffset:-12}}@keyframes grow{from{width:0}}@keyframes rise{from{transform:scaleY(0)}}
+.step .lb{flex:none;width:118px;font-weight:700;color:var(--acc);font-size:14px;padding-top:2px}
+.set{margin:10px 0;border:1px solid #cfe0ee;border-radius:10px;overflow:hidden;background:#fff}.set>div{display:grid;grid-template-columns:112px 1fr;gap:10px;padding:9px 12px;align-items:center;border-top:1px solid #e6eef5}.set>div:first-child{border-top:0}.set>div>b:first-child{color:var(--acc);font-size:14px}.set .ans{background:#e7f5ec}
+.why{margin-top:8px}.why summary{cursor:pointer;font-weight:600}.olist>div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:8px 12px;margin:6px 0;border-radius:8px;background:#fbeaea}.olist>div.ok{background:#e7f5ec}.olist>div>b{font-size:13px;color:#a8281b}.olist>.ok>b{color:#1c6b40}
+.cmp{border-top:2px solid var(--line);margin-top:16px}.ex{border:2px solid var(--line);border-radius:12px;margin:10px 0;padding:12px 14px;background:#fff}.ex summary{cursor:pointer;list-style:none;display:grid;gap:6px}.ex summary::-webkit-details-marker{display:none}.exa{background:#fffdf3;border-left:4px solid #e5b800;padding:8px 12px;line-height:2}.tapme{font-size:14px;color:var(--acc);font-weight:600}.ex[open] .tapme{display:none}
+.verdict{display:inline-block;margin:10px 0 4px;padding:4px 14px;border-radius:16px;font-weight:700;color:#fff;animation:pop .4s}.ex.best .verdict{background:#1c6b40}.ex.middle .verdict{background:#9a5a0c}.ex.worst .verdict{background:#a8281b}.ex.best[open]{border-color:#2e8b57}.ex.middle[open]{border-color:#f4a259}.ex.worst[open]{border-color:#c0392b}
+.ex ul{list-style:none;padding:0;margin:6px 0}.ex li{padding:4px 0 4px 28px;position:relative}.ex li::before{position:absolute;left:4px;font-weight:700}.ex .y::before{content:"✓";color:#1c6b40}.ex .n::before{content:"✗";color:#a8281b}
+.topics{font-size:14px;display:flex;gap:4px;align-items:center}.topics a,.topics b{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;color:#fff;text-decoration:none}.topics a{background:rgba(255,255,255,.2)}.topics b{background:#fff;color:var(--acc)}
+.orb{fill:none;stroke:#b9c9d8;stroke-dasharray:3 4}.spin{animation:spin linear infinite}.nuc{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle}.sm{font-size:12px;text-anchor:middle;fill:var(--ink)}.gl{stroke:var(--acc);stroke-width:2.5}
+.orbs{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin:10px 0}.obx{display:flex;align-items:center;gap:3px}.obx i{width:30px;height:30px;display:inline-grid;place-items:center;border:2px solid var(--acc);border-radius:5px;background:#fff;font-style:normal;letter-spacing:-1px}
+.acc{fill:var(--acc)}.accs{stroke:var(--acc);stroke-width:4;fill:none}.org{fill:#e4572e}.orgs{stroke:#e4572e;stroke-width:3;fill:none}.grs{stroke:#5d6678;stroke-width:4;fill:none}.tx{font-size:16px;font-weight:700;text-anchor:middle;fill:var(--ink)}.txw{font-size:15px;font-weight:700;text-anchor:middle;fill:#fff}.draw{stroke-dasharray:200;animation:draw 1s both}.slide{transition:transform .8s}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes draw{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
+@media (max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);margin:12px auto;padding:0 10px;gap:12px}.card{padding:16px}
+nav{display:flex;overflow-x:auto;gap:4px;padding:6px;max-height:none}nav h4,nav button small{display:none}nav button{width:auto;flex:none}.tabs{padding:6px 4px;gap:2px}.tabs button{padding:8px 10px;font-size:15px}.tabs small{display:none}.stats{grid-template-columns:repeat(2,1fr)}.mrow{grid-template-columns:1fr 50px}.mrow span{grid-column:1/-1}.step{flex-wrap:wrap}.step .lb{width:100%;padding:0}.set>div,.olist>div{grid-template-columns:1fr;gap:2px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.topics{flex-wrap:wrap}.viz svg .sm,.pl{font-size:16px}.pl{fill:#1d2433}.mgx{stroke:#5d6678;stroke-width:1.6;fill:none}.gl{stroke:var(--acc);stroke-width:3;fill:none}.gl2{stroke:#e4572e;stroke-width:2.5;fill:none}.dsh{stroke:#8a94a6;stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.mx{font-size:1.06em}.mx.nb{white-space:nowrap}.mx .fr{font-size:.95em}.mx sup,.mx sub{font-size:.76em;line-height:1}.mx sup{vertical-align:.5em}.mx sup .fr{font-size:.92em;vertical-align:middle}.rt{display:inline-block;line-height:1.08;margin-left:-1px;padding:1px 1px 0;border-top-width:1.4px}
+.wy{display:block;color:var(--mute);font-size:14.5px;margin-top:4px}.warm{background:#eef7f0;border-radius:14px;padding:6px 14px 12px;margin:14px 0}.fade{margin:8px 0}
+svg.plot{display:block;width:100%;max-width:430px;height:auto;margin:10px 0;background:#fff;border:1px solid var(--line);border-radius:8px}
+.step .txt{min-width:0}.exa{line-height:1.9}.legend{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:start;font-size:15px}
+.card p{overflow-wrap:anywhere}.mx{overflow-wrap:normal}
+td,th{padding:7px 6px}td .mx{font-size:.96em}
+.mx{text-transform:none}
+.trick .mx,.trick .mx span{font-size:inherit;font-weight:inherit;letter-spacing:0;color:inherit;text-transform:none}.trick .fr>span{font-size:.82em}
+.step:not(.tip){position:relative}.step:not(.tip) .code{position:absolute;top:8px;right:10px;margin:0}.step:not(.tip) .lb{padding-right:84px}.step:not(.tip) .txt{flex:1 1 100%;min-width:0}.rw{white-space:nowrap}
+.exa .mx{font-size:1em}
+</style>
+<script>(()=>{const wa=u=>String(u).startsWith("https://wa.me/")&&!navigator.onLine,go=u=>{const x=new URL(u),t=x.searchParams.get("text")||"";try{navigator.clipboard.writeText(t).catch(()=>{});}catch(e){}location.href="whatsapp://send?phone="+x.pathname.slice(1)+"&text="+encodeURIComponent(t);},o=window.open.bind(window);
+window.open=(u,...a)=>wa(u)?(go(u),null):o(u,...a);
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a");if(a&&wa(a.href)){e.preventDefault();go(a.href);}});})();</script></head>
+<body>
+<header>
+  <div class="brand">The Classes<small>WMA11 Pure Mathematics 1 &middot; Topic 9 Walkthrough</small></div>
+  <div class="sp"></div>
+  <div class="ctrl">
+    <label><input type="checkbox" id="voiceOn" checked> Voice</label>
+    <select id="rate" title="Speaking speed"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Fast</option></select>
+    <button class="b" id="stopBtn" style="padding:4px 10px">Stop voice</button>
+  </div>
+</header>
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<script>
+"use strict";
+const T=(t,m)=>({t,m:m?"1 mark":""});
+const M=t=>T(t,1);
+const TIP=tip=>({tip});
+const SVG=svg=>({svg});
+const CK=(k,q,o)=>({c:{k,q,o}});
+/* Helpers shared by every topic file. */
+const G=(n,page,group,session,marks,about,hints,steps)=>({n,page,group,topic:session,marks,src:session,hints,steps,
+ q:'<div class="src"><div><span class="lab">'+n+' · '+session+' · '+marks+' mark'+(marks>1?"s":"")+'</span></div><div class="open">Open your <b>Study Guide</b> at <b>page '+page+'</b>, question <b>'+n+'</b>.</div></div><p>'+about+'</p>'});
+const GM=(n,page,group,session,about,hint,opts,ans,fb,method)=>G(n,page,group,session,1,about,[hint],
+ [CK(group,"Which option is correct?",opts.map((o,i)=>["<b>"+"ABCD"[i]+"</b>&nbsp; "+o,"ABCD"[i]===ans?1:0,fb[i]])),...method,{cmp:{opts,ans,fb}}]);
+const FS=(l,t,m)=>({l,t,m:m?"1 mark":""});
+/* sample answers: [verdict, marks, out of, what the student wrote, [[1 or 0, why]...]] marked from the official scheme */
+const CMP=(...cards)=>({cmp:{cards}});
+/* a June 2025 question already written in wch11_paper.js (JUN), re-used under its study-guide number */
+const JQ=(n,page,group,jn,extra=[],about)=>{const j=JUN.find(q=>q.n===jn),c=j.steps[0].c,one=j.marks===1&&c&&c.o.length===4;
+ return G(n,page,group,"June 2025 · Q"+jn.replace(/\(.*/,""),j.marks,about||j.about,j.hints,[...j.steps,...(one?[{cmp:{list:c.o}}]:[]),...extra]);};
+
+/* concept notes sit above the questions of their group; open on the first one */
+const CONCEPT=i=>{const g=PAPER[i].group,first=i===0||PAPER[i-1].group!==g,ns=PAPER.filter(q=>q.group===g).map(q=>q.n);
+ return '<details class="card concept"'+(first&&S.q[i].phase==="attempt"?" open":"")+'><summary>Concept notes: '+g+' <span class="note">(for '+ns.join(", ")+')</span></summary>'+WARMUP(g)+playTop(g)+CONCEPTS[g]+(SETOUT[g]?'<h3>How to set it out</h3>'+SETOUT[g]:'')+YOURTURN(g)+playEnd(g)+'</details>';};
+
+/* ---------- visuals ---------- */
+const btnRow=(names,on)=>'<div class="vbtns">'+names.map((n,i)=>`<button class="b" data-v="${i}" aria-pressed="${i===on}">${n}</button>`).join("")+'</div>';
+const onRow=(el,fn)=>{const bs=[...el.querySelectorAll(".vbtns .b")];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute("aria-pressed",x===b));fn(+b.dataset.v);});};
+/* tap buttons, show a picture and a line of text: items = [button, svg inner html, text] */
+const showViz=(el,title,items,box="0 0 400 200",start=0)=>{el.innerHTML=`<p class="vt">${title}</p>${btnRow(items.map(x=>x[0]),start)}<svg viewBox="${box}" role="img"></svg><p class="vout" aria-live="polite"></p>`;
+ const go=i=>{el.querySelector("svg").innerHTML=items[i][1];el.querySelector(".vout").innerHTML=items[i][2];};onRow(el,go);go(start);};
+/* molecule sketch: item = [name, shape, angle, centre, outer, [[degrees, b|l]...], pairs in words] */
+function shapeViz(el,title,m,start){
+  el.innerHTML=`<p class="vt">${title}</p>${btnRow(m.map(x=>x[0]),start)}<svg viewBox="-110 -105 220 210" aria-label="Molecule sketch">${Array.from({length:6},()=>'<g class="arm"><line x1="22" y1="0" x2="62" y2="0"/><g class="end"><circle cx="78" cy="0" r="17"/><text class="al"></text></g><g class="lp"><ellipse cx="46" cy="0" rx="22" ry="15"/><circle cx="46" cy="-5" r="3.5"/><circle cx="46" cy="5" r="3.5"/></g></g>').join("")}<circle r="24" class="cen"/><text class="ct" y="6"></text></svg><p class="vout" aria-live="polite"></p><p class="note">Flat sketch: most real molecules are 3D.</p>`;
+  const arms=[...el.querySelectorAll(".arm")];
+  const go=i=>{const x=m[i];el.querySelector(".ct").textContent=x[3];arms.forEach((a,k)=>{const [d,t]=x[5][k]||[90,"x"];a.style.transform=`rotate(${d}deg)`;a.dataset.t=t;const l=a.querySelector(".al");l.textContent=x[4];l.style.transform=`translate(78px,0) rotate(${-d}deg)`;});
+    el.querySelector(".vout").innerHTML=`<b>${x[0]}</b>: ${x[6]} → ${x[1]}, <b class="win">${x[2]}</b>`;};
+  onRow(el,go);go(start);
+}
+/* step player: steps = [label, html] */
+function stepViz(el,title,steps,draw){let k=0;
+  el.innerHTML=`<p class="vt">${title}</p><div class="rhyme">${steps.map(s=>`<span>${s[0]}</span>`).join("")}</div><div class="stage"></div><p class="vout" aria-live="polite"></p><button class="b pri">Next step</button>`;
+  const go=()=>{el.querySelectorAll(".rhyme span").forEach((s,i)=>s.className=i===k?"on":"");el.querySelector(".stage").innerHTML=draw(k);el.querySelector(".vout").innerHTML=steps[k][1];el.querySelector("button").textContent=k===steps.length-1?"Play again":"Next step";};
+  el.querySelector("button").onclick=()=>{k=(k+1)%steps.length;go();};go();}
+
+/* ---------- quiz question generators ----------
+   num(question, answer, unit, [[wrong value, why]...], working)   txt(question, answer, [[wrong, why]...], working) */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const mix=a=>a.slice().sort(()=>Math.random()-.5);
+const fmt=x=>{if(x===0)return "0";const a=Math.abs(x);if(a>=.01&&a<1000)return String(x.toPrecision(3));let e=Math.floor(Math.log10(a)),m=(x/10**e).toPrecision(3);if(+m>=10){e++;m=(x/10**e).toPrecision(3);}return `${m} × 10<sup>${String(e).replace("-","−")}</sup>`;};
+const num=(q,a,unit,w,sol)=>({q,num:a,unit,a:fmt(a)+unit,w:w.map(([v,y])=>[fmt(v)+unit,y]),vals:[a,...w.map(x=>x[0])],sol});
+const txt=(q,a,w,sol)=>({q,a,w,sol});
+/* fixed-wording bank: rows of [question, answer, [wrong or [wrong, why]...], reason] */
+const BANK=rows=>()=>{const [q,a,w,s]=pick(rows);return txt(q,a,mix(w).slice(0,3).map(x=>Array.isArray(x)?x:[x,""]),s);};
+const L=6.02e23;
+const sb=n=>n===1?"":`<sub>${n}</sub>`;
+const alkane=n=>`C${sb(n)}H${sb(2*n+2)}`,alkene=n=>`C${sb(n)}H${sb(2*n)}`;
+/* random number from a to b in steps */
+const rnd=(a,b,st=1)=>+(a+st*Math.floor(Math.random()*(Math.round((b-a)/st)+1))).toFixed(6);
+
+/* small sketch graph for options: path data in a 110 x 70 box, time axis at height z */
+const GR=(d,z=60)=>`<svg class="mg" viewBox="0 0 110 70" aria-hidden="true"><path d="M10 4V66M10 ${z}H106" class="mgx"/><path d="${d}" class="mgl"/></svg>`;
+
+/* graph axes: returns scales, the axes and a curve maker. box = [left, top, right, bottom] */
+const AXES=({x,y,xl="",yl="",box=[44,18,390,180],xt=[],yt=[]})=>{const [l,t,r,b]=box,X=v=>+(l+(v-x[0])/(x[1]-x[0])*(r-l)).toFixed(1),Y=v=>+(b-(v-y[0])/(y[1]-y[0])*(b-t)).toFixed(1),z=Y(Math.max(y[0],Math.min(y[1],0)));
+ return {X,Y,z,base:`<path d="M${l} ${t-6}V${b}M${l} ${z}H${r+6}" class="mgx"/>${xt.map(v=>`<path d="M${X(v)} ${z}v5" class="mgx"/><text x="${X(v)}" y="${z+17}" class="sm">${v}</text>`).join("")}${yt.map(v=>`<path d="M${l} ${Y(v)}h-5" class="mgx"/><text x="${l-8}" y="${Y(v)+4}" class="sm" style="text-anchor:end">${String(v).replace("-","−")}</text>`).join("")}<text x="${l+6}" y="${t-6}" class="sm" style="text-anchor:start">${yl}</text><text x="${r}" y="${z-7}" class="sm" style="text-anchor:end">${xl}</text>`,
+  curve:(f,a,e,cls="gl",n=60)=>{let d="";for(let i=0;i<=n;i++){const v=a+(e-a)*i/n;d+=(i?"L":"M")+X(v)+" "+Y(f(v));}return `<path d="${d}" class="${cls}" fill="none"/>`;},
+  area:(f,a,e,fill,n=40)=>{let d=`M${X(a)} ${Y(0)}`;for(let i=0;i<=n;i++){const v=a+(e-a)*i/n;d+=`L${X(v)} ${Y(f(v))}`;}return `<path d="${d}L${X(e)} ${Y(0)}Z" fill="${fill}" opacity=".55"/>`;}};};
+const ARW=(x1,y1,x2,y2,c="#e4572e",w=4)=>{const L_=Math.hypot(x2-x1,y2-y1);if(L_<3)return "";const u=(x2-x1)/L_,v=(y2-y1)/L_,h=Math.min(12,L_*.6);
+ return `<path d="M${x1} ${y1}L${x2-u*h*.7} ${y2-v*h*.7}" stroke="${c}" stroke-width="${w}" fill="none"/><path d="M${x2} ${y2}L${x2-u*h-v*h*.55} ${y2-v*h+u*h*.55}L${x2-u*h+v*h*.55} ${y2-v*h-u*h*.55}Z" fill="${c}"/>`;};
+const TX=(x,y,t,a="middle",c="")=>`<text x="${x}" y="${y}" class="sm" style="text-anchor:${a}${c?";font-weight:700;fill:"+c:""}">${t}</text>`;
+
+/* sliders + moving picture. ctl = [label, min, max, step, start, unit]; draw(values, p from 0 to 1) gives svg; say(values) gives the line below */
+function simViz(el,title,ctl,draw,tell,box="0 0 400 220",ms=2600){
+  el.innerHTML=`<p class="vt">${title}</p>${ctl.map(([n,a,b,s,v,u],i)=>`<label>${n}: <b data-o="${i}"></b><input type="range" data-i="${i}" min="${a}" max="${b}" step="${s}" value="${v}" aria-label="${n}"></label>`).join("")}<svg viewBox="${box}" role="img" aria-label="${title}"></svg><p class="vout" aria-live="polite"></p><button class="b pri" type="button">Play</button>`;
+  const inp=[...el.querySelectorAll("input")],vals=()=>inp.map(i=>+i.value);let run=0;
+  const show=p=>{el.querySelector("svg").innerHTML=draw(vals(),p);};
+  const text=()=>{const v=vals();el.querySelectorAll("[data-o]").forEach((o,i)=>o.innerHTML=String(v[i]).replace("-","−")+(ctl[i][5]||""));el.querySelector(".vout").innerHTML=tell(v);};
+  const play=()=>{const me=++run;let t0=null;if(CALM)return show(1);const f=t=>{if(me!==run||!el.isConnected)return;if(t0===null)t0=t;const p=Math.min(1,(t-t0)/ms);show(p);if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);};
+  inp.forEach(i=>i.oninput=()=>{run++;show(1);text();});el.querySelector("button").onclick=play;show(1);text();play();
+}
+
+/* Page, marks and mark-scheme page are read from the headers of WMA11_Unit1_Study_Guide_and_Solved_Past_Papers.pdf.
+   name:[topic, page, marks, null, context, mark-scheme page, official mark codes by part] */
+const IDX={
+"Jun 2025 Q1":[1, 6, 5, null, "Powers with p and q", 9, "B1|M1 A1|M1 A1"],
+"Jan 2025 Q4":[1, 6, 9, null, "Index laws and a substitution", 10, "B1|B1 M1 A1|M1 A1*|B1 M1 A1"],
+"Oct 2024 Q2":[1, 7, 7, null, "Index fraction and a surd equation", 11, "B1 B1 B1|B1 M1 M1 A1cso"],
+"Jun 2024 Q2":[1, 7, 6, null, "Powers of 2 and a surd equation", 12, "B1|M1 A1|M1 M1 A1"],
+"Jan 2024 Q4":[1, 7, 6, null, "Substitution p = 2 to the x", 13, "B1 M1 A1*|M1 M1 A1"],
+"Oct 2023 Q3":[1, 8, 6, null, "Rationalise, then solve", 14, "M1 dM1 A1|M1 A1 A1ft"],
+"Oct 2023 Q2":[1, 8, 4, null, "Powers with a and b", 16, "B1|B1|M1 A1"],
+"Jun 2023 Q6":[1, 9, 7, null, "Expand, rationalise, prove", 17, "M1 A1|M1 A1|M1 dM1 A1"],
+"Oct 2025 Q5":[2, 22, 10, null, "Square, line through the minimum, region", 26, "B1 M1 A1|M1 M1 A1 ddM1 A1|B1ft B1ft"],
+"Oct 2025 Q4":[2, 23, 7, null, "Index equation and a hidden quadratic", 28, "M1 dM1 A1|M1 A1 dM1 A1"],
+"Jun 2025 Q10":[2, 23, 7, null, "Hidden quadratic with k", 29, "M1 A1 A1|M1 A1 dM1 A1"],
+"Jan 2024 Q7":[2, 23, 9, null, "Sketch, then no meeting points", 30, "M1 A1 B1 B1|M1 A1 dM1 ddM1 A1"],
+"Oct 2023 Q6":[2, 24, 6, null, "Two distinct roots with p", 31, "M1 dM1 A1*|M1 M1 A1"],
+"Jun 2023 Q3":[2, 24, 6, null, "Complete the square and sketch", 32, "B1 M1 A1|B1 B1 B1ft"],
+"Jan 2023 Q4":[2, 24, 4, null, "No real roots with k", 33, "M1 dM1 A1 A1"],
+"Oct 2022 Q9":[2, 25, 14, null, "Square, normal and region", 33, "B1 M1 A1|B1ft B1ft|B1 M1 A1 A1 dM1 A1|B1ft B1ft B1"],
+"Jan 2025 Q9":[3, 38, 13, null, "Quadratic, cosine curve and region", 43, "B1 M1 A1|B1ft B1ft|B1 B1 B1|M1 dM1 A1 B1ft B1"],
+"Jan 2025 Q7":[3, 39, 8, null, "Sketch, then two meeting points", 44, "B1 B1 B1|M1 dM1 A1 M1 A1"],
+"Oct 2024 Q6":[3, 39, 9, null, "Sketch, then at least one meeting point", 46, "M1 A1 B1|M1 A1 dM1 A1* M1 A1"],
+"Jun 2024 Q8":[3, 40, 7, null, "Cubic and four meeting points", 47, "B1 B1 B1|B1*|B1 M1 A1"],
+"Jun 2024 Q6":[3, 40, 7, null, "Line meets curve, then region", 48, "M1 dM1 dM1 A1|M1 A1 A1"],
+"Jun 2024 Q4":[3, 41, 6, null, "Two curves that touch once", 49, "M1 M1 A1*|B1 M1 A1"],
+"Oct 2023 Q11":[3, 41, 10, null, "Square, line and region", 50, "B1 M1 A1|B1ft|M1 dM1 A1|B1ft B1ft B1cso"],
+"Oct 2023 Q8":[3, 42, 7, null, "Two curves and a distance", 51, "M1 A1*|M1 B1 M1 dM1 A1"],
+"Oct 2025 Q9":[4, 55, 6, null, "Read a sine graph and move a point", 61, "M1 A1|B1 B1|B1 B1"],
+"Oct 2025 Q6":[4, 56, 9, null, "Reciprocal sketch and meeting a line", 62, "M1 A1 B1 B1|M1 A1 dM1 ddM1 A1"],
+"Jun 2025 Q9":[4, 56, 10, null, "Describe transformations, exact point", 63, "M1 A1 M1 A1|M1 dM1 A1* M1 A1 B1"],
+"Jun 2025 Q4":[4, 57, 6, null, "Cosine graph and counting solutions", 65, "B1|B1 B1|B1 B1 B1"],
+"Jun 2024 Q3":[4, 58, 6, null, "Sketch a moved and a flipped curve", 65, "B1 B1 B1|B1 B1 B1"],
+"Jan 2024 Q9":[4, 58, 10, null, "Quadratic meets cubic", 68, "B1 B1|M1 dM1 A1|M1 dM1 ddM1 A1 A1"],
+"Oct 2023 Q4":[4, 59, 7, null, "Cubic and reciprocal sketch", 70, "B1|M1 A1|B1 B1 B1|B1"],
+"Jun 2023 Q9":[4, 60, 9, null, "Two trigonometric graphs", 71, "M1 A1|B1 B1 B1|M1 A1|B1 B1"],
+"Oct 2025 Q10":[5, 75, 10, null, "Normal to a curve, parallel tangent", 80, "M1 A1 dM1 A1 ddM1 A1|M1 A1 dM1 A1"],
+"Jun 2025 Q5":[5, 76, 7, null, "Perpendicular and shortest distance", 81, "M1 A1|M1 A1 A1|M1 A1cso"],
+"Jan 2025 Q3":[5, 76, 5, null, "Population model", 82, "M1 A1 A1|M1 A1"],
+"Jan 2025 Q2":[5, 77, 5, null, "Gradient with roots", 83, "M1 A1|B1ft M1 A1"],
+"Oct 2024 Q1":[5, 77, 6, null, "Perpendicular bisector", 84, "M1 dM1 A1|B1ft M1 A1"],
+"Jan 2024 Q5":[5, 77, 10, null, "Perpendicular lines and a triangle", 84, "M1 dM1 A1|B1ft M1 A1 A1|M1 dM1 A1"],
+"Jun 2023 Q10":[5, 78, 10, null, "Two lines and a curve with b", 86, "B1|M1 A1 A1|M1 A1|M1 A1*|M1 A1"],
+"Oct 2022 Q3":[5, 79, 5, null, "Share price model", 87, "M1 A1 A1|M1 A1"],
+"Oct 2025 Q3":[6, 91, 5, null, "Sides in a ratio", 96, "M1 A1|B1ft M1 A1"],
+"Jan 2025 Q8":[6, 91, 13, null, "Badge: triangle and sector", 97, "M1 A1 A1|M1 A1|M1 M1 A1*|M1 A1 B1 dM1 A1"],
+"Jun 2024 Q11":[6, 92, 6, null, "Sine graph moved three ways", 99, "B1 B1|B1 B1|B1 B1"],
+"Jun 2024 Q9":[6, 93, 9, null, "Triangle on a grid", 100, "M1 M1 A1|M1 M1 A1 A1|M1 A1"],
+"Jan 2024 Q6":[6, 93, 6, null, "Cosine graph, moved and flipped", 102, "B1 B1|B1 B1 B1 B1"],
+"Jan 2024 Q2":[6, 94, 5, null, "Obtuse-angled triangle", 103, "M1 A1|M1 dM1 A1cso"],
+"Oct 2023 Q10":[6, 94, 6, null, "Wide cosine graph", 104, "B1 B1|B1 B1|M1 A1"],
+"Oct 2023 Q5":[6, 95, 7, null, "Roof frame", 105, "M1 A1*|B1 M1 A1 dM1 A1"],
+"Oct 2025 Q7":[7, 109, 9, null, "Swimming pool", 116, "M1 A1 A1*|M1 dM1 A1|M1 dM1 A1"],
+"Jun 2025 Q6":[7, 110, 9, null, "Helicopter landing pad", 117, "M1 dM1 A1*|M1 dM1 A1|M1 dM1 A1"],
+"Oct 2024 Q7":[7, 110, 8, null, "Cosine graph in radians", 118, "B1 B1 B1|B1 M1 A1|M1 A1"],
+"Oct 2024 Q5":[7, 112, 9, null, "Plot of land", 119, "M1 A1|M1 M1 A1*|M1 A1 M1 A1cso"],
+"Jun 2024 Q5":[7, 112, 7, null, "Garden: sector and two triangles", 121, "M1 A1|M1 A1|M1 M1 A1"],
+"Jan 2024 Q8":[7, 113, 9, null, "Platform: two sectors", 122, "M1 A1 A1*|M1 M1 A1|M1 M1 A1"],
+"Oct 2023 Q9":[7, 114, 7, null, "Ball-throwing target", 123, "B1*|B1 M1 A1*|B1 M1 A1"],
+"Jun 2023 Q5":[7, 115, 10, null, "Garden: sector and trapezium", 125, "M1 A1*|M1 M1 ddM1 A1|M1 M1 ddM1 A1"],
+"Oct 2025 Q8":[8, 130, 8, null, "Exact constant, normal and f(x)", 134, "M1 A1|M1 A1|M1 A1ft dM1 A1"],
+"Oct 2025 Q1":[8, 130, 6, null, "Tangent to a curve", 135, "M1 A1 A1|M1 dM1 A1"],
+"Jun 2025 Q8":[8, 130, 11, null, "Tangent, second derivative, f(x)", 136, "M1 A1* M1 A1|M1 A1ft A1|M1 A1ft dM1 A1"],
+"Jun 2025 Q2":[8, 131, 5, null, "Gradient and powers of 2", 137, "M1 A1|M1 A1 A1"],
+"Jan 2025 Q6":[8, 131, 10, null, "Two constants, then f(x)", 138, "M1 A1*|M1 A1 M1 dM1 A1ft M1 A1|B1"],
+"Jan 2025 Q5":[8, 132, 8, null, "Tangent and hidden quadratic", 139, "M1 A1|M1 A1*|M1 M1 dM1 A1"],
+"Oct 2024 Q9":[8, 132, 10, null, "Cubic with parallel tangents", 140, "B1|M1 M1 A1cso|M1 dM1 ddM1 A1cso|B1 B1"],
+"Oct 2024 Q8":[8, 133, 7, null, "Normal, then f(x)", 141, "B1 M1 A1*|M1 A1 dM1 A1"],
+"Oct 2025 Q2":[9, 145, 5, null, "Squared bracket", 148, "M1 A1 M1 A1ft A1"],
+"Jun 2025 Q7":[9, 145, 10, null, "Cubic from its roots, meeting points", 149, "M1 dM1 A1|M1 A1|B1ft M1 dM1 A1 A1"],
+"Jun 2025 Q3":[9, 146, 5, null, "Split over a root", 150, "M1 dM1 A1 A1 A1"],
+"Jan 2025 Q1":[9, 146, 4, null, "Roots and negative powers", 151, "M1 A1 A1 A1"],
+"Oct 2024 Q4":[9, 146, 10, null, "Quadratic and cubic from their roots", 151, "M1 dM1 A1|M1 dM1 A1|B1ft M1 A1 A1"],
+"Jun 2024 Q1":[9, 147, 3, null, "A negative power", 152, "M1 A1 A1"],
+"Jan 2024 Q10":[9, 147, 8, null, "Second derivative, then f(x)", 153, "M1 A1 dM1 A1|M1 A1ft dM1 A1"],
+"Jan 2024 Q1":[9, 148, 5, null, "Three brackets", 153, "M1 A1 M1 A1ft A1"],
+};
+/* Helpers shared by every WMA11 topic file. Page, marks, mark-scheme page and mark codes come from wma11_index.js.
+   Maths is written between dollar signs: $@f{3}{2}x^{-1} + @r{5}$. @f fraction, @r root, @c cube root, @t plain words,
+   ^ power, _ subscript, * times, <= >= != => -> +- pi theta deg int. */
+const WORDS={sin:"sin",cos:"cos",tan:"tan",pi:"π",theta:"θ",deg:"°",int:"∫",alpha:"α",beta:"β"},SIGNS={"=>":" ⇒ ","->":" → ","<=":"≤",">=":"≥","!=":"≠","+-":"±","-":"−","*":"×","<":"&lt;",">":"&gt;","'":"′"};
+const GRP=(s,i)=>{if(s[i]!=="{")return [s[i],i+1];let d=0,j=i;do{if(s[j]==="{")d++;if(s[j]==="}")d--;j++;}while(d&&j<s.length);if(d)throw new Error("open bracket in "+s);return [s.slice(i+1,j-1),j];};
+/* small = inside a power: no gaps round the signs there */
+function MXH(s,small){let o="",i=0,a,b,m;
+ while(i<s.length){const r=s.slice(i);
+  if(s[i]==="@"){const k=s[i+1];[a,i]=GRP(s,i+2);
+   if(k==="f"){[b,i]=GRP(s,i);o+=`<span class="fr"><span>${MXH(a,small)}</span><span>${MXH(b,small)}</span></span>`;}
+   else if(k==="r"||k==="c")o+=`<span class="rw">${k==="r"?"&radic;":"∛"}<span class="rt">${MXH(a,small)}</span></span>`;
+   else if(k==="t")o+=a;else throw new Error("unknown @"+k+" in "+s);}
+  else if(s[i]==="^"||s[i]==="_"){const t=s[i]==="^"?"sup":"sub";[a,i]=GRP(s,i+1);o+=`<${t}>${MXH(a,1)}</${t}>`;}
+  else if(m=/^(sin|cos|tan|pi|theta|deg|int|alpha|beta)/.exec(r)){o+=WORDS[m[0]];i+=m[0].length;}
+  else if(m=/^(=>|->|<=|>=|!=|\+-|[-*<>=+'])/.exec(r)){const c=SIGNS[m[0]]||m[0],two=!small&&m[0]!=="'"&&(!/^([-+]|\+-)$/.test(m[0])||/[^\s(=<>*+\-,\[]\s*$/.test(s.slice(0,i)));o+=two?" "+c.trim()+" ":c;i+=m[0].length;}
+  else if(m=/^[A-Za-z]+/.exec(r)){const w=m[0].replace(/(sin|cos|tan|pi|theta|deg).*/,"");o+=`<i>${w}</i>`;i+=w.length;}
+  else o+=s[i++];}
+ return o;}
+/* long lines break before an equals sign, not in the middle of a sum */
+const CUTEQ=s=>{const o=[""];let d=0;for(let i=0;i<s.length;i++){if(s[i]==="{")d++;if(s[i]==="}")d--;if(!d&&s[i]==="="&&!/[<>!]/.test(s[i-1]||"")&&o[o.length-1].trim())o.push("");o[o.length-1]+=s[i];}if(o.length>1&&o[0].trim().length<8)o.splice(0,2,o[0]+o[1]);return o;};
+/* about how many letters wide a formula is: a fraction is as wide as its longer part */
+const WIDTH=t=>{let p;do{p=t;t=t.replace(/@f\{([^{}]*)\}\{([^{}]*)\}/g,(m,a,b)=>a.length>b.length?a:b).replace(/@r\{([^{}]*)\}/g,"##$1");}while(p!==t);return t.replace(/@[a-z]|[{}^_]/g,"").length;};
+const MX=t=>{if((t.match(/\$/g)||[]).length%2)throw new Error("odd number of $ in: "+t);return t.replace(/\$([^$]+)\$/g,(m,s)=>{const n=WIDTH;return (n(s)<19?[s]:CUTEQ(s)).map(c=>`<span class="mx${n(c)<24?" nb":""}">${MXH(c)}</span>`).join(" ");});};
+const DEEP=o=>{if(typeof o==="string")return MX(o);if(o&&typeof o==="object")for(const k of Object.keys(o))o[k]=DEEP(o[k]);return o;};
+
+/* works out a formula written in the same notation. v = value of each letter */
+function EVAL(s,v={}){let i=0;const sp=()=>{while(s[i]===" ")i++;},grp=()=>{const [a,j]=GRP(s,i);i=j;return EVAL(a,v);},peek=()=>(sp(),s[i]);
+ const base=()=>{const c=peek();let m;
+  if(c==="@"){const k=s[i+1];i+=2;const a=grp();if(k==="f")return a/grp();if(k==="r")return Math.sqrt(a);if(k==="c")return Math.cbrt(a);throw new Error("@"+k);}
+  if(c==="("||c==="["){i++;const a=expr();if(!")]".includes(peek()))throw new Error("bracket in "+s);i++;return a;}
+  if(m=/^\d+(\.\d+)?/.exec(s.slice(i))){i+=m[0].length;return +m[0];}
+  if(m=/^(sin|cos|tan)/.exec(s.slice(i))){i+=3;let p=1;if(s[i]==="^"){i++;p=grp();}let a=fac();while(/[A-Za-z(@]/.test(peek()||"")&&!/^(sin|cos|tan|deg)/.test(s.slice(i)))a*=fac();if(s.startsWith("deg",i)){i+=3;a*=Math.PI/180;}return Math[m[0]](a)**p;}
+  if(s.startsWith("pi",i)){i+=2;return Math.PI;}if(s.startsWith("theta",i)){i+=5;return v.theta;}
+  if(/[A-Za-z]/.test(c||"")){i++;if(v[c]===undefined)throw new Error("no value for "+c+" in "+s);return v[c];}
+  throw new Error("cannot read "+JSON.stringify(s.slice(i))+" in "+s);};
+ const fac=()=>{const b=base();if(peek()==="^"){i++;const e=grp();return Math.pow(b,e);}if(s.startsWith("deg",i)){i+=3;return b*Math.PI/180;}return b;};
+ const term=()=>{let a=fac();for(;;){const c=peek();if(c==="*"){i++;a*=fac();}else if(c==="/"){i++;a/=fac();}else if(c&&/[A-Za-z0-9(@\[]/.test(c))a*=fac();else return a;}};
+ const expr=()=>{let g=1,a=0,first=1;for(;;){const c=peek();if(c==="+"||c==="-"){g=c==="-"?-1:1;i++;}else if(!first)return a;a+=g*term();g=1;first=0;}};
+ const r=expr();sp();if(i<s.length)throw new Error("left over "+s.slice(i)+" in "+s);return r;}
+const LETTERS=(t=1)=>Object.fromEntries([..."abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((c,i)=>[c,1.3+((i*7+t*5)%23)/11]).concat([["theta",.4+t/7]]));
+
+/* numbers in exact form */
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1;};
+const FQ=(n,d)=>{if(d<0){n=-n;d=-d;}const g=gcd(n,d);n/=g;d/=g;return d===1?String(n):(n<0?"-":"")+`@f{${Math.abs(n)}}{${d}}`;};
+const nf=x=>{if(Math.abs(x-Math.round(x))<1e-9)return String(Math.round(x));for(let d=2;d<=128;d++)if(Math.abs(x*d-Math.round(x*d))<1e-9)return FQ(Math.round(x*d),d);return String(+x.toPrecision(3));};
+const sg=(b,t="")=>b===0?"":(b<0?" - ":" + ")+(t&&Math.abs(b)===1?"":nf(Math.abs(b)))+t;   /* + 3x, - x, + 4 */
+const co=(a,t)=>a===1?t:a===-1?"-"+t:nf(a)+t;                                             /* x, -x, 3x */
+const pw=(b,n)=>n===1?b:n===0?"1":`${b}^{${nf(n)}}`;
+const nz=(a,b)=>{let r;do r=rnd(a,b);while(!r);return r;};
+
+/* quiz questions. NUMQ: a number (can be typed). EXPQ: an expression. chk says how the self-check works the answer out again */
+const NUMQ=(q,a,w,sol,chk,o={})=>({q,num:a,unit:o.unit||"",tol:o.tol||1e-6,a:`$${o.show||nf(a)}$`+(o.unit||""),w:w.map(([v,y,s])=>[`$${s||nf(v)}$`+(o.unit||""),y]),vals:[a,...w.map(x=>x[0])],sol,chk});
+const EXPQ=(q,a,w,sol,chk)=>({q,a:`$${a}$`,w:w.map(([v,y])=>[`$${v}$`,y]),vals:[a,...w.map(x=>x[0])].map(e=>EVAL(e,LETTERS())),eq:1,sol,chk});
+const TXTQ=(q,a,w,sol,chk)=>({q,a,w,sol,chk});
+const MXQ=x=>({...x,q:MX(x.q),a:MX(x.a),w:x.w.map(([a,b])=>[MX(a),MX(b)]),sol:Array.isArray(x.sol)?x.sol.map(r=>r.map(MX)):MX(x.sol)});
+
+/* options in a fixed mixed order (never at run time: saved progress stores the place of each option) */
+const HASH=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h;};
+const MIXUP=(o,seed)=>o.map(x=>[HASH(seed+x[0])%9973,x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+
+/* past-paper questions */
+const BADGE={M:"method",A:"answer",B:"fact"};
+const ST=(l,line,why,code)=>({l,line,code,t:line+(why?`<small class="wy">${why}</small>`:""),m:code?code.replace("cso","")+" "+BADGE[code.replace(/^d+/,"")[0]]:""});
+const K=(q,...o)=>({k:q,o});
+const NOCALC=cost=>`<p class="trap"><b>Show full working.</b> ${cost}</p>`;
+const LONG=n=>n.replace(/^(\w+) (\d+) Q/,(m,a,y)=>({Jan:"January",Jun:"June",Oct:"October"}[a]+" "+y+" · Q"));
+/* mid and worst: [what the student wrote, "1101" = marks won, a reason for each lost mark]. The best answer is built from the steps */
+const MQ=(n,group,about,hints,steps,mid,worst)=>{
+ if(!IDX[n])throw new Error("not in the guide: "+n);
+ const [,page,marks,,ctx,sp,codes]=IDX[n],won=steps.filter(s=>s.code);
+ if(won.map(s=>s.code).join(" ")!==codes.replace(/\|/g," "))throw new Error(n+": steps give "+won.map(s=>s.code).join(" ")+" but the mark scheme has "+codes);
+ const name=s=>`<b>${s.code.replace("cso","")}</b> ${s.l.replace(/^(\([a-z]+\))+ */,"")}`;
+ const card=(v,[a,k,...why])=>{if(k.length!==marks||why.length!==k.split("0").length-1)throw new Error(n+" "+v+": "+k.length+" marks, "+why.length+" reasons");let j=0;
+  return [v,k.split("1").length-1,marks,a,[...k].map((c,i)=>c==="1"?[1,name(won[i])]:[0,`<b>${won[i].code.replace("cso","")}</b> lost. ${why[j++]}`])];};
+ let part="";const best=steps.filter(s=>s.line).map(s=>{const p=(/^(\([a-z]+\))+/.exec(s.l)||[""])[0],h=p&&p!==part?`<b>${p}</b> `:"";if(p)part=p;return h+s.line;}).join("<br>");
+ about=about.replace(/ (?=<b>\([a-z]+\))/g,"<br>");
+ const c=[card("Best",[best,"1".repeat(marks)]),card("Middle",mid),card("Worst",worst)],r=HASH(n)%3;
+ return {...G(LONG(n),page,group,ctx,marks,about,hints,[...steps.map(s=>s.k?CK(group,s.k,MIXUP(s.o,n+s.k)):s),{cmp:{cards:[...c.slice(r),...c.slice(0,r)]}}]),n,src:LONG(n),sp};};
+
+/* ---------- scaffold: warm-up before the notes, worked example, then the same type with gaps ----------
+   WARM[g] = {skill, qs:[[question, [option, 1 or 0, why]...]...]}   EG(question, rows)   FADE[g] = {q, rows:[[what, line, why] | [what, [[line, 1 or 0, why]...]]]} */
+const EG=(q,rows)=>`<p>${q}</p>`+SET(rows.map(([l,t,w])=>[l,t+(w?`<small class="wy">${w}</small>`:"")]));
+const MCS={},TRIED=id=>((S.mc||(S.mc={}))[id]||[]),MCOK=id=>TRIED(id).some(k=>MCS[id][k][1]);
+const MCH=(id,q)=>{const t=TRIED(id),k=t[t.length-1],o=MCS[id];return `<div class="cq">${q}</div>${o.map((x,i)=>`<button class="opt ${t.includes(i)?(x[1]?"ok":"no"):""}" data-k="${i}">${x[0]}</button>`).join("")}${k===undefined?"":`<div class="fb ${o[k][1]?"ok":"no"}">${o[k][1]?"&#10003; ":"&#10007; "}${o[k][2]}${o[k][1]?"":" Try again."}</div>`}`;};
+const WARMUP=g=>`<div class="warm"><h3>Start here: the skill you need first</h3>${WARM[g].skill}${WARM[g].qs.map(([q],k)=>`<div class="check mc" data-id="W|${g}|${k}">${MCH(`W|${g}|${k}`,q)}</div>`).join("")}</div>`;
+const FADEH=g=>{const f=FADE[g];let h="",open=0;f.rows.forEach(([l,t,w],k)=>{if(open)return;const id=`F|${g}|${k}`;
+  if(typeof t==="string")h+=`<div class="step"><div class="lb">${l}</div><div class="txt">${t}${w?`<small class="wy">${w}</small>`:""}</div></div>`;
+  else if(MCOK(id)){const o=MCS[id].find(x=>x[1]);h+=`<div class="step"><div class="lb">${l}</div><div class="txt">${o[0]}<small class="wy">&#10003; ${o[2]}</small></div></div>`;}
+  else{open=1;h+=`<div class="check mc" data-id="${id}">${MCH(id,`<b>${l.endsWith("?")?l:l+"."}</b> Choose the missing line.`)}</div>`;}});
+ return h+(open?"":`<p class="win"><b>Done. Now try the past-paper question on your own paper.</b></p>`);};
+const YOURTURN=g=>`<h3>Your turn: fill the gaps</h3><p>${FADE[g].q}</p><div class="fade" data-g="${g}">${FADEH(g)}</div>`;
+function SETUP(){ // turn the maths notation into html, mix the options once, register them
+ [CONCEPTS,TRICKS,FLIPS,SETOUT,WARM,FADE,PAPER].forEach(DEEP);
+ for(const g in FLIPS)FLIPS[g]=FLIPS[g].map(c=>c.map(t=>`<span>${t}</span>`));
+ for(const g in WARM){WARM[g].qs.forEach(([q,...o],k)=>MCS[`W|${g}|${k}`]=MIXUP(o,q));FADE[g].rows.forEach((r,k)=>{if(typeof r[1]!=="string")MCS[`F|${g}|${k}`]=MIXUP(r[1],FADE[g].q+k);});}
+ if(typeof document==="undefined")return;
+ document.addEventListener("click",e=>{const b=e.target.closest(".mc .opt");if(!b)return;const box=b.closest(".mc"),id=box.dataset.id,g=id.split("|")[1];if(MCOK(id))return;
+  const t=S.mc[id]||(S.mc[id]=[]),k=+b.dataset.k;if(t.includes(k))t.splice(t.indexOf(k),1);t.push(k);save();
+  if(id[0]==="W")box.innerHTML=MCH(id,WARM[g].qs[+id.split("|")[2]][0]);else box.closest(".fade").innerHTML=FADEH(g);});
+}
+
+/* ---------- pictures ---------- */
+const MN=t=>String(t).replace(/-/g,"−");
+/* x and y axes that cross at zero. marks: xt, yt = numbers to print */
+const PLANE=({x,y,w=400,h=260,xt=[],yt=[],xl="x",yl="y"})=>{const X=v=>+(14+(v-x[0])/(x[1]-x[0])*(w-28)).toFixed(1),Y=v=>+(h-14-(v-y[0])/(y[1]-y[0])*(h-28)).toFixed(1),x0=X(Math.max(x[0],Math.min(x[1],0))),y0=Y(Math.max(y[0],Math.min(y[1],0)));
+ const t=(a,b,s,an="middle",c="")=>`<text x="${a}" y="${b}" class="pl" style="text-anchor:${an}${c?";font-weight:700;fill:"+c:""}">${MN(s)}</text>`;
+ return {X,Y,t,base:`<path d="M4 ${y0}H${w-4}M${x0} ${h-4}V4" class="mgx"/>${t(w-8,y0-7,xl)}${t(x0+12,18,yl)}${xt.map(v=>`<path d="M${X(v)} ${y0-4}v8" class="mgx"/>${t(X(v),y0+18,v)}`).join("")}${yt.map(v=>`<path d="M${x0-4} ${Y(v)}h8" class="mgx"/>${t(x0-8,Y(v)+5,v,"end")}`).join("")}`,
+  curve:(f,a=x[0],b=x[1],cls="gl",n=160)=>{let d="",pen=0;for(let i=0;i<=n;i++){const u=a+(b-a)*i/n,v=f(u);if(!isFinite(v)||v<y[0]-1e-9||v>y[1]+1e-9){pen=0;continue;}d+=(pen?"L":"M")+X(u)+" "+Y(v);pen=1;}return `<path d="${d}" class="${cls}" fill="none"/>`;},
+  line:(a,b,c,d,cls="dsh")=>`<path d="M${X(a)} ${Y(b)}L${X(c)} ${Y(d)}" class="${cls}" fill="none"/>`,
+  pt:(a,b,s="",dx=8,dy=-8,c="#e4572e")=>`<circle cx="${X(a)}" cy="${Y(b)}" r="5" fill="${c}"/>${s?t(X(a)+dx,Y(b)+dy,s,dx<0?"end":dx>0?"start":"middle",c):""}`};};
+/* the same picture inside a worked answer */
+const PIC=(inner,name="Sketch",w=270,h=200)=>`<svg class="plot" viewBox="0 0 ${w} ${h}" role="img" aria-label="${name}">${inner}</svg>`;
+/* one line of maths that builds up step by step: steps = [short name, line, why] */
+const LINEVIZ=(title,steps)=>el=>stepViz(el,MX(title),steps.map(s=>[s[0],MX(s[2])]),k=>steps.slice(0,k+1).map((s,i)=>`<p class="veq${i===k?" win":""}">${MX(s[1])}</p>`).join(""));
+/* shaded region between two graphs lo and hi, from x = a to x = b */
+const AREA=(g,a,b,lo,hi,n=50)=>{const p=[];for(let i=0;i<=n;i++){const u=a+(b-a)*i/n;p.push(g.X(u)+" "+g.Y(hi(u)));}for(let i=n;i>=0;i--){const u=a+(b-a)*i/n;p.push(g.X(u)+" "+g.Y(lo(u)));}return `<path d="M${p.join("L")}Z" fill="#f5b942" opacity=".55"/>`;};
+/* axis marks with their own words: [[value, "2π"], ...] */
+const TICK=(g,L,dy=18)=>L.map(([v,s])=>`<path d="M${g.X(v)} ${g.Y(0)-4}v8" class="mgx"/>`+g.t(g.X(v),g.Y(0)+dy,s)).join("");
+/* n pi / d in page notation */
+const PF=(n,d=1)=>{const z=gcd(Math.abs(n),d)||1;n/=z;d/=z;const u=(Math.abs(n)===1?"":Math.abs(n))+"pi";return n===0?"0":(n<0?"-":"")+(d===1?u:`@f{${u}}{${d}}`);};
+/* sin and cos of degrees, and a question whose answer is rounded to dp decimal places */
+const sD=x=>Math.sin(x*Math.PI/180),cD=x=>Math.cos(x*Math.PI/180);
+const DEC=(q,a,w,sol,ind,unit="",dp=1)=>NUMQ(q,+a.toFixed(dp),w.map(([v,y])=>[+v.toFixed(dp),y,v.toFixed(dp)]),sol,{ind:()=>Math.abs(ind()-a)<1e-6},{unit,tol:.6*10**-dp,show:a.toFixed(dp)});
+/* a closed shape with words: P corners [x, y], L words [x, y, text, colour] */
+const SHAPE=(P,L,name,extra="",h=170)=>PIC(`<path d="M${P.map(p=>p.join(" ")).join("L")}Z" class="gl" fill="none"/>${extra}`+L.map(([x,y,s,c])=>`<text x="${x}" y="${y}" class="pl" style="text-anchor:middle${c?";fill:"+c:""}">${MN(s)}</text>`).join(""),name,270,h);
+/* sums of powers of x as lists of [number, power] */
+const POL=t=>t.filter(z=>z[0]).map(([c,p],i)=>(c<0?"-":i?"+":"")+(p===0?nf(Math.abs(c)):co(Math.abs(c),pw("x",p)))).join("")||"0",DIF=t=>t.map(([c,p])=>[c*p,p-1]).filter(z=>z[0]),INT=t=>t.map(([c,p])=>[c/(p+1),p+1]),AT=(t,x)=>t.reduce((s,[c,p])=>s+c*x**p,0);
+/* Topic 9 of the WMA11 Study Guide: integration (8 questions, 50 marks). */
+const IN="Integrating powers of x",EX="Expand or split first",FC="Finding the equation of a curve";
+const HF="@f{1}{2}",TH="@f{3}{2}",FH="@f{5}{2}";
+
+const CONCEPTS={
+[IN]:`<p>Integrating is differentiating <b>backwards</b>. The sign is $int$, and $dx$ tells you the letter is $x$.</p>
+<p><b>The rule:</b> $int ax^n dx=@f{ax^{n+1}}{n+1}+c$</p>
+<p><b>Add 1 to the power. Then divide by the new power. Write $+c$.</b></p>
+<table><tr><th>Integrate</th><th>Answer</th></tr><tr><td>$6x^2$</td><td>$2x^3+c$</td></tr><tr><td>5</td><td>$5x+c$</td></tr><tr><td>$x^{-2}$</td><td>$-x^{-1}+c$</td></tr><tr><td>$4x^{${HF}}$</td><td>$@f{8}{3}x^{${TH}}+c$</td></tr></table>
+<p><b>First make every term a power of $x$:</b> $@r{x}=x^{${HF}}$, &nbsp; $@f{2}{5x^3}=@f{2}{5}x^{-3}$. The 5 stays on the bottom.</p>
+<p><b>Dividing by a fraction:</b> turn it over and multiply. $6/${TH}=6*@f{2}{3}=4$.</p>
+<p><b>Why $+c$?</b> $x^2$, $x^2+1$ and $x^2-7$ all differentiate to $2x$. Going back, you cannot know the number. So write $+c$. You write only one $+c$, at the end.</p>
+<p><b>Check yourself:</b> differentiate your answer. You must get back to the question.</p>
+<p class="trap"><b>Trap:</b> negative powers go <b>up</b>: $-3+1=-2$, not $-4$. Then divide by $-2$, so the sign changes. Many students lost this sign in June 2024.</p>`,
+[EX]:`<p>You can integrate only <b>separate terms</b>. If there are brackets or a fraction, sort it out first.</p>
+<table><tr><th>You see</th><th>First do this</th></tr><tr><td>brackets</td><td>open them and collect terms</td></tr><tr><td>three brackets</td><td>open two, then times by the third</td></tr><tr><td>one term on the bottom</td><td>divide <b>every</b> top term by it</td></tr></table>
+<p><b>Splitting:</b> $@f{x^2+6x+9}{@r{x}}=x^{2-${HF}}+6x^{1-${HF}}+9x^{-${HF}}=x^{${TH}}+6x^{${HF}}+9x^{-${HF}}$</p>
+<p>When you divide, take the powers away.</p>
+<p class="trap"><b>Trap:</b> $(x-3)^2$ is not $x^2+9$ and not $x^2-9$. It is $(x-3)(x-3)=x^2-6x+9$. And you cannot integrate each bracket on its own, or the top and the bottom on their own.</p>`,
+[FC]:`<p><b>Type 1: you know $f'(x)$ and a point.</b> Integrate. Write $+c$. Put in the point to find $c$.</p>
+<p><b>Type 2: you know where the graph meets the $x$-axis</b> (Topic 4). No integrating here. Build it from brackets:</p>
+<table><tr><th>At $x=4$ the graph</th><th>Bracket</th></tr><tr><td>cuts the axis</td><td>$(x-4)$</td></tr><tr><td>touches the axis</td><td>$(x-4)^2$</td></tr><tr><td>cuts at the origin</td><td>$x$</td></tr><tr><td>touches at the origin</td><td>$x^2$</td></tr></table>
+<p>Put a letter $k$ in front. Then use another point to find $k$. A quadratic has 2 brackets. A cubic has 3.</p>
+<p><b>Where two curves meet:</b> make them equal. Bring everything to one side and factorise.</p>
+<p class="trap"><b>Trap:</b> do not forget the $k$. $y=x(x-4)$ and $y=1.2x(x-4)$ cut the axis at the same places. Only the extra point tells you which one it is. And never use $y-y_1=m(x-x_1)$ for a curve. That is only for lines.</p>`};
+
+const TRICKS={
+[IN]:`<b>"Up one, divide by it, plus c."</b> Power up one. Divide by the new power. Add $c$.`,
+[EX]:`<b>"No brackets, no bottoms."</b> Do not write an integral answer until both are gone.`,
+[FC]:`<b>"Cut once, touch twice, then find k."</b> Cut: one bracket. Touch: the bracket squared. Then use the point for $k$.`};
+const FLIPS={
+[IN]:[["$int 6x^2 dx$","$2x^3+c$"],["$int x^{-2} dx$","$-x^{-1}+c$"],["$int 7 dx$","$7x+c$"],["Write $@f{2}{5x^3}$ as a power","$@f{2}{5}x^{-3}$"],["How do you check an integral?","Differentiate it."]],
+[EX]:[["$(x-3)^2$","$x^2-6x+9$"],["$@f{x^2}{@r{x}}$","$x^{@f{3}{2}}$"],["$@f{9}{@r{x}}$","$9x^{-@f{1}{2}}$"],["$(2x-5)(2x+5)$","$4x^2-25$"]],
+[FC]:[["Cubic: touches at 0, cuts at 4","$y=kx^2(x-4)$"],["Quadratic: cuts at 0 and 4","$y=kx(x-4)$"],["How do you find $k$?","Put in another point."],["How do you find $c$ after integrating?","Put in the point."]]};
+
+const WARM={
+[IN]:{skill:`<p>Add 1 to a fraction power: $${HF}+1=${TH}$. Add 1 to a negative power: $-3+1=-2$.</p>`,
+ qs:[["What is $-@f{1}{2}+1$?",["$@f{1}{2}$",1,"$-0.5+1=0.5$."],["$-@f{3}{2}$",0,"That is taking 1 away."],["$@f{3}{2}$",0,"That is $@f{1}{2}+1$."]],
+ ["What is $6/@f{3}{2}$?",["4",1,"$6*@f{2}{3}$."],["9",0,"Turn the fraction over first."],["$@f{1}{4}$",0,"$6*2=12$. Then $12/3=4$."]],
+ ["Write $@f{3}{2x^3}$ as a power of $x$.",["$@f{3}{2}x^{-3}$",1,"The 2 stays on the bottom."],["$6x^{-3}$",0,"The 2 is on the bottom. Do not multiply by it."],["$@f{3}{2}x^3$",0,"$x^3$ is on the bottom, so the power is negative."]]]},
+[EX]:{skill:`<p>To open three brackets, open two of them first and collect. Then multiply each term by each term of the last bracket.</p>`,
+ qs:[["Open $(x+3)^2$.",["$x^2+6x+9$",1,"$3x+3x=6x$."],["$x^2+9$",0,"The middle terms $3x+3x$ are missing."],["$x^2+9x+9$",0,"The middle is $3x+3x=6x$."]],
+ ["What is $@f{6x}{3@r{x}}$ as a power of $x$?",["$2x^{@f{1}{2}}$",1,"$6/3=2$ and $1-@f{1}{2}=@f{1}{2}$."],["$2x^{-@f{1}{2}}$",0,"$1-@f{1}{2}$ is $+@f{1}{2}$."],["$18x^{@f{1}{2}}$",0,"The 3 is on the bottom, so divide."]],
+ ["What is $-30x+18x$?",["$-12x$",1,"Start at $-30$ and go up 18."],["$-48x$",0,"$+18x$ goes up, not down."],["$12x$",0,"It is still negative."]]]},
+[FC]:{skill:`<p>From Topic 4: if a graph cuts the $x$-axis at $x=4$, then $(x-4)$ is a factor. Note the sign: $x=4$ gives $x-4$.</p>`,
+ qs:[["$-4.8=k*2*(2-4)$. What is $k$?",["1.2",1,"$2*(-2)=-4$, and $-4.8/(-4)=1.2$."],["$-1.2$",0,"Minus divided by minus is plus."],["19.2",0,"Divide by $-4$. Do not multiply."]],
+ ["A graph <b>touches</b> the $x$-axis at $x=4$. Which factor does it have?",["$(x-4)^2$",1,"Touching means the same root twice."],["$(x-4)$",0,"That is for cutting through."],["$(x+4)^2$",0,"$x=4$ gives $x-4$."]],
+ ["Solve $x^2+2x-48=0$.",["$x=6$ or $x=-8$",1,"$(x+8)(x-6)$."],["$x=-6$ or $x=8$",0,"Check: $8-6=2$ needs $(x+8)(x-6)$."],["$x=6$ only",0,"A quadratic can have two answers."]]]}};
+
+const SETOUT={
+[IN]:EG(`Find $int (9x^2-4@r{x}+@f{6}{x^3}-5) dx$.`,[["Write as powers",`$9x^2-4x^{${HF}}+6x^{-3}-5$`],["First term","$@f{9x^3}{3}=3x^3$","$2+1=3$."],["Second term",`$-@f{4x^{${TH}}}{${TH}}=-@f{8}{3}x^{${TH}}$`,`$${HF}+1=${TH}$. $4*@f{2}{3}=@f{8}{3}$.`],["Third term","$@f{6x^{-2}}{-2}=-3x^{-2}$","$-3+1=-2$. Dividing by $-2$ changes the sign."],["Last term","$-5x$","A number gets an $x$."],["Plus c","one $+c$ at the end"],["Answer",`$3x^3-@f{8}{3}x^{${TH}}-3x^{-2}-5x+c$`]]),
+[EX]:EG(`Find $int @f{(x-2)^2}{2@r{x}} dx$.`,[["Open the bracket","$(x-2)^2=x^2-4x+4$"],["Split the fraction",`$@f{x^2}{2@r{x}}-@f{4x}{2@r{x}}+@f{4}{2@r{x}}$`,"Every term goes over $2@r{x}$."],["Write as powers",`$${HF}x^{${TH}}-2x^{${HF}}+2x^{-${HF}}$`,"Take the power $@f{1}{2}$ away each time."],["Integrate",`$${HF}*@f{2}{5}x^{${FH}}-2*@f{2}{3}x^{${TH}}+2*2x^{${HF}}$`,"Dividing by $@f{5}{2}$ is the same as times $@f{2}{5}$. Then write $+c$."],["Answer",`$@f{1}{5}x^{${FH}}-@f{4}{3}x^{${TH}}+4x^{${HF}}+c$`]]),
+[FC]:EG("A cubic curve $y=f(x)$ touches the $x$-axis at $x=3$ and cuts it at the origin. It passes through $(5, 40)$. Find $f(x)$. Then find where it meets $y=2x$.",[["Cuts at the origin","factor $x$"],["Touches at 3","factor $(x-3)^2$"],["Put k in front","$f(x)=kx(x-3)^2$"],["Use the point","$40=k*5*(5-3)^2=20k$, so $k=2$"],["So","$f(x)=2x(x-3)^2$"],["Make them equal","$2x(x-3)^2=2x$"],["One side","$2x(x-3)^2-2x=0$, so $2x((x-3)^2-1)=0$","Do not divide by $x$: you would lose $x=0$."],["Solve","$x=0$, or $x-3=+-1$, so $x=4$ or $x=2$"],["Heights","$y=2x$: 0, 8 and 4"],["Answer","$f(x)=2x(x-3)^2$; $(0, 0)$, $(2, 4)$, $(4, 8)$"]])};
+
+const FADE={
+[IN]:{q:`Find $int (10x^4+3@r{x}-@f{4}{x^2}) dx$.`,rows:[["Write as powers",[[`$10x^4+3x^{${HF}}-4x^{-2}$`,1,"Now every term is a power of $x$."],[`$10x^4+3x^2-4x^{-2}$`,0,"$@r{x}$ is $x^{@f{1}{2}}$."],[`$10x^4+3x^{${HF}}-4x^2$`,0,"$x^2$ is on the bottom, so the power is $-2$."]]],["First term","$@f{10x^5}{5}=2x^5$"],["Second term",[[`$2x^{${TH}}$`,1,"$3*@f{2}{3}=2$."],[`$@f{9}{2}x^{${TH}}$`,0,"Divide by $@f{3}{2}$. Do not multiply."],[`$${TH}x^{-${HF}}$`,0,"That is differentiating."]]],["Third term",[["$+4x^{-1}$",1,"$-2+1=-1$, and $-4/(-1)=4$."],["$-4x^{-1}$",0,"Dividing by $-1$ changes the sign."],["$@f{4}{3}x^{-3}$",0,"Add 1: $-2+1=-1$, not $-3$."]]],["Answer",`$2x^5+2x^{${TH}}+4x^{-1}+c$`]]},
+[EX]:{q:"Find $int (x+2)^2(x-3) dx$.",rows:[["Open the square",[["$x^2+4x+4$",1,"$2x+2x=4x$."],["$x^2+4$",0,"The middle term $4x$ is missing."],["$x^2+2x+4$",0,"$2x+2x=4x$."]]],["Times by the last bracket","$x^3-3x^2+4x^2-12x+4x-12$"],["Collect",[["$x^3+x^2-8x-12$",1,"$-3+4=1$ and $-12+4=-8$."],["$x^3-7x^2-8x-12$",0,"$-3+4=1$."],["$x^3+x^2-16x-12$",0,"$-12+4=-8$."]]],["Integrate",[["$@f{1}{4}x^4+@f{1}{3}x^3-4x^2-12x+c$",1,"Each power up one, then divide. $-8/2=-4$."],["$3x^2+2x-8$",0,"That is differentiating."],["$@f{1}{4}x^4+@f{1}{3}x^3-4x^2-12x$",0,"Do not forget $+c$."]]],["Answer","$@f{1}{4}x^4+@f{1}{3}x^3-4x^2-12x+c$"]]},
+[FC]:{q:"$f'(x)=6x^2-@f{4}{x^2}$, $x>0$, and the curve $y=f(x)$ goes through $(1, 9)$. Find $f(x)$. Then find $f(2)$.",rows:[["Write as powers","$f'(x)=6x^2-4x^{-2}$"],["Integrate",[["$2x^3+4x^{-1}+c$",1,"$-4/(-1)=+4$."],["$2x^3-4x^{-1}+c$",0,"Dividing by $-1$ changes the sign."],["$12x+8x^{-3}$",0,"That is differentiating."]]],["Put in the point",[["$2+4+c=9$, so $c=3$",1,"$x=1$ and $y=9$."],["$c=9$",0,"Put $x=1$ into the other terms too."],["$2*9^3+4*9^{-1}+c=1$",0,"The point is $(x, y)$, so $x=1$."]]],["Put in x = 2","$2*8+@f{4}{2}+3=21$"],["Answer","$f(x)=2x^3+4x^{-1}+3$, $f(2)=21$"]]}};
+
+const VIZ={
+[IN]:el=>simViz(el,"Going back: the height of f'(x) is the slope of f(x)",[["x",-3,3,.5,2,""]],([a],p)=>{const g=PLANE({x:[-5,5],y:[-3.25,3.25]}),F=u=>u**3/6-u,m=a*a/2-1;return g.base+g.curve(u=>u*u/2-1,-2.9,2.9,"dsh")+g.curve(F,-3.6,3.6)+g.curve(u=>F(a)+m*(u-a),a-1.2*p,a+1.2*p,"gl2")+g.pt(a,F(a),"",0,0);},
+  ([a])=>MX(`Dashed: $f'(x)=@f{1}{2}x^2-1$. Full: $f(x)=@f{1}{6}x^3-x$. At $x=${a}$ the dashed height is $${nf(a*a/2-1)}$, and that is the slope of the full curve.`),"0 0 400 260"),
+[EX]:el=>simViz(el,"(x + a)² as four areas",[["a",1,6,1,3,""],["x",2,8,1,5,""]],([a,x],p)=>{const s=15,X=95,Y=18,A=x*s,B=a*s*p,r=(q,w,W,H,o,t)=>`<rect x="${q}" y="${w}" width="${W}" height="${H}" class="gl" style="fill:#e4572e;fill-opacity:${o}"/>`+(p===1?`<text x="${q+W/2}" y="${w+H/2+5}" class="pl" style="text-anchor:middle">${t}</text>`:"");return r(X,Y,A,A,.08,"x²")+r(X+A,Y,B,A,.4,a===1?"x":a+"x")+r(X,Y+A,A,B,.4,a===1?"x":a+"x")+r(X+A,Y+A,B,B,.15,a*a);},
+  ([a,x])=>MX(`$(x+${a})^2=x^2+${2*a}x+${a*a}$. The two dark parts are the middle term $${2*a}x$. With $x=${x}$: $${(x+a)**2}$. Without the middle you get only $${x*x+a*a}$.`),"0 0 400 236"),
+[FC]:el=>simViz(el,"Same roots, different k",[["k",-2,2,.2,1,""]],([k],p)=>{const g=PLANE({x:[-2,6],y:[-9,9],xt:[4],yt:[]}),F=(k,u)=>k*u*(u-4);return g.base+[-1,.6,2].map(q=>g.curve(u=>F(q,u),-2,6,"dsh")).join("")+g.curve(u=>F(k,u),-2,-2+8*p)+g.pt(2,-4.8,"(2, -4.8)",44,6);},
+  ([k])=>MX(k?`$y=${nf(k)==="1"?"":nf(k)==="-1"?"-":String(+k.toFixed(1))}x(x-4)$ cuts the axis at 0 and 4 for every $k$. At $x=2$ the height is $${+(-4*k).toFixed(1)}$. `+(Math.abs(k-1.2)<.01?"It goes through $(2, -4.8)$, so $k=1.2$.":"It misses $(2, -4.8)$. Change $k$."):"$k=0$ gives a flat line. It is not a curve."),"0 0 400 260")};
+
+const PC=t=>POL(t)+"+c";
+const GEN={
+[IN]:[
+ ()=>{const t=[[nz(1,4)*4,3],[nz(-4,4)*3,2],[nz(-9,9),0]],s=POL(t);return EXPQ(`Find $int (${s}) dx$.`,PC(INT(t)),[[POL(INT(t)),"Do not forget $+c$."],[POL(DIF(t)),"That is differentiating. Go the other way."],[PC(t.map(([c,p])=>[c,p+1])),"Divide by the new power as well."]],[["First term",`$${POL([INT(t)[0]])}$`],["Second term",`$${POL([INT(t)[1]])}$`],["Number",`$${POL([INT(t)[2]])}$, then $+c$`]],{int:s});},
+ ()=>{const a=3*rnd(1,5),b=rnd(1,8),n=rnd(2,4),q=`${a}@r{x}+@f{${b}}{${pw("x",n)}}`,t=[[a,.5],[b,-n]],I=INT(t);return EXPQ(`Find $int (${q}) dx$.`,PC(I),[[PC([I[0],[-I[1][0],I[1][1]]]),`Dividing by $${1-n}$ changes the sign.`],[PC([I[0],[-b/(n+1),-n-1]]),`Add 1: $-${n}+1=${1-n}$, not $-${n+1}$.`],[PC([[a*1.5,1.5],I[1]]),"Divide by $@f{3}{2}$. Do not multiply."]],[["Powers",`$${POL(t)}$`],["Integrate",`$${PC(I)}$`]],{int:q});},
+ ()=>{const a=rnd(1,9),d=rnd(2,5),n=rnd(2,4),q=`@f{${a}}{${d}x^{${n}}}`,I=[[a/d/(1-n),1-n]];if(gcd(a,d)>1)return GEN[IN][2]();return EXPQ(`Find $int ${q} dx$.`,PC(I),[[PC([[a*d/(1-n),1-n]]),`$${q}=${FQ(a,d)}x^{-${n}}$. The ${d} stays on the bottom.`],[PC([[-a/d/(1-n),1-n]]),`Dividing by $${1-n}$ changes the sign.`],[PC([[a/d/(1+n)*-1,-1-n]]),`Add 1: $-${n}+1=${1-n}$.`]],[["Power",`$${FQ(a,d)}x^{-${n}}$`],["Integrate",`$${PC(I)}$`]],{int:q});},
+ ()=>{const n=pick([.5,1.5,-.5,2.5]),a=nz(1,12),k=a/(n+1);return NUMQ(`$int ${co(a,pw("x",n))} dx=kx^{${nf(n+1)}}+c$. Find $k$.`,k,[[a*(n+1),`Divide by $${nf(n+1)}$. Do not multiply.`],[a*n,"That is differentiating."],[a,`Divide by the new power, $${nf(n+1)}$.`]],[["New power",`$${nf(n)}+1=${nf(n+1)}$`],["Divide",`$${a}/${nf(n+1)}=${nf(k)}$`]],{ind:()=>{const h=1e-5;return a/((Math.pow(1+h,n+1)-Math.pow(1-h,n+1))/(2*h))*1&&Math.abs(k*(Math.pow(2+h,n+1)-Math.pow(2-h,n+1))/(2*h)-a*Math.pow(2,n))<1e-5?k:NaN;}});},
+ ()=>{const t=[[nz(1,5),rnd(2,4)],[nz(-7,7),1]],I=INT(t),R=pick([1,0]),A=PC(I);return EXPQ(`Which one differentiates to $${POL(t)}$?`,A,[[PC([I[0],[2*I[1][0],2]]),`Differentiate it: $${POL([[2*I[1][0],2]])}$ gives $${POL([[4*I[1][0],1]])}$. Too big.`],[PC([[I[0][0]*2,I[0][1]],I[1]]),`Differentiate the first term. It is 2 times too big.`],[PC(DIF(t)),"This was made by differentiating. Go the other way."]],[["Integrate",`$${A}$`],["Check",`differentiate it: $${POL(t)}$`]],{int:POL(t)});}],
+[EX]:[
+ ()=>{const a=nz(-6,6),b=nz(-6,6);if(a===-b)return GEN[EX][0]();const s=`(x${sg(a)})(x${sg(b)})`,I=INT([[1,2],[a+b,1],[a*b,0]]);return EXPQ(`Find $int ${s} dx$.`,PC(I),[[PC([I[0],I[2]]),`Open the brackets fully. The middle term is $${co(a+b,"x")}$.`],[`(@f{1}{2}x^2${sg(a,"x")})(@f{1}{2}x^2${sg(b,"x")})+c`,"You cannot integrate each bracket on its own. Open them first."],[POL([[2,1],[a+b,0]]),"That is differentiating."]],[["Open",`$${POL([[1,2],[a+b,1],[a*b,0]])}$`],["Integrate",`$${PC(I)}$`]],{int:s});},
+ ()=>{const a=nz(1,8),b=nz(-9,9),n=pick([1,2]),q=`@f{${co(a,pw("x",n+2))}${sg(b)}}{x^2}`,I=INT([[a,n],[b,-2]]);return EXPQ(`Find $int ${q} dx$.`,PC(I),[[PC([I[0],[b,1]]),"Divide <b>both</b> top terms by $x^2$."],[PC([I[0],[b,-1]]),`$${nf(b)}x^{-2}$: dividing by $-1$ changes the sign.`],[`@f{${POL(INT([[a,n+2],[b,0]]))}}{@f{1}{3}x^3}+c`,"You cannot integrate the top and the bottom on their own. Split first."]],[["Split",`$${POL([[a,n],[b,-2]])}$`],["Integrate",`$${PC(I)}$`]],{int:q});},
+ ()=>{const a=nz(-5,5),q=`@f{(x${sg(a)})^2}{@r{x}}`,t=[[1,1.5],[2*a,.5],[a*a,-.5]],I=INT(t);return EXPQ(`Find $int ${q} dx$.`,PC(I),[[PC([I[0],I[2]]),`$(x${sg(a)})^2$ has a middle term: $${co(2*a,"x")}$.`],[PC(t.map(([c,p])=>[c*(p+1),p+1])),"Divide by the new power. Do not multiply."],[POL(I),"Do not forget $+c$."]],[["Open",`$${POL([[1,2],[2*a,1],[a*a,0]])}$`],["Split",`$${POL(t)}$`],["Integrate",`$${PC(I)}$`]],{int:q});},
+ ()=>{const a=nz(-5,5),q=`x(x${sg(a)})^2`,t=[[1,3],[2*a,2],[a*a,1]],I=INT(t);return EXPQ(`Find $int ${q} dx$.`,PC(I),[[PC([I[0],I[2]]),`$(x${sg(a)})^2$ has a middle term: $${co(2*a,"x")}$.`],[PC(INT([[1,2],[2*a,1],[a*a,0]])),"Multiply by the $x$ in front too."],[POL(DIF(t)),"That is differentiating."]],[["Open",`$${POL(t)}$`],["Integrate",`$${PC(I)}$`]],{int:q});},
+ ()=>{const a=3*nz(-4,4),q=`@r{x}(x${sg(a)})`,t=[[1,1.5],[a,.5]],I=INT(t);return EXPQ(`Find $int ${q} dx$.`,PC(I),[[PC(INT([[1,.5],[a,.5]])),"$@r{x}*x=x^{@f{3}{2}}$. Add the powers."],[PC([I[0],[a,1]]),"Multiply both terms by $@r{x}$."],[PC([[2.5,2.5],[a*1.5,1.5]]),"Divide by the new power. Do not multiply."]],[["Open",`$${POL(t)}$`],["Integrate",`$${PC(I)}$`]],{int:q});}],
+[FC]:[
+ ()=>{const a=nz(1,3),b=nz(-4,4),p=pick([1,2,-1,-2]),c=nz(-9,9),F=[[a,3],[b,2],[c,0]],y=AT(F,p),D=DIF(F);return EXPQ(`$f'(x)=${POL(D)}$ and $y=f(x)$ goes through $(${p}, ${y})$. Find $f(x)$.`,POL(F),[[POL([[a,3],[b,2],[y||c+20,0]]),`Put $x=${p}$ into the other terms before you solve for $c$.`],[POL([[a,3],[b,2],[-c,0]]),"Check the sign of $c$."],[POL([[3*a,3],[2*b,2],[c,0]]),"Divide by the new power."]],[["Integrate",`$${PC(F.slice(0,2))}$`],["Point",`$${nf(y-c)}+c=${y}$, so $c=${c}$`]],{int:POL(D),ind:()=>Math.abs(EVAL(POL(F),{x:p})-y)<1e-9});},
+ ()=>{const r=nz(-6,6),k=nz(-4,4),x=rnd(-5,7);if(!x||x===r)return GEN[FC][1]();const y=k*x*(x-r),P=(k)=>`$y=${co(k,"x")}(x${sg(-r)})$`;return TXTQ(`A quadratic curve cuts the $x$-axis at the origin and at $x=${r}$. It goes through $(${x}, ${y})$. Find its equation.`,P(k),[[k===1?`$y=2x(x${sg(-r)})$`:P(1),"Put $k$ in front and use the point to find it."],[`$y=${co(k,"x")}(x${sg(r)})$`,`A root at $x=${r}$ gives the bracket $(x${sg(-r)})$.`],[P(-k),"Check the sign of $k$ with the point."]],[["Brackets",`$y=kx(x${sg(-r)})$`],["Point",`$${y}=k*(${x})*(${x-r})$, so $k=${k}$`]],{ind:()=>EVAL(P(k).slice(3,-1),{x})===y&&EVAL(P(k).slice(3,-1),{x:r})===0});},
+ ()=>{const r=nz(-5,5),k=nz(-3,3),t=Math.random()<.5,x=pick([1,2,3,-1,-2]);if(x===r)return GEN[FC][2]();const f=t?`x(x${sg(-r)})^2`:`x^2(x${sg(-r)})`,o=t?`x^2(x${sg(-r)})`:`x(x${sg(-r)})^2`,y=k*EVAL(f,{x});return TXTQ(`A cubic curve ${t?"cuts the $x$-axis at the origin and touches":"touches the $x$-axis at the origin and cuts"} it at $x=${r}$. It goes through $(${x}, ${y})$. Find its equation.`,`$y=${co(k,f)}$`,[[`$y=${co(k,o)}$`,"Touch means the bracket is squared. Cut means it is not."],[`$y=${co(k,t?`x(x${sg(r)})^2`:`x^2(x${sg(r)})`)}$`,`A root at $x=${r}$ gives $(x${sg(-r)})$.`],[`$y=${co(k===1?2:k===-1?-2:Math.sign(k),f)}$`,"Use the point to find the number in front."]],[["Brackets",`$y=k${f}$`],["Point",`$${y}=${nf(y/k)}k$, so $k=${k}$`]],{ind:()=>{const F=u=>EVAL(co(k,f),{x:u}),s=u=>F(u-.01)*F(u+.01)>0;return Math.abs(F(x)-y)<1e-9&&s(r)===t&&s(0)===!t;}});},
+ ()=>{const a=nz(1,4),e=nz(-8,8),p=pick([1,4,9]),r=Math.sqrt(p),c=nz(-9,9),y=2*a*r**3+e*p+c;return NUMQ(`$f'(x)=${POL([[3*a,.5],[e,0]])}$ and $y=f(x)$ goes through $(${p}, ${y})$. $f(x)=${POL([[2*a,1.5],[e,1]])}+c$. Find $c$.`,c,[[y,`Put $x=${p}$ into the other terms too.`],[-c,"Check the sign when you rearrange."],[y-3*a*r-e,"You put $x$ into $f'(x)$. Use $f(x)$."]],[["Put in the point",`$${2*a}*${r**3}${sg(e*p)}+c=${y}$`],["Solve",`$c=${c}$`]],{ind:()=>y-EVAL(POL([[2*a,1.5],[e,1]]),{x:p})});},
+ ()=>{const r=rnd(2,6),k=rnd(1,3),d=rnd(1,5),m=k*d;return NUMQ(`The curve $y=${co(k,"x")}(x-${r})$ and the line $y=${co(m,"x")}$ meet at the origin and at one other point. Find the $x$ coordinate of the other point.`,r+d,[[r,"That is where the curve cuts the $x$-axis."],[d,`$x-${r}=${d}$. Now add ${r}.`],[r-d||r+d+1,"Check the sign when you move the number across."]],[["Equal",`$${co(k,"x")}(x-${r})=${co(m,"x")}$`],["Take out x",`$x=0$ or $${k===1?"":k}${k===1?`x-${r}`:`(x-${r})`}=${m}$`],["Solve",`$x=${r+d}$`]],{ind:()=>{for(let u=1;u<40;u++)if(k*u*(u-r)===m*u)return u;}});}]};
+
+const P9={w:270,h:200};
+const PAPER=[
+MQ("Jun 2024 Q1",IN,"Find $int (10x^4-@f{3}{2x^3}-7) dx$, giving each term in simplest form (3).",
+ ["Write $@f{3}{2x^3}$ as a power of $x$. The 2 stays on the bottom.","Add 1 to each power. Then divide by the new power.","$-3+1=-2$. Dividing by $-2$ changes the sign.","A number like $-7$ becomes $-7x$. Then write $+c$."],
+ [ST("Write as powers",`$10x^4-${TH}x^{-3}-7$`),
+ ST("First term","$@f{10x^5}{5}=2x^5$","$4+1=5$.","M1"),
+ K(`What is $int -@f{3}{2}x^{-3} dx$?`,["$+@f{3}{4}x^{-2}$",1,"$-@f{3}{2}/(-2)=+@f{3}{4}$."],["$-@f{3}{4}x^{-2}$",0,"Minus divided by minus is plus. This was the most common mistake."],["$@f{3}{8}x^{-4}$",0,"Add 1 to the power: $-3+1=-2$."]),
+ ST("Two terms correct",`$-@f{${TH}x^{-2}}{-2}=+@f{3}{4}x^{-2}$`,"","A1"),
+ ST("Answer","$2x^5+@f{3}{4}x^{-2}-7x+c$","All in one line, with $+c$.","A1")],
+ ["$2x^5-@f{3}{4}x^{-2}-7x+c$","110","The sign of the middle term is wrong: minus divided by minus is plus."],
+ ["$40x^3+@f{9}{2}x^{-4}$","000","That is differentiating. The powers must go up.","No term is integrated correctly.","The answer is $2x^5+@f{3}{4}x^{-2}-7x+c$."]),
+MQ("Jan 2025 Q1",IN,"Find $int (8x^3-6@r{x}-@f{2}{5x^3}) dx$, giving your answer in simplest form (4).",
+ [`$@r{x}=x^{${HF}}$ and $@f{2}{5x^3}=@f{2}{5}x^{-3}$.`,"Add 1 to each power. Then divide by the new power.",`Dividing by $${TH}$ is the same as times $@f{2}{3}$.`,"$@f{2}{5}/2=@f{1}{5}$. Watch the sign."],
+ [ST("Write as powers",`$8x^3-6x^{${HF}}-@f{2}{5}x^{-3}$`,"The 5 stays on the bottom."),
+ ST("First term, method","$8x^3$ becomes $@f{8x^4}{4}$","One power went up by 1.","M1"),
+ ST("First term","$2x^4$","","A1"),
+ ST("Second term",`$-6*@f{2}{3}x^{${TH}}=-4x^{${TH}}$`,"","A1"),
+ K("What is $@f{2}{5x^3}$ as a power?",["$@f{2}{5}x^{-3}$",1,"Only $x^3$ changes. The 5 stays below."],["$10x^{-3}$",0,"The 5 is on the bottom, not the top. This mistake lost the last mark."],["$2x^{-5}$",0,"The 5 is a number, not a power."]),
+ ST("Third term","$-@f{@f{2}{5}x^{-2}}{-2}=+@f{1}{5}x^{-2}$","$-3+1=-2$. Minus divided by minus is plus."),
+ ST("Answer",`$2x^4-4x^{${TH}}+@f{1}{5}x^{-2}+c$`,"Do not forget $+c$.","A1")],
+ [`$2x^4-4x^{${TH}}+5x^{-2}+c$`,"1110","$@f{2}{5x^3}$ is $@f{2}{5}x^{-3}$, not $10x^{-3}$. The last term is $@f{1}{5}x^{-2}$."],
+ [`$24x^2-3x^{-${HF}}+@f{6}{5}x^{-4}$`,"0000","That is differentiating. The powers must go up.","The first term is $2x^4$.",`The second term is $-4x^{${TH}}$.`,"The third term is $@f{1}{5}x^{-2}$, and $+c$ is missing."]),
+MQ("Oct 2025 Q2",EX,"Find $int (x-3)^2(2x+5) dx$, writing the answer in simplest form (5).",
+ ["You cannot integrate brackets. Open them first.","$(x-3)^2=(x-3)(x-3)$. There are 3 terms after you collect.","Now multiply each of the 3 terms by $2x$ and by 5.","Integrate each term. Simplify. Write $+c$."],
+ [K("What is $(x-3)^2$?",["$x^2-6x+9$",1,"$-3x-3x=-6x$ and $-3*(-3)=9$."],["$x^2+9$",0,"The middle term $-6x$ is missing."],["$x^2-6x-9$",0,"$-3*(-3)=+9$. This was a real mistake in the exam."]),
+ ST("Open the square","$(x^2-6x+9)(2x+5)$"),
+ ST("Multiply","$2x^3+5x^2-12x^2-30x+18x+45$","$x^2$ times both, $-6x$ times both, 9 times both.","M1"),
+ ST("Collect","$2x^3-7x^2-12x+45$","$5-12=-7$ and $-30+18=-12$.","A1"),
+ ST("Integrate","$@f{2x^4}{4}-@f{7x^3}{3}-@f{12x^2}{2}+45x$","","M1"),
+ ST("Simplify","$@f{2}{4}=@f{1}{2}$ and $@f{12}{2}=6$","","A1ft"),
+ ST("Answer","$@f{1}{2}x^4-@f{7}{3}x^3-6x^2+45x+c$","","A1")],
+ ["$(x^2+9)(2x+5)=2x^3+5x^2+18x+45$<br>$@f{1}{2}x^4+@f{5}{3}x^3+9x^2+45x+c$","10110","$(x-3)^2$ needs the middle term $-6x$.","The answer is $@f{1}{2}x^4-@f{7}{3}x^3-6x^2+45x+c$."],
+ ["$@f{1}{3}(x-3)^3(x^2+5x)$","00000","Open the brackets first.","No expansion is shown.","You cannot integrate each bracket on its own.","No term is integrated correctly.","The answer is not in the right form."]),
+MQ("Jan 2024 Q1",EX,"Find $int (2x-5)(3x+2)(2x+5) dx$, writing your answer in simplest form (5).",
+ ["Open two brackets first. Is there a pair that is easy?","$(2x-5)(2x+5)$ has no middle term.","Multiply $4x^2-25$ by $(3x+2)$.","Integrate each of the 4 terms. Simplify. Write $+c$."],
+ [K("What is $(2x-5)(2x+5)$?",["$4x^2-25$",1,"$+10x-10x=0$. The middle goes."],["$4x^2+25$",0,"$-5*5=-25$."],["$2x^2-25$",0,"$2x*2x=4x^2$."]),
+ ST("Two brackets, then the third","$(4x^2-25)(3x+2)=4x^2*3x+4x^2*2-25*3x-25*2$","Each term times each term. You can start with any two brackets.","M1"),
+ ST("Work out each part","$12x^3+8x^2-75x-50$","Keep the minus signs.","A1"),
+ ST("Integrate","$@f{12x^4}{4}+@f{8x^3}{3}-@f{75x^2}{2}-50x$","","M1"),
+ ST("Simplify","$@f{12}{4}=3$. The others do not simplify.","","A1ft"),
+ ST("Answer","$3x^4+@f{8}{3}x^3-@f{75}{2}x^2-50x+c$","Do not multiply by 6 to remove the fractions. That changes the answer.","A1")],
+ ["$(4x^2-25)(3x+2)=12x^3+8x^2-75x-50$<br>$3x^4+@f{8}{3}x^3-@f{75}{2}x^2-50x$","11110","$+c$ is missing."],
+ ["$(4x^2-25)(3x+2)=12x^3+8x^2-75x-50$<br>$36x^2+16x-75$","11000","That is differentiating. The powers must go up.","No term is integrated.","The answer is $3x^4+@f{8}{3}x^3-@f{75}{2}x^2-50x+c$."]),
+MQ("Jun 2025 Q3",EX,"Find $int @f{(x+3)^2}{3@r{x}} dx$, writing your answer in simplest form (5).",
+ ["Open $(x+3)^2$ first.",`Divide each of the 3 terms by $3@r{x}$. Take $${HF}$ from each power.`,"Now integrate each term.",`Dividing by $${FH}$ is times $@f{2}{5}$. Dividing by $${HF}$ is times 2.`],
+ [ST("Open the bracket","$@f{x^2+6x+9}{3@r{x}}$","$3x+3x=6x$. Not $9x$ or $12x$."),
+ K("What is $@f{x^2}{3@r{x}}$?",[`$@f{1}{3}x^{${TH}}$`,1,`$2-${HF}=${TH}$. The 3 stays on the bottom.`],[`$3x^{${TH}}$`,0,"The 3 is on the bottom, so it is $@f{1}{3}$."],[`$@f{1}{3}x^{${FH}}$`,0,"Dividing: take the powers away."]),
+ ST("Split the fraction",`$@f{1}{3}x^{${TH}}+2x^{${HF}}+3x^{-${HF}}$`,"$@f{6}{3}=2$ and $@f{9}{3}=3$.","M1"),
+ ST("Integrate",`$@f{1}{3}*@f{2}{5}x^{${FH}}+2*@f{2}{3}x^{${TH}}+3*2x^{${HF}}$`,"Powers up one. Then divide: turn over and multiply.","dM1"),
+ ST("First term",`$@f{2}{15}x^{${FH}}$`,"","A1"),
+ ST("Second term",`$@f{4}{3}x^{${TH}}$`,"","A1"),
+ ST("Answer",`$@f{2}{15}x^{${FH}}+@f{4}{3}x^{${TH}}+6x^{${HF}}+c$`,"Do not forget $+c$.","A1")],
+ [`$@f{1}{3}x^{${TH}}+2x^{${HF}}+3x^{-${HF}}$<br>$@f{2}{15}x^{${FH}}+@f{4}{3}x^{${TH}}+6x^{${HF}}$`,"11110","$+c$ is missing."],
+ [`$@f{@f{1}{3}(x+3)^3}{2x^{${TH}}}$`,"00000","Open the bracket and split the fraction first.","You cannot integrate the top and the bottom on their own.","No correct term.","No correct term.","The answer is not in the right form."]),
+MQ("Oct 2024 Q4",FC,PIC((g=>g.base+g.curve(u=>1.2*u*(u-4),-3,9.2)+g.curve(u=>.3*u*(u-4)**2,-.9,8.6,"gl2")+g.pt(8,38.4,"P",13,4)+g.t(g.X(-4.6),g.Y(24),"C1")+g.t(g.X(1.4),g.Y(5),"C2"))(PLANE({x:[-5,11],y:[-9,48],xt:[4],yt:[],...P9})),"Quadratic C1 and cubic C2 meeting at P")+"$C_1$ has equation $y=f(x)$, where $f(x)$ is a <b>quadratic</b>. It cuts the $x$-axis at the origin and at $x=4$, and has a minimum turning point at $(2, -4.8)$. <b>(a)</b> Find $f(x)$ (3). $C_2$ has equation $y=g(x)$, where $g(x)$ is a <b>cubic</b>. It cuts the $x$-axis at the origin, <b>meets</b> the $x$-axis at $x=4$ and passes through $(6, 7.2)$. <b>(b)</b> Find $g(x)$ (3). $C_1$ and $C_2$ meet in the first quadrant at $P$. <b>(c)</b> Use algebra to find the coordinates of $P$ (4)."+NOCALC("In (c) first write $f(x)=g(x)$ with your two equations, and show how you solve it. Do not read $P$ from the graph."),
+ ["(a) No integrating here. The roots are 0 and 4, so start with $kx(x-4)$.","(a) Put in $(2, -4.8)$ to find $k$.","(b) Look at the picture: $C_2$ only <b>touches</b> at $x=4$. So that bracket is squared.","(c) Make them equal. $P$ is not at 0 or 4, so you can cancel $x$ and $(x-4)$."],
+ [ST("(a) Use the roots","$f(x)=kx(x-4)$","Put $k$ in front. Never use $y-y_1=m(x-x_1)$: it is not a line.","M1"),
+ ST("(a) Use the point","$-4.8=k*2*(2-4)=-4k$, so $k=1.2$","","dM1"),
+ ST("(a) Answer","$f(x)=1.2x(x-4)$","","A1"),
+ K("(b) $C_2$ touches the axis at $x=4$. What form is $g(x)$?",["$kx(x-4)^2$",1,"Cut at 0: $x$. Touch at 4: $(x-4)^2$."],["$kx^2(x-4)$",0,"That touches at 0 and cuts at 4. The picture shows the opposite."],["$kx(x-4)$",0,"That is a quadratic. A cubic needs three factors."]),
+ ST("(b) Use the roots","$g(x)=kx(x-4)^2$","","M1"),
+ ST("(b) Use the point","$7.2=k*6*(6-4)^2=24k$, so $k=0.3$","","dM1"),
+ ST("(b) Answer","$g(x)=0.3x(x-4)^2$","","A1"),
+ ST("(c) Make them equal","$1.2x(x-4)=0.3x(x-4)^2$","","B1ft"),
+ ST("(c) Cancel","$1.2=0.3(x-4)$, so $x-4=@f{1.2}{0.3}=4$","Divide both sides by $x(x-4)$. This is allowed only because $P$ is not at 0 or 4.","M1"),
+ ST("(c) x coordinate","$x=8$","","A1"),
+ ST("(c) Answer","$y=1.2*8*(8-4)=38.4$, so $P=(8, 38.4)$","","A1")],
+ ["(a) $f(x)=kx(x-4)$, $-4.8=-4k$, $f(x)=1.2x(x-4)$<br>(b) $g(x)=x(x-4)^2$<br>(c) $1.2x(x-4)=x(x-4)^2$, $1.2=x-4$, $x=5.2$, $y=7.5$","1111001100","You must put $k$ in front and use $(6, 7.2)$.","The answer is $0.3x(x-4)^2$.","$g(x)$ was wrong, so $x$ is wrong. It is 8.","The answer is $(8, 38.4)$."],
+ ["(a) $m=@f{-4.8-0}{2-0}=-2.4$, $y=-2.4x$<br>(b) $m=@f{7.2}{6}=1.2$, $y=1.2x$<br>(c) $-2.4x=1.2x$, $x=0$","0000000000","$f(x)$ is a quadratic, not a line.","$k$ is not found.","The answer is $1.2x(x-4)$.","$g(x)$ is a cubic, not a line.","$k$ is not found.","The answer is $0.3x(x-4)^2$.","You need a quadratic equal to a cubic.","No correct method.","The answer is $x=8$.","The answer is $(8, 38.4)$."]),
+MQ("Jun 2025 Q7",FC,PIC((g=>g.base+g.curve(u=>.2*u*u*(u-4),-3.4,6.6)+g.t(g.X(6.3)+16,g.Y(15),"C1"))(PLANE({x:[-7,9],y:[-18,20],w:270,h:190})),"Cubic C1 touching the x-axis at the origin and cutting it at 4")+"$C_1$ has equation $y=f(x)$, where $f(x)$ is a cubic. It touches the $x$-axis at the origin, cuts the $x$-axis at $x=4$ and passes through $(10, 120)$. <b>(a)</b> Find $f(x)$ (3). $C_2$ has equation $y=1.2x(8-x)$. <b>(b)</b> Sketch $C_2$ on the diagram (2). <b>(c)</b> Use algebra to find the coordinates of the points where $C_1$ and $C_2$ intersect. Show each stage of your working (5)."+NOCALC("In (c) write the equation after you collect: $x^3+2x^2-48x=0$. If you go straight from \"equal\" to the answers, you can lose 4 of the 5 marks."),
+ ["(a) Touches at the origin: $x^2$. Cuts at 4: $(x-4)$. Do not forget $k$.","(b) What are the roots of $1.2x(8-x)$? Is it a U or an upside-down U?","(c) Make them equal. Take everything to one side. Do <b>not</b> divide by $x$: you would lose a point.","(c) Take out $x$. Then factorise the quadratic. There are 3 points."],
+ [K("(a) Which form is right?",["$kx^2(x-4)$",1,"Touch at 0: $x^2$. Cut at 4: $(x-4)$."],["$kx(x-4)^2$",0,"That cuts at 0 and touches at 4. This was a common mistake."],["$x^2(x-4)$",0,"The $k$ is missing. At $x=10$ it gives 600, not 120."]),
+ ST("(a) Use the roots","$f(x)=kx^2(x-4)$","","M1"),
+ ST("(a) Use the point","$120=k*10^2*(10-4)=600k$, so $k=0.2$","","dM1"),
+ ST("(a) Answer","$f(x)=0.2x^2(x-4)$","","A1"),
+ ST("(b) Shape",PIC((g=>g.base+g.curve(u=>.2*u*u*(u-4),-8.4,7.4)+g.curve(u=>1.2*u*(8-u),-8.3,12,"gl2"))(PLANE({x:[-11,14],y:[-190,75],xt:[8],yt:[],w:270,h:190})),"Upside-down parabola through 0 and 8 on the same axes")+"upside-down U","$x*(-x)=-x^2$, so it is upside down.","M1"),
+ ST("(b) Position","through $O$ and $x=8$, which is to the right of 4","It must go below the $x$-axis on both sides.","A1"),
+ ST("(c) Make them equal","$0.2x^2(x-4)=1.2x(8-x)$","","B1ft"),
+ ST("(c) Open the brackets","$0.2x^3-0.8x^2=9.6x-1.2x^2$"),
+ ST("(c) One side","$0.2x^3+0.4x^2-9.6x=0$"),
+ ST("(c) Multiply by 5, take out x","$x^3+2x^2-48x=0$, so $x(x^2+2x-48)=0$","$0.2*5=1$, $0.4*5=2$, $9.6*5=48$.","M1"),
+ ST("(c) Factorise","$x(x+8)(x-6)=0$","","dM1"),
+ ST("(c) x values","$x=0$, $x=-8$, $x=6$","","A1"),
+ ST("(c) Answer","$(0, 0)$, $(-8, -153.6)$ and $(6, 14.4)$","$1.2*(-8)*16=-153.6$ and $1.2*6*2=14.4$.","A1")],
+ ["(a) $f(x)=kx^2(x-4)$, $120=600k$, $f(x)=0.2x^2(x-4)$<br>(b) upside-down U through 0 and 8<br>(c) $0.2x^2(x-4)=1.2x(8-x)$, $0.2x(x-4)=1.2(8-x)$, $x^2+2x-48=0$, $x=-8$, $6$; $(-8, -153.6)$, $(6, 14.4)$","1111111110","Dividing by $x$ lost the point $(0, 0)$."],
+ ["(a) $f(x)=x(x-4)^2$<br>(b) U shape through 0 and 8<br>(c) from the graph: $x=0$ and $x=4$","0000000000","It touches at 0, so use $x^2(x-4)$.","There is no $k$, and the point is not used.","The answer is $0.2x^2(x-4)$.","$8-x$ makes it upside down.","The shape is wrong.","Make the two equations equal.","You must use algebra.","No quadratic is solved.","The $x$ values are 0, $-8$ and 6.","The points are $(0, 0)$, $(-8, -153.6)$, $(6, 14.4)$."]),
+MQ("Jan 2024 Q10",FC,"The curve $C$ has equation $y=f(x)$, $x>0$. The point $P(2, 8@r{2})$ lies on $C$. $f'(x)=4@r{x^3}+@f{k}{x^2}$, where $k$ is a constant, and $f''(x)=0$ at $P$. <b>(a)</b> Find the exact value of $k$ (4). <b>(b)</b> Find $f(x)$, giving your answer in simplest form (4)."+NOCALC("Keep the roots. Decimals lose the exact marks."),
+ [`(a) $f''(x)$ means differentiate $f'(x)$ (Topic 8). $@r{x^3}=x^{${TH}}$.`,"(a) Put $x=2$ into $f''(x)$ and make it equal to 0.",`(b) Now integrate $f'(x)$. The power goes up: $${TH}+1=${FH}$.`,"(b) Use $P(2, 8@r{2})$ to find $c$. $2^{@f{5}{2}}=4@r{2}$."],
+ [ST("(a) Write as powers",`$f'(x)=4x^{${TH}}+kx^{-2}$`),
+ K("(a) What do you do to $f'(x)$ to get $f''(x)$?",["differentiate",1,"Two dashes: differentiate once more."],["integrate",0,"That gives $f(x)$. It is for part (b)."],["put $x=2$ in",0,"That gives $f'(2)$. You need $f''$ first."]),
+ ST("(a) First term",`$4x^{${TH}}$ gives $6x^{${HF}}$`,"$4*@f{3}{2}=6$.","M1"),
+ ST("(a) Second term",`$f''(x)=6x^{${HF}}-2kx^{-3}$`,"$k$ is only a number. $-2-1=-3$.","A1"),
+ ST("(a) Make it 0 at x = 2","$6@r{2}-@f{2k}{8}=0$","$2^{-3}=@f{1}{8}$. It is equal to 0, not $8@r{2}$.","dM1"),
+ ST("(a) Answer","$@f{k}{4}=6@r{2}$, so $k=24@r{2}$","","A1"),
+ ST("(b) First term",`$4x^{${TH}}$ goes back to $4*@f{2}{5}x^{${FH}}=@f{8}{5}x^{${FH}}$`,"","M1"),
+ ST("(b) Integrate",`$f(x)=@f{8}{5}x^{${FH}}-kx^{-1}+c$`,"$-2+1=-1$. Dividing by $-1$ changes the sign.","A1ft"),
+ ST("(b) Put in P","$8@r{2}=@f{8}{5}*4@r{2}-@f{24@r{2}}{2}+c$","$2^{@f{5}{2}}=2^2*@r{2}=4@r{2}$.","dM1"),
+ ST("(b) Find c","$c=8@r{2}-@f{32}{5}@r{2}+12@r{2}=@f{40-32+60}{5}@r{2}=@f{68}{5}@r{2}$","Bottom number 5."),
+ ST("(b) Answer",`$f(x)=@f{8}{5}x^{${FH}}-@f{24@r{2}}{x}+@f{68}{5}@r{2}$`,"","A1")],
+ [`(a) $f''(x)=6x^{${HF}}-2kx^{-3}$, $6@r{2}-@f{k}{4}=8@r{2}$, $k=-8@r{2}$<br>(b) $f(x)=@f{8}{5}x^{${FH}}+@f{8@r{2}}{x}+c$, $8@r{2}=@f{32}{5}@r{2}+4@r{2}+c$, $c=-@f{12}{5}@r{2}$`,"11001110","$f''(2)=0$. $8@r{2}$ is the $y$ coordinate of $P$. This was a common mistake.","The answer is $k=24@r{2}$.","$k$ was wrong, so the final answer is wrong."],
+ [`(a) $f'(2)=0$, $4@r{8}+@f{k}{4}=0$, $k=-32@r{2}$<br>(b) $f(x)=6x^{${HF}}-2kx^{-3}$`,"00000000","$f''$ is 0, not $f'$. Differentiate first.","$f''(x)$ is not found.","Use $f''(2)=0$.","The answer is $24@r{2}$.","That is differentiating. For $f(x)$ you must integrate.","The powers must go up.","$P$ is not used.","The answer is not reached."])];
+
+SETUP();
+
+
+const TOPIC_NAME="WMA11 Topic 9",TOPIC_NO=9;
+
+const TOTAL=PAPER.reduce((s,q)=>s+q.marks,0);
+
+const sketch=s=>s;
+/* ---------- state ---------- */
+const KEY="wma11_topic9_v1";
+let S={name:"",started:false,done:false,cur:0,q:PAPER.map(()=>({phase:"attempt",hints:0,step:0,checks:{},finished:false}))};
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&o.q&&o.q.length===PAPER.length)S=o;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ---------- voice ---------- */
+const synth=window.speechSynthesis||null;let voice=null;
+function pickVoice(){if(!synth)return;const v=synth.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice;}
+function speakable(html){
+  const d=document.createElement("div");d.innerHTML=html;
+  d.querySelectorAll("svg").forEach(e=>e.remove());[...d.querySelectorAll(".fr,.rt,sup")].reverse().forEach(e=>{const s=e.children,t=e.textContent.trim();e.replaceWith(e.className==="fr"?" "+s[0].textContent+" over "+s[1].textContent+", ":e.className==="rt"?" "+t+" ":t==="2"?" squared ":t==="3"?" cubed ":" to the power "+t+" ");});
+  d.querySelectorAll(".mks").forEach(e=>e.replaceWith(" for "+e.textContent.replace(/[()]/g,"")+" marks. "));
+  let t=d.textContent;
+  const map=[[/WMA11\/01 · /g,""],[/ · Q(\d+) · /g," question $1, "],[/marksOpen/g,"marks. Open"],[/√/g," root "],[/∛/g," cube root of "],[/²/g," squared "],[/³/g," cubed "],[/⁴/g," to the fourth "],[/⁵/g," to the fifth "],[/−/g," minus "],[/×/g," times "],[/÷/g," divided by "],[/≥/g," greater than or equal to "],[/≤/g," less than or equal to "],[/>/g," greater than "],[/</g," less than "],[/≠/g," not equal to "],[/⇒/g,", so "],[/→/g," becomes "],[/θ/g," theta "],[/½/g," a half "],[/¼/g," a quarter "],[/¾/g," three quarters "],[/°/g," degrees "],[/±/g," plus or minus "],[/\+/g," plus "],[/=/g," equals "],[/∫/g," integral of "],[/″/g," double dash "],[/′/g," dash "],[/₁/g," 1 "],[/₂/g," 2 "],[/π/g," pi "],[/\(a\)/g,"part a."],[/\(b\)/g,"part b."],[/\(c\)/g,"part c."],[/\bf\(/g,"f of ("],[/\s+/g," "]];
+  for(const [a,b] of map)t=t.replace(a,b);
+  return t.trim();
+}
+function say(html){if(!synth||!document.getElementById("voiceOn").checked)return;synth.cancel();const u=new SpeechSynthesisUtterance(speakable(html));u.rate=+document.getElementById("rate").value;if(voice)u.voice=voice;u.lang=voice?voice.lang:"en-GB";synth.speak(u);}
+document.getElementById("stopBtn").onclick=()=>synth&&synth.cancel();
+
+/* ---------- helpers ---------- */
+const $m=document.getElementById("main"),$n=document.getElementById("nav");
+const checkIdx=i=>PAPER[i].steps.map((s,j)=>s.c?j:-1).filter(j=>j>=0);
+function solved(i,idx){const ch=S.q[i].checks[idx];return !!(ch&&ch.tried.some(k=>PAPER[i].steps[idx].c.o[k][1]));}
+function firstRight(i,idx){const ch=S.q[i].checks[idx];return !!(ch&&ch.tried.length&&PAPER[i].steps[idx].c.o[ch.tried[0]][1]);}
+function qScore(i){const ids=checkIdx(i);return [ids.filter(j=>firstRight(i,j)).length,ids.length];}
+
+/* ---------- rendering ---------- */
+function renderNav(){
+  let h=`<h4>Topic 9 questions</h4>`;
+  PAPER.forEach((q,i)=>{const st=S.q[i];const cls=st.finished?"done":st.phase!=="attempt"?"part":"";const [a,b]=qScore(i);
+    if(i===0||PAPER[i-1].group!==q.group)h+=`<h4>${q.group}</h4>`;
+    h+=`<button class="${S.started&&!S.done&&S.cur===i?"cur":""}" data-i="${i}"><span class="dot ${cls}"></span>${q.n} <small>${q.topic}</small><span class="mk">${st.finished?a+"/"+b:""}</span></button>`;});
+  h+=`<button data-i="res" class="${S.done?"cur":""}" style="margin-top:8px;font-weight:600">Concept report</button>`;
+  $n.innerHTML=h;
+  $n.querySelectorAll("button").forEach(b=>b.onclick=()=>{S.started=true;if(b.dataset.i==="res")S.done=true;else{S.done=false;S.cur=+b.dataset.i;}save();render();});
+}
+function render(){synth&&synth.cancel();renderNav();drawTabs();if(VIEW){drawView();return;}if(!S.started)renderStart();else if(S.done)renderResults();else{renderQ();window.scrollTo(0,0);}}
+
+function renderStart(){
+  const n=PAPER.reduce((s,q,i)=>s+checkIdx(i).length,0);
+  $m.innerHTML=`<div class="card"><h1>Topic 9 · Integration</h1>
+  <p><b>Every past-paper question of Topic 9</b> from your Study Guide (${TOTAL} marks), grouped by concept, with <b>${n} checks</b>. Page numbers are for the PDF <b>WMA11_Unit1_Study_Guide_and_Solved_Past_Papers</b> from Sir Wasi's study pack (160 pages; ask on WhatsApp for a copy). Keep it open next to this page.</p>
+  <ol><li><b>Do the warm-up and read the concept notes</b>. Fill in the gaps in "Your turn". Then try the question in your guide. Take a hint if you need one.</li>
+  <li><b>Walk through the answer</b> step by step, read aloud. Each badge is one mark in the official mark scheme.</li>
+  <li><b>Answer the checks.</b> You can't move on until each one is right. Your first try is what counts in the report.</li></ol>
+  <h3>What the badges mean</h3><div class="legend"><span class="code">M1</span><span>Method mark: you used a correct method, even with a small slip.</span><span class="code">dM1</span><span>Method mark you can only get if you got the method mark before it.</span><span class="code">A1</span><span>Answer mark: a correct result. You need the method mark first.</span><span class="code">A1*</span><span>The answer is given in the question, so every line of working must be there.</span><span class="code">B1</span><span>A mark on its own for one correct fact or result.</span><span class="code">ft</span><span>Follow through: you can still get it with your own earlier wrong value.</span></div>
+  <p>Then use the <b>Quiz maker</b> for fresh questions, and <b>My progress</b> to see each day. Everything saves in this browser, so always use the same phone or laptop.</p>
+  <h3>Your name</h3><input type="text" id="nm" placeholder="your name" value="${S.name.replace(/[<>&"]/g,"")}">
+  <div class="btns"><button class="b pri" id="go">Start</button></div>
+  <p class="note" style="margin-top:18px">Questions are Pearson Edexcel WMA11/01 past-paper items (© Pearson), read from your Study Guide. The marks follow Pearson's official mark scheme. The explanations, warm-ups and sample answers are your tutor's own. Not produced or endorsed by Pearson. Prepared by The Classes.</p></div>`;
+  document.getElementById("go").onclick=()=>{S.name=document.getElementById("nm").value.trim();S.started=true;S.cur=0;save();render();};
+}
+
+function renderQ(){
+  const i=S.cur,q=PAPER[i],st=S.q[i];
+  let h=`${CONCEPT(i)}<div class="card"><div class="qhead"><h2>${q.n}</h2><span class="tag">${q.topic}</span><span class="tag m">${q.marks} marks</span></div>
+  <div class="qtext">${q.q}</div>`;
+  for(let k=0;k<st.hints;k++)h+=`<div class="hint"><b>Hint ${k+1}:</b> ${q.hints[k]}</div>`;
+  if(st.phase==="attempt"){
+    h+=`<div class="btns"><button class="b" id="read">Read aloud</button>
+    ${st.hints<q.hints.length?`<button class="b" id="hint">Show hint ${st.hints+1} of ${q.hints.length}</button>`:""}
+    <button class="b pri" id="walk">Start the walkthrough</button></div>
+    <p class="note">Try it on paper first, even part of it. You'll learn more from the walkthrough if you've had a go.</p>`;
+  }
+  h+=`</div>`;
+  if(st.phase!=="attempt")h+=`<div class="card"><h3 style="margin-top:0">Walkthrough</h3><div id="steps"></div><div class="btns" id="stepBtns"></div></div>`;
+  $m.innerHTML=h;
+  const on=(id,fn)=>{const e=document.getElementById(id);if(e)e.onclick=fn;};
+  on("read",()=>say(q.q));
+  on("hint",()=>{st.hints++;save();renderQ();say(q.hints[st.hints-1]);});
+  on("walk",()=>{st.phase="walk";st.step=0;save();renderQ();advance(true);});
+  if(st.phase!=="attempt")drawSteps(false);
+  mountPlay(q.group);
+}
+
+function stepHTML(s,idx,i){
+  if(s.svg)return `<div>${sketch(s.svg)}</div>`;
+  if(s.tip)return `<div class="step tip"><span class="code">TIP</span><div class="txt">${s.tip}</div></div>`;
+  if(s.c){const ch=S.q[i].checks[idx]||{tried:[]};
+    let h=`<div class="check" data-idx="${idx}"><div class="ck">Concept: ${s.c.k}</div><div class="cq">${s.c.q}</div>`;
+    s.c.o.forEach((o,k)=>{const t=ch.tried.includes(k);h+=`<button class="opt ${t?(o[1]?"ok":"no"):""}" data-k="${k}">${o[0]}</button>`;});
+    const lastK=ch.tried[ch.tried.length-1];
+    if(lastK!==undefined){const o=s.c.o[lastK];h+=`<div class="fb ${o[1]?"ok":"no"}">${o[1]?"&#10003; ":"&#10007; "}${o[2]}${o[1]?"":" Try again."}</div>`;}
+    return h+`</div>`;}
+  if(s.cmp)return cmpHTML(s.cmp);
+  return `<div class="step">${s.l?`<div class="lb">${s.l}</div>`:""}<div class="txt">${s.t}</div>${s.m?`<span class="code">${s.m}</span>`:""}</div>`;
+}
+function drawSteps(speakLast){
+  const i=S.cur,q=PAPER[i],st=S.q[i],box=document.getElementById("steps");
+  let h="";for(let k=0;k<st.step;k++)h+=stepHTML(q.steps[k],k,i);box.innerHTML=h;
+  box.querySelectorAll(".check").forEach(c=>{const idx=+c.dataset.idx;c.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(solved(i,idx))return;const ch=st.checks[idx]||(st.checks[idx]={tried:[]});const k=+b.dataset.k;
+    if(!ch.tried.includes(k))ch.tried.push(k);else{ch.tried.splice(ch.tried.indexOf(k),1);ch.tried.push(k);}
+    save();drawSteps(false);const o=q.steps[idx].c.o[k];say((o[1]?"Correct. ":"Not quite. ")+o[2]);});});
+  const blocked=st.step>0&&q.steps[st.step-1].c&&!solved(i,st.step-1);
+  const btns=document.getElementById("stepBtns");
+  if(st.step<q.steps.length){btns.innerHTML=`<button class="b pri" id="next" ${blocked?"disabled":""}>${blocked?"Answer the concept check to continue":"Next step"}</button><button class="b" id="again">Repeat aloud</button>`;}
+  else if(blocked){btns.innerHTML=`<span class="note">Answer the concept check to finish this question.</span>`;}
+  else{if(!st.finished){st.finished=true;save();renderNav();drawTabs();}const [a,b]=qScore(i);
+    btns.innerHTML=`<div class="qdone"><b>${q.n} complete.</b> Concept checks right first time: ${a} of ${b}. Compare your paper with the official mark scheme on Study Guide page ${q.sp}.</div>
+    <button class="b navy" id="nextq">${i<PAPER.length-1?"Next question":"See my concept report"}</button><button class="b" id="again">Repeat aloud</button>`;}
+  const on=(id,fn)=>{const e=document.getElementById(id);if(e)e.onclick=fn;};
+  on("next",()=>advance(true));
+  on("again",()=>{const s=q.steps[st.step-1];if(s)say(s.t||s.tip||(s.c&&s.c.q)||"");});
+  on("nextq",()=>{if(i<PAPER.length-1)S.cur=i+1;else S.done=true;save();render();});
+  if(speakLast&&st.step>0){const s=q.steps[st.step-1];say(s.t||s.tip||(s.c&&s.c.q)||"");
+    const el=box.lastElementChild;if(el){el.classList.add("new");el.scrollIntoView({behavior:"smooth",block:"center"});}}
+}
+function advance(sp){const st=S.q[S.cur],q=PAPER[S.cur];if(st.step<q.steps.length)st.step++;
+  while(st.step<q.steps.length&&q.steps[st.step-1].svg)st.step++;save();drawSteps(sp);}
+
+function renderResults(){
+  const con={};
+  PAPER.forEach((q,i)=>checkIdx(i).forEach(j=>{const k=q.steps[j].c.k;const c=con[k]||(con[k]={n:0,first:0,tried:0,qs:new Set()});
+    if(S.q[i].checks[j]&&S.q[i].checks[j].tried.length){c.tried++;c.qs.add(q.n);if(firstRight(i,j))c.first++;}c.n++;}));
+  const list=Object.entries(con).filter(([k,c])=>c.tried>0);
+  const weak=list.filter(([k,c])=>c.first<c.tried).sort((a,b)=>(a[1].first/a[1].tried)-(b[1].first/b[1].tried));
+  const strong=list.filter(([k,c])=>c.first===c.tried);
+  const tot=list.reduce((s,[k,c])=>s+c.tried,0),right=list.reduce((s,[k,c])=>s+c.first,0);
+  const finished=S.q.filter(x=>x.finished).length;
+  let h=`<div class="card"><h1>Concept report${S.name?" for "+S.name.replace(/[<>&]/g,""):""}</h1>
+  <div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-end;margin:12px 0 6px">
+   <div><div class="big">${right}/${tot}</div><div class="note">concept checks right first time</div></div>
+   <div><div class="big" style="font-size:30px">${finished}/${PAPER.length}</div><div class="note">questions walked through</div></div>
+   <div><div class="big" style="font-size:30px">${S.q.reduce((s,x)=>s+x.hints,0)}</div><div class="note">hints used</div></div></div>
+  <h3>Revisit these concepts</h3>`;
+  if(!list.length)h+=`<p>No concept checks answered yet.</p>`;
+  else if(!weak.length)h+=`<p>Every concept you met was right first time. Reread the TIP boxes once more before tomorrow.</p>`;
+  else{h+=`<table><tr><th>Concept</th><th>Right first time</th><th>Seen in</th></tr>`;
+    weak.forEach(([k,c])=>h+=`<tr><td><b>${k}</b></td><td><span class="pill ${c.first?"a":"r"}">${c.first}/${c.tried}</span></td><td>${[...c.qs].join(", ")}</td></tr>`);h+=`</table>`;}
+  h+=`<h3>Secure</h3>${strong.length?`<p>${strong.map(([k])=>k).join(" · ")}</p>`:`<p class="note">None yet.</p>`}`;
+  h+=`<h3>By question</h3><table><tr><th>Q</th><th>Source</th><th>Topic</th><th>Checks right first time</th><th>Hints</th></tr>`;
+  PAPER.forEach((q,i)=>{const [a,b]=qScore(i);const st=S.q[i];h+=`<tr><td>${q.n}</td><td>${q.src}</td><td>${q.topic}</td><td>${st.finished?`<span class="pill ${a===b?"g":a>=b/2?"a":"r"}">${a}/${b}</span>`:`<span class="note">not done</span>`}</td><td>${st.hints}</td></tr>`;});
+  h+=`</table><div class="btns"><button class="b pri" id="wa">Send report to Sir on WhatsApp</button><button class="b" id="cp">Copy summary</button><button class="b" id="rs">Reset everything</button></div><p class="note" id="cpm"></p></div>`;
+  $m.innerHTML=h;
+  const summary=`WMA11 Topic 9 walkthrough${S.name?" ("+S.name+")":""}: ${finished}/${PAPER.length} questions, concept checks right first time ${right}/${tot}.`+
+    (weak.length?`\nRevisit: ${weak.map(([k,c])=>`${k} (${c.first}/${c.tried})`).join(", ")}`:"\nNo weak concepts.");
+  document.getElementById("wa").onclick=()=>window.open("https://wa.me/923363861205?text="+encodeURIComponent(summary),"_blank");
+  document.getElementById("cp").onclick=()=>{const ok=()=>document.getElementById("cpm").textContent="Copied.";
+    if(navigator.clipboard)navigator.clipboard.writeText(summary).then(ok,()=>{document.getElementById("cpm").textContent=summary;});else document.getElementById("cpm").textContent=summary;};
+  document.getElementById("rs").onclick=()=>{const b=document.getElementById("rs");if(b.dataset.sure){try{localStorage.removeItem(KEY);}catch(e){}location.reload();}else{b.dataset.sure=1;b.textContent="Click again to erase all progress";}};
+  say(weak.length?`You got ${right} of ${tot} concept checks right first time. Revisit ${weak.slice(0,3).map(([k])=>k).join(", ")}.`:`You got ${right} of ${tot} concept checks right first time.`);
+}
+/* Student layer shared by every topic page: tabs, concept extras, quiz maker, daily progress.
+   Needs from the topic files: TRICKS, FLIPS, VIZ, GEN (keyed by concept) and TOPIC_NAME. */
+const SIR="923363861205"; // results open in WhatsApp addressed to this number
+const CALM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const LOGKEY=KEY+"_quiz";
+let VIEW="",QUIZ=null,LOG=[];
+try{const o=JSON.parse(localStorage.getItem(LOGKEY));if(Array.isArray(o))LOG=o;}catch(e){}
+const saveLog=()=>{try{localStorage.setItem(LOGKEY,JSON.stringify(LOG));}catch(e){}};
+const NAMES=Object.keys(GEN),byId=id=>document.getElementById(id);
+const clean=s=>String(s||"").replace(/[<>&"]/g,"");
+const pct=(r,t)=>t?Math.round(r/t*100):0;
+const tone=p=>p>=80?"g":p>=50?"a":"r";
+const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const dayName=k=>new Date(k+"T12:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+const wa=t=>`https://wa.me/${SIR}?text=${encodeURIComponent(t)}`;
+
+/* ---------- tabs ---------- */
+const TABS=document.createElement("div");TABS.className="tabs";document.querySelector("header").after(TABS);
+const links=document.createElement("div");links.className="topics";links.innerHTML="Topics "+[1,2,3,4,5,6,7,8,9].map(n=>n===TOPIC_NO?`<b>${n}</b>`:`<a href="WMA11_Topic${n}_Walkthrough.html">${n}</a>`).join("");document.querySelector("header .sp").after(links);
+function drawTabs(){
+  document.body.dataset.view=VIEW;const done=S.q.filter(x=>x.finished).length;
+  TABS.innerHTML=[["","Learn",`${done}/${PAPER.length}`],["quiz","Quiz maker",""],["prog","My progress",streak()?`${streak()} day streak`:""]].map(([v,n,x])=>`<button data-v="${v}" ${VIEW===v?'class="cur" aria-current="page"':""}>${n}${x?` <small>${x}</small>`:""}</button>`).join("");
+  TABS.querySelectorAll("button").forEach(b=>b.onclick=()=>{VIEW=b.dataset.v;render();window.scrollTo(0,0);});
+}
+function drawView(){VIEW==="quiz"?(QUIZ?quizQ():quizSetup()):progress();}
+
+/* ---------- concept card extras ---------- */
+const playTop=g=>`<div class="trick"><span>Memory trick</span><div>${TRICKS[g]}</div></div><div class="viz"></div>`;
+const playEnd=g=>`<h3>Flashcards: say the answer, then tap</h3><div class="flips">${FLIPS[g].map(([a,b])=>`<button class="flip" aria-label="Flashcard: ${a.replace(/<[^>]+>/g,"")}"><span class="in"><span class="fa">${a}</span><span class="ba">${b}</span></span></button>`).join("")}</div>`;
+function mountPlay(g){const v=$m.querySelector(".viz");if(v)VIZ[g](v);$m.querySelectorAll(".flip").forEach(f=>f.onclick=()=>f.classList.toggle("on"));
+  const c=$n.querySelector(".cur");if(c&&innerWidth<=820)$n.scrollLeft=c.offsetLeft-60;}
+
+/* ---------- mark scheme comparison ---------- */
+const optList=l=>`<div class="olist">${l.map(([t,ok,why])=>`<div class="${ok?"ok":"no"}"><b>${ok?"Best answer":"0 marks"}</b><span>${t}${why?`<br><small>${why}</small>`:""}</span></div>`).join("")}</div>`;
+function cmpHTML(c){
+  if(c.list)return `<div class="cmp"><h3>Mark scheme: the best option, and the slip behind each wrong one</h3>${optList(c.list)}</div>`;
+  if(c.opts)return `<div class="cmp"><h3>Mark scheme: the best option, and the slip behind each wrong one</h3>${optList(c.opts.map((o,i)=>[`<b>${"ABCD"[i]}</b>&nbsp; ${o}`,"ABCD"[i]===c.ans,c.fb[i]]))}</div>`;
+  return `<div class="cmp"><h3>You are the examiner</h3><p>Three students answered this question. Decide the marks yourself, then tap to check.</p>${c.cards.map(([v,m,of,a,p],i)=>`<details class="ex ${v.toLowerCase()}"><summary><b>Student ${"ABC"[i]}</b><span class="exa">${a}</span><span class="tapme">Tap to see the marks (out of ${of})</span></summary><p class="verdict">${v} answer: ${m}/${of}</p><ul>${p.map(([k,w])=>`<li class="${k?"y":"n"}">${w}</li>`).join("")}</ul></details>`).join("")}</div>`;
+}
+
+/* ---------- quiz maker ---------- */
+function mastery(){ // last 20 answers per concept
+  const m={};NAMES.forEach(n=>m[n]=[]);
+  LOG.forEach(a=>Object.entries(a.by).forEach(([n,[r,t]])=>{if(m[n])for(let i=0;i<t;i++)m[n].push(i<r?1:0);}));
+  return Object.fromEntries(NAMES.map(n=>{const l=m[n].slice(-20);return [n,[l.reduce((a,b)=>a+b,0),l.length]];}));
+}
+const weakNames=()=>{const m=mastery();return NAMES.filter(n=>m[n][1]&&pct(...m[n])<80);};
+function FR(a,b){return `<span class="fr"><span>${a}</span><span>${b}</span></span>`;}
+function SET(rows){return `<div class="set">${rows.map(([l,t])=>`<div class="${l.startsWith("Answer")?"ans":""}"><b>${l}</b><span>${t}</span></div>`).join("")}</div>`;}
+function makeQ(concept,last){ // new numbers every time; retry until four clearly different options
+  for(let i=0;i<200;i++){const gi=Math.floor(Math.random()*GEN[concept].length);if(gi===last&&GEN[concept].length>1&&i<20)continue;
+    const x=MXQ(GEN[concept][gi]()),all=[x.a,...x.w.map(w=>w[0])];
+    if(new Set(all).size!==4)continue;
+    if(x.vals&&x.vals.slice(1).some(v=>Math.abs(v-x.vals[0])<=.04*Math.abs(x.vals[0])))continue;
+    return {...x,concept,gi,opts:[[x.a,1,""],...x.w.map(w=>[w[0],0,w[1]])].sort(()=>Math.random()-.5)};}
+  throw new Error("no valid question for "+concept);
+}
+function makeQuiz(concepts,n,type){
+  const last={};let bag=[];const qs=[];
+  while(qs.length<n){if(!bag.length)bag=concepts.slice().sort(()=>Math.random()-.5);const c=bag.pop(),q=makeQ(c,last[c]);last[c]=q.gi;qs.push(q);}
+  return {qs,i:0,type,start:Date.now(),ans:[]};
+}
+function quizSetup(pre){
+  const m=mastery(),weak=weakNames(),on=pre||NAMES;
+  $m.innerHTML=`<div class="card"><h1>Quiz maker</h1><p>Pick your concepts. The numbers change every time, so you can't memorise the answers.</p>
+  ${S.name?"":`<h3>Your name</h3><input type="text" id="qnm" placeholder="your name">`}
+  <h3>Concepts</h3><div class="chips">${NAMES.map((n,i)=>`<label><input type="checkbox" value="${i}" ${on.includes(n)?"checked":""}><span>${n}${m[n][1]?` <i class="pill ${tone(pct(...m[n]))}">${pct(...m[n])}%</i>`:""}</span></label>`).join("")}</div>
+  <div class="btns"><button class="b" id="qall">All</button><button class="b" id="qnone">None</button>${weak.length?`<button class="b" id="qweak">Only my weak ones (${weak.length})</button>`:""}</div>
+  <h3>How many questions?</h3><div class="chips one">${[5,10,15,20].map(n=>`<label><input type="radio" name="qn" value="${n}" ${n===10?"checked":""}><span>${n}</span></label>`).join("")}</div>
+  <h3>Answer style</h3><div class="chips one"><label><input type="radio" name="qt" value="" checked><span>Choose A to D</span></label><label><input type="radio" name="qt" value="1"><span>Type the number (harder)</span></label></div>
+  <div class="btns"><button class="b pri" id="qgo">Make my quiz</button></div><p class="note" id="qmsg" role="alert"></p></div>`;
+  const cs=[...$m.querySelectorAll(".chips:not(.one) input")],set=f=>cs.forEach(c=>c.checked=f(NAMES[+c.value]));
+  byId("qall").onclick=()=>set(()=>true);byId("qnone").onclick=()=>set(()=>false);if(weak.length)byId("qweak").onclick=()=>set(n=>weak.includes(n));
+  byId("qgo").onclick=()=>{const c=cs.filter(x=>x.checked).map(x=>NAMES[+x.value]);if(!c.length){byId("qmsg").textContent="Tick at least one concept.";return;}
+    if(byId("qnm")){S.name=byId("qnm").value.trim();save();}
+    QUIZ=makeQuiz(c,+$m.querySelector("[name=qn]:checked").value,!!$m.querySelector("[name=qt]:checked").value);quizQ();window.scrollTo(0,0);};
+}
+/* accepts 0.0012, 1.2e-3, 1.2 x 10^-3 and 1.2×10−3 */
+function readNum(s){s=s.replace(/[−–]/g,"-").replace(/[,\s]/g,"");const fr=/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/.exec(s);if(fr)return fr[1]/fr[2];s=s.replace(/[x×*]10\^?\(?([-+]?\d+)\)?$/i,"e$1");return s!==""&&isFinite(+s)?+s:NaN;}
+function quizQ(){
+  const Q=QUIZ,q=Q.qs[Q.i],typed=Q.type&&q.num!==undefined;
+  $m.innerHTML=`<div class="card qz"><div class="qhead"><h2>Question ${Q.i+1} of ${Q.qs.length}</h2><span class="tag">${q.concept}</span><button class="b quit" id="quit">Quit</button></div>
+  <div class="timerbar"><div style="width:${Q.i/Q.qs.length*100}%"></div></div><p class="qq">${q.q}</p>
+  ${typed?`<form id="tf"><input type="text" id="ta" autocomplete="off" aria-label="Your answer"> <b>${q.unit}</b> <button class="b pri">Check</button><p class="note" id="tm">Type a number. Fractions like 3/4 or -5/2 are fine.</p></form>`:q.opts.map((o,k)=>`<button class="opt" data-k="${k}"><b>${"ABCD"[k]}</b>&nbsp; ${o[0]}</button>`).join("")}
+  <div id="qf" aria-live="polite"></div></div>`;
+  const finish=(ok,why)=>{Q.ans.push(ok?1:0);
+    byId("qf").innerHTML=`<div class="fb ${ok?"ok":"no"} pop"><b>${ok?"Correct!":"Not this time."}</b> ${why||""}${Array.isArray(q.sol)?SET([...q.sol,["Answer",`<b>${q.a}</b>`]])+`<p class="note">In the exam, write every line. A slip at the end can still leave you the method marks.</p>`:SET([["Why",q.sol],["Answer",`<b>${q.a}</b>`]])}<details class="why"><summary>Why each option is right or wrong</summary>${optList(q.opts)}</details>${ok?"":`<div class="trick"><span>Memory trick</span><div>${TRICKS[q.concept]}</div></div>`}</div><div class="btns"><button class="b pri" id="qnx">${Q.i+1<Q.qs.length?"Next question":"See my result"}</button></div>`;
+    $m.querySelector(".timerbar div").style.width=(Q.i+1)/Q.qs.length*100+"%";
+    byId("qnx").onclick=()=>{Q.i++;Q.i<Q.qs.length?quizQ():quizEnd();window.scrollTo(0,0);};byId("qnx").focus({preventScroll:true});byId("qf").scrollIntoView({behavior:CALM?"auto":"smooth",block:"nearest"});};
+  if(typed){byId("tf").onsubmit=e=>{e.preventDefault();const v=readNum(byId("ta").value);if(isNaN(v)){byId("tm").textContent="Type a number, for example -3, 0.75 or 3/4.";return;}
+    byId("ta").disabled=true;$m.querySelector("#tf button").disabled=true;finish(Math.abs(v-q.num)<=q.tol,`You typed ${clean(byId("ta").value)}.`);};byId("ta").focus({preventScroll:true});}
+  else $m.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const o=q.opts[+b.dataset.k];$m.querySelectorAll(".opt").forEach((x,k)=>{x.disabled=true;if(q.opts[k][1])x.classList.add("ok");});if(!o[1])b.classList.add("no");finish(!!o[1],o[2]);});
+  const quit=byId("quit");quit.onclick=()=>{if(quit.dataset.sure){QUIZ=null;quizSetup();}else{quit.dataset.sure=1;quit.textContent="Tap again to quit";}};
+}
+function quizEnd(){
+  const Q=QUIZ,by={};Q.qs.forEach((q,i)=>{const b=by[q.concept]||(by[q.concept]=[0,0]);b[0]+=Q.ans[i];b[1]++;});
+  const now=new Date(),a={d:dayKey(now),t:now.toTimeString().slice(0,5),r:Q.ans.reduce((x,y)=>x+y,0),n:Q.qs.length,by,min:Math.max(1,Math.round((Date.now()-Q.start)/60000)),typed:Q.type,sent:false};
+  LOG.push(a);saveLog();QUIZ=null;drawTabs();showResult(LOG.length-1);
+}
+const rows=by=>Object.entries(by).map(([n,[r,t]])=>`<div class="mrow"><span>${n}</span><div class="mbar"><div class="${tone(pct(r,t))}" style="--w:${pct(r,t)}%"></div></div><b>${r}/${t}</b></div>`).join("");
+function resultText(i){
+  const a=LOG[i],today=LOG.slice(0,i+1).filter(x=>x.d===a.d).length,weak=Object.entries(a.by).filter(([,[r,t]])=>pct(r,t)<80).map(([n])=>n);
+  return `${TOPIC_NAME} quiz: ${clean(S.name)||"Student"}\n${dayName(a.d)}, ${a.t}. Attempt ${today} today, ${i+1} in total\nScore: ${a.r}/${a.n} (${pct(a.r,a.n)}%) in ${a.min} min${a.typed?", typed answers":""}\n\n${Object.entries(a.by).map(([n,[r,t]])=>`- ${n}: ${r}/${t}`).join("\n")}\n\n${weak.length?"Needs work: "+weak.join(", "):"No weak concepts this time."}\n\n${daysText()}`;
+}
+function sendBtn(id,label,text,mark){return {html:`<a class="b pri send" id="${id}" href="${wa(text)}" target="_blank" rel="noopener">${label}</a>`,bind(){byId(id).addEventListener("click",()=>{mark.forEach(a=>a.sent=true);saveLog();setTimeout(()=>{const n=byId("sentmsg");if(n)n.textContent="WhatsApp opened. Press send there to finish.";},300);});}};}
+function showResult(i){
+  const a=LOG[i],p=pct(a.r,a.n),s=sendBtn("snd","Send result to Sir on WhatsApp",resultText(i),[a]),miss=Object.entries(a.by).filter(([,[r,t]])=>r<t).map(([n])=>n);
+  $m.innerHTML=`<div class="card"><h1>${p>=80?"Great work":p>=50?"Getting there":"Good practice"}${S.name?", "+clean(S.name):""}!</h1>
+  <div class="ring ${tone(p)}" style="--p:${p}"><b>${a.r}/${a.n}</b><small>${p}%</small></div><h3>By concept</h3>${rows(a.by)}
+  <div class="btns">${s.html}${miss.length?`<button class="b" id="again2">Practise what I missed</button>`:""}<button class="b" id="newq">New quiz</button></div><p class="note" id="sentmsg" role="status">Send every attempt, even the bad ones. That is how Sir knows what to teach next.</p></div>`;
+  s.bind();byId("newq").onclick=()=>quizSetup();if(miss.length)byId("again2").onclick=()=>quizSetup(miss);
+}
+
+/* ---------- day by day progress ---------- */
+function days(){const d={};LOG.forEach(a=>{const x=d[a.d]||(d[a.d]={r:0,n:0,k:0});x.r+=a.r;x.n+=a.n;x.k++;});return d;}
+function lastDays(n){return Array.from({length:n},(_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(n-1-i));return dayKey(d);});}
+function streak(){const d=days(),d0=new Date();d0.setHours(12,0,0,0);let n=0;if(!d[dayKey(d0)])d0.setDate(d0.getDate()-1);while(d[dayKey(d0)]){n++;d0.setDate(d0.getDate()-1);}return n;}
+function daysText(){const d=days(),l=lastDays(7).filter(k=>d[k]);return `Last 7 days (${l.length} of 7 practised):\n`+l.map(k=>`- ${dayName(k)}: ${d[k].r}/${d[k].n} (${pct(d[k].r,d[k].n)}%), ${d[k].k} quiz${d[k].k>1?"zes":""}`).join("\n");}
+function progress(){
+  const d=days(),l=lastDays(14),mx=Math.max(10,...l.map(k=>d[k]?d[k].n:0)),m=mastery(),un=LOG.filter(a=>!a.sent),done=S.q.filter(x=>x.finished).length;
+  if(!LOG.length){$m.innerHTML=`<div class="card"><h1>My progress</h1><p>No quizzes yet. Finish one and your chart starts here.</p><div class="btns"><button class="b pri" id="pq">Make a quiz</button></div></div>`;byId("pq").onclick=()=>{VIEW="quiz";render();};return;}
+  const seen=Object.fromEntries(NAMES.filter(n=>m[n][1]).map(n=>[n,m[n]])),weak=weakNames();
+  const text=`${TOPIC_NAME} progress: ${clean(S.name)||"Student"}\nStreak: ${streak()} day${streak()===1?"":"s"}. Walkthrough: ${done}/${PAPER.length} questions\n\n${daysText()}\n\nBy concept (last 20 answers):\n${Object.entries(seen).map(([n,[r,t]])=>`- ${n}: ${pct(r,t)}%`).join("\n")}\n\n${weak.length?"Needs work: "+weak.join(", "):"No weak concepts."}`;
+  const s=sendBtn("snd","Send progress to Sir on WhatsApp",text,un);
+  $m.innerHTML=`<div class="card"><h1>My progress</h1><div class="stats"><div><b>${streak()}</b>day streak</div><div><b>${LOG.length}</b>quizzes</div><div><b>${LOG.reduce((x,a)=>x+a.n,0)}</b>questions</div><div><b>${pct(LOG.reduce((x,a)=>x+a.r,0),LOG.reduce((x,a)=>x+a.n,0))}%</b>correct</div></div>
+  <h3>Last 14 days</h3><div class="days">${l.map(k=>{const x=d[k],p=x?pct(x.r,x.n):0;return `<div title="${dayName(k)}: ${x?`${x.r}/${x.n}`:"no quiz"}"><small>${x?p+"%":""}</small><i class="${x?tone(p):"z"}" style="--h:${x?Math.max(6,x.n/mx*100):2}%"></i><small>${+k.slice(8)}</small></div>`;}).join("")}</div><p class="note">Taller bar = more questions. Green 80% or more, amber 50% or more, red below 50%.</p>
+  <h3>Concept strength (last 20 answers)</h3>${rows(seen)}
+  <div class="btns">${s.html}${weak.length?`<button class="b" id="pw">Practise weak concepts</button>`:""}</div><p class="note" id="sentmsg" role="status">${un.length?`${un.length} result${un.length>1?"s":""} not sent to Sir yet.`:""}</p>
+  <h3>Every attempt</h3><table><tr><th>Day</th><th>Time</th><th>Score</th><th>Sent</th></tr>${LOG.map(a=>`<tr><td>${dayName(a.d)}</td><td>${a.t}</td><td><span class="pill ${tone(pct(a.r,a.n))}">${a.r}/${a.n}</span></td><td>${a.sent?"Yes":"No"}</td></tr>`).reverse().slice(0,30).join("")}</table></div>`;
+  s.bind();if(weak.length)byId("pw").onclick=()=>{VIEW="quiz";QUIZ=null;render();quizSetup(weak);};
+}
+render();
+
+</script>
+</body>
+</html>

@@ -9,6 +9,8 @@ const PUBLIC_ROUTES = [
   "/admissions",
   "/contact",
   "/blog",
+  "/learn",
+  "/walkthroughs",
   "/ai-learning-programs",
   "/login",
   "/register",

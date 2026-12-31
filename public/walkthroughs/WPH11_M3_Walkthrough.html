@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WPH11 Unit 1 Past-Paper Walkthrough | The Classes</title>
+<style>
+:root{--navy:#14213d;--teal:#0f8b8d;--teal2:#e3f4f4;--amber:#f4a259;--amb2:#fdf1e4;--red:#c0392b;--red2:#fbeaea;--green:#2e8b57;--green2:#e7f5ec;--ink:#1d2433;--mute:#5d6678;--line:#dde2ea;--bg:#f5f7fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.55}
+header{background:var(--navy);color:#fff;padding:10px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header .brand{font-weight:700;letter-spacing:.3px}
+header .brand small{font-weight:400;opacity:.75;margin-left:8px}
+header .sp{flex:1}
+.clock{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.1);padding:4px 10px;border-radius:6px;font-size:15px}
+.clock b{font-size:17px}
+.clock.over b{color:#ff8a7a}
+.ctrl{display:flex;align-items:center;gap:8px;font-size:14px}
+.ctrl select,.ctrl button{font:inherit;font-size:14px}
+.wrap{display:grid;grid-template-columns:230px 1fr;gap:22px;max-width:1180px;margin:20px auto;padding:0 18px}
+nav{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;align-self:start;position:sticky;top:70px}
+nav h4{margin:4px 6px 8px;font-size:13px;text-transform:uppercase;color:var(--mute);letter-spacing:.6px}
+nav button{display:flex;width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:6px;cursor:pointer;font:inherit;font-size:14px;gap:8px;align-items:center;color:var(--ink)}
+nav button:hover{background:var(--bg)}
+nav button.cur{background:var(--teal2);font-weight:600}
+nav .dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+nav .dot.done{background:var(--green)}
+nav .dot.part{background:var(--amber)}
+nav .mk{margin-left:auto;color:var(--mute);font-size:12px}
+main{min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin-bottom:18px}
+.qhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.tag{background:var(--teal2);color:var(--teal);font-weight:600;font-size:13px;padding:3px 10px;border-radius:20px}
+.tag.m{background:var(--amb2);color:#a85d12}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:21px;margin:0}
+h3{font-size:17px;margin:18px 0 8px;color:var(--teal)}
+.qtext p{margin:8px 0}
+.qtext .pt{display:flex;gap:10px;margin:10px 0}
+.qtext .pt .l{font-weight:700;min-width:26px}
+.qtext .pt .mks{margin-left:auto;color:var(--mute);white-space:nowrap}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button.b{font:inherit;font-size:15px;border-radius:8px;padding:9px 16px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+button.b:hover{border-color:var(--teal)}
+button.b.pri{background:var(--teal);color:#fff;border-color:var(--teal)}
+button.b.pri:hover{background:#0c7476}
+button.b.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+.hint{background:var(--amb2);border-left:4px solid var(--amber);padding:10px 14px;border-radius:6px;margin-top:12px}
+.hint b{color:#a85d12}
+.step{border-left:4px solid var(--teal);background:#fbfdfd;padding:10px 14px;margin:10px 0;border-radius:6px;display:flex;gap:12px;align-items:flex-start}
+.step .txt{flex:1}
+.step .code{background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:5px;white-space:nowrap;margin-top:3px}
+.step.tip{border-left-color:var(--amber);background:var(--amb2)}
+.step.tip .code{background:var(--amber)}
+.check{border:2px dashed var(--teal);border-radius:10px;padding:12px 16px;margin:12px 0}
+.new{animation:fade .35s}
+.check .cq{font-weight:600;margin-bottom:8px}
+.check .ck{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--teal);font-weight:700;margin-bottom:4px}
+.qdone{background:var(--green2);border-radius:8px;padding:10px 14px;width:100%}
+.opt{display:block;width:100%;text-align:left;font:inherit;margin:6px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.opt:hover{border-color:var(--teal)}
+.opt.ok{background:var(--green2);border-color:var(--green)}
+.opt.no{background:var(--red2);border-color:var(--red)}
+.fb{margin-top:6px;padding:8px 12px;border-radius:6px;font-size:15px}
+.fb.ok{background:var(--green2)}
+.fb.no{background:var(--red2)}
+.marks label{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:6px;cursor:pointer}
+.marks label:hover{background:var(--bg)}
+.marks .code{background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:5px;margin-top:3px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}
+.legend .code{background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:5px;justify-self:start}
+.note{font-size:14px;color:var(--mute)}
+.src{background:var(--teal2);border-radius:8px;padding:10px 14px;margin:6px 0 12px}
+.src .lab{font-weight:700;color:var(--teal)}
+.src .open{margin-top:4px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.15;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.rt{border-top:1.5px solid currentColor;padding:0 2px;margin-left:1px}
+sup{font-size:.72em}
+.timerbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px}
+.timerbar div{height:100%;background:var(--teal);width:0;transition:width .5s}
+.timerbar.over div{background:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+th{color:var(--mute);font-weight:600;font-size:13px;text-transform:uppercase}
+.big{font-size:44px;font-weight:700;color:var(--teal);line-height:1}
+.pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:13px;font-weight:600}
+.pill.g{background:var(--green2);color:var(--green)}
+.pill.a{background:var(--amb2);color:#a85d12}
+.pill.r{background:var(--red2);color:var(--red)}
+input[type=text]{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;width:260px}
+svg.sk{display:block;margin:8px 0;background:#fff;border:1px solid var(--line);border-radius:8px}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}nav{position:static}}
+:root{--acc:#654a96}
+header{background:var(--acc);position:static}
+.tabs{position:sticky;top:0;z-index:6;display:flex;gap:6px;background:#fff;border-bottom:1px solid var(--line);padding:8px 18px;justify-content:center}
+.tabs button{font:inherit;font-weight:600;border:0;background:none;padding:8px 16px;border-radius:20px;cursor:pointer;color:var(--mute)}
+.tabs button.cur{background:var(--acc);color:#fff}.tabs small{font-weight:400;opacity:.85}
+nav{top:72px;max-height:calc(100vh - 90px);overflow:auto}nav h4{margin:12px 0 4px}nav button small{opacity:.7}
+body:not([data-view=""]) nav{display:none}body:not([data-view=""]) .wrap{grid-template-columns:minmax(0,760px);justify-content:center}
+button:focus-visible,a:focus-visible,.node:focus-visible,input:focus-visible+span{outline:3px solid #f4a259;outline-offset:2px}
+details.concept{border-left:5px solid var(--acc)}details.concept summary{cursor:pointer;font-weight:700;color:var(--acc)}
+details.concept th,details.concept td{border:1px solid #d5dbe5;padding:5px 8px}
+.trap{background:#fdecea;border-left:4px solid var(--red);padding:8px 10px;border-radius:0 6px 6px 0}
+.trick{background:#fff7d6;border:2px dashed #e5b800;border-radius:12px;padding:12px 14px;margin:14px 0}.trick span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#7a5b00}
+.viz{background:#eef6fc;border-radius:14px;padding:14px 16px;margin:14px 0;text-align:center}.viz svg{width:100%;max-width:420px;height:auto;overflow:hidden}
+.viz .vt{margin:0 0 8px;font-weight:600}.viz .vout{min-height:1.6em;margin:8px 0 0}.viz .veq{font-size:19px;margin:10px 0}.viz label{display:block;margin:8px 0;font-size:15px}.viz input[type=range]{width:100%;max-width:420px;display:block;margin:4px auto}
+.vbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.vbtns .b{padding:6px 12px}.vbtns .b[aria-pressed=true]{background:var(--acc);color:#fff}
+.win{color:var(--green);display:inline-block;animation:pop .45s}.op{background:var(--acc);color:#fff;border-radius:6px;padding:1px 8px}
+.ln{stroke:#a9c8e2;stroke-width:3;stroke-dasharray:6 6;animation:dash 1.2s linear infinite}.hub{fill:var(--acc)}.ht{fill:#fff;font-weight:700;font-size:15px;text-anchor:middle}
+.node{cursor:pointer}.node rect{fill:#fff;stroke:var(--acc);stroke-width:2;transition:fill .2s}.node text{text-anchor:middle;font-weight:600;fill:var(--ink)}.node.on rect{fill:#ffe38a}.ball{fill:#e4572e}
+.aeb{height:34px;border-radius:17px;background:#f0b8ae;overflow:hidden;margin:8px 0}.aeb .use{height:100%;width:0;background:var(--green);transition:width .9s cubic-bezier(.3,1.3,.5,1)}
+.stp{display:inline-flex;align-items:center;gap:4px;margin:0 3px}.stp .b{width:36px;height:36px;padding:0;font-size:18px}
+.arow{display:grid;grid-template-columns:24px 1fr 64px 1fr;gap:6px;align-items:center;padding:6px 8px;border-radius:8px;margin:4px 0;background:#fbeaea;transition:background .3s;font-size:14px}.arow.eq{background:#d8f1e1}.arow span{overflow-wrap:anywhere;color:var(--acc);letter-spacing:1px}.arow span:nth-child(3){color:var(--ink);font-weight:700}
+.beak{position:relative;height:130px;max-width:240px;margin:0 auto;border:3px solid #7fa8c9;border-top:0;border-radius:0 0 18px 18px;background:linear-gradient(#fff 12%,#cfe8f8 12%)}.dots{position:absolute;inset:24px 10px 10px}.dots i{position:absolute;width:7px;height:7px;border-radius:50%;background:#e4572e;transition:opacity .3s;animation:bob 2.4s ease-in-out infinite}
+.rhyme{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.rhyme span{padding:5px 12px;border-radius:16px;background:#fff;color:var(--mute);transition:.3s;font-size:14px}.rhyme span.on{background:#ffe38a;color:var(--ink);font-weight:700}
+.eft{margin:10px 0}.eft td{font-size:14px}.mols i{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font-style:normal;font-size:13px;font-weight:700;color:#fff;animation:pop .45s both;margin:1px}.aC{background:#333}.aH{background:#6b8fb0}.aO{background:#d43c2c}
+.cyl{fill:#fff;stroke:#7fa8c9;stroke-width:4}.pis{transition:transform .35s}.pis rect{fill:#5d6678}.gas{fill:#e4572e}
+.arm{transition:transform .8s cubic-bezier(.3,1.4,.5,1)}.arm line{stroke:#5d6678;stroke-width:5}.arm .end circle{fill:#fff;stroke:var(--acc);stroke-width:3}.al{text-anchor:middle;dominant-baseline:central;font-weight:700;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}.lp ellipse{fill:#ffe38a;stroke:#e5b800}.lp circle{fill:#333}.arm line,.arm .end,.arm .lp{transition:opacity .4s}
+.arm[data-t=b] .lp,.arm[data-t=l] .end,.arm[data-t=l] line,.arm[data-t=x]>*{opacity:0}.cen{fill:var(--acc)}.ct{fill:#fff;text-anchor:middle;font-weight:700;font-size:18px}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.flip{height:112px;border:0;background:none;padding:0;cursor:pointer;font:inherit;font-size:15px;perspective:700px}.flip .in{display:block;position:relative;height:100%;transition:transform .55s;transform-style:preserve-3d}.flip.on .in{transform:rotateY(180deg)}
+.fa,.ba{position:absolute;inset:0;display:grid;place-items:center;padding:10px;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden}.fa{background:var(--acc);color:#fff}.ba{background:#ffe38a;color:var(--ink);transform:rotateY(180deg);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips input{position:absolute;opacity:0}.chips label{cursor:pointer;position:relative}.chips label>span{display:block;padding:8px 14px;border:2px solid var(--line);border-radius:20px;background:#fff;font-size:15px}.chips input:checked+span{border-color:var(--acc);background:#e6f1fa;font-weight:600}.chips i{font-style:normal}
+.qq{font-size:20px;margin:18px 0}.quit{margin-left:auto}.opt:disabled{cursor:default;color:var(--ink)}#ta{width:200px}a.b{text-decoration:none;display:inline-block;font-size:15px;border-radius:8px;padding:9px 16px;background:var(--teal);color:#fff}a.send{background:#157a43}
+.opt.no{animation:shake .4s}.pop,.new{animation:pop .4s}.step .code{animation:pop .5s}
+.ring{--p:0;width:150px;height:150px;border-radius:50%;margin:14px auto;display:grid;place-content:center;text-align:center;background:radial-gradient(#fff 60%,transparent 61%),conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);animation:pop .6s}.ring b{font-size:32px;line-height:1}
+.g{--c:#2e8b57}.a{--c:#f4a259}.r{--c:#c0392b}.z{--c:#dde2ea}
+.mrow{display:grid;grid-template-columns:minmax(120px,240px) 1fr 52px;gap:10px;align-items:center;margin:8px 0;font-size:15px}.mbar{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.mbar div{height:100%;width:var(--w);background:var(--c);animation:grow .8s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-size:14px}.stats div{background:#eef6fc;border-radius:12px;padding:12px 4px}.stats b{display:block;font-size:28px;color:var(--acc)}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;height:170px}.days div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;min-width:0}.days i{display:block;width:100%;max-width:30px;height:calc(var(--h)*.75);background:var(--c);border-radius:5px 5px 0 0;transform-origin:bottom;animation:rise .7s}.days small{font-size:11px;color:var(--mute)}
+@keyframes pop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.04)}100%{transform:none;opacity:1}}@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}@keyframes bob{50%{transform:translateY(-7px)}}@keyframes dash{to{stroke-dashoffset:-12}}@keyframes grow{from{width:0}}@keyframes rise{from{transform:scaleY(0)}}
+.step .lb{flex:none;width:118px;font-weight:700;color:var(--acc);font-size:14px;padding-top:2px}
+.set{margin:10px 0;border:1px solid #cfe0ee;border-radius:10px;overflow:hidden;background:#fff}.set>div{display:grid;grid-template-columns:112px 1fr;gap:10px;padding:9px 12px;align-items:center;border-top:1px solid #e6eef5}.set>div:first-child{border-top:0}.set>div>b:first-child{color:var(--acc);font-size:14px}.set .ans{background:#e7f5ec}
+.why{margin-top:8px}.why summary{cursor:pointer;font-weight:600}.olist>div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:8px 12px;margin:6px 0;border-radius:8px;background:#fbeaea}.olist>div.ok{background:#e7f5ec}.olist>div>b{font-size:13px;color:#a8281b}.olist>.ok>b{color:#1c6b40}
+.cmp{border-top:2px solid var(--line);margin-top:16px}.ex{border:2px solid var(--line);border-radius:12px;margin:10px 0;padding:12px 14px;background:#fff}.ex summary{cursor:pointer;list-style:none;display:grid;gap:6px}.ex summary::-webkit-details-marker{display:none}.exa{background:#fffdf3;border-left:4px solid #e5b800;padding:8px 12px;line-height:2}.tapme{font-size:14px;color:var(--acc);font-weight:600}.ex[open] .tapme{display:none}
+.verdict{display:inline-block;margin:10px 0 4px;padding:4px 14px;border-radius:16px;font-weight:700;color:#fff;animation:pop .4s}.ex.best .verdict{background:#1c6b40}.ex.middle .verdict{background:#9a5a0c}.ex.worst .verdict{background:#a8281b}.ex.best[open]{border-color:#2e8b57}.ex.middle[open]{border-color:#f4a259}.ex.worst[open]{border-color:#c0392b}
+.ex ul{list-style:none;padding:0;margin:6px 0}.ex li{padding:4px 0 4px 28px;position:relative}.ex li::before{position:absolute;left:4px;font-weight:700}.ex .y::before{content:"✓";color:#1c6b40}.ex .n::before{content:"✗";color:#a8281b}
+.topics{font-size:14px;display:flex;gap:4px;align-items:center}.topics a,.topics b{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;color:#fff;text-decoration:none}.topics a{background:rgba(255,255,255,.2)}.topics b{background:#fff;color:var(--acc)}
+.orb{fill:none;stroke:#b9c9d8;stroke-dasharray:3 4}.spin{animation:spin linear infinite}.nuc{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle}.sm{font-size:12px;text-anchor:middle;fill:var(--ink)}.gl{stroke:var(--acc);stroke-width:2.5}
+.orbs{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin:10px 0}.obx{display:flex;align-items:center;gap:3px}.obx i{width:30px;height:30px;display:inline-grid;place-items:center;border:2px solid var(--acc);border-radius:5px;background:#fff;font-style:normal;letter-spacing:-1px}
+.acc{fill:var(--acc)}.accs{stroke:var(--acc);stroke-width:4;fill:none}.org{fill:#e4572e}.orgs{stroke:#e4572e;stroke-width:3;fill:none}.grs{stroke:#5d6678;stroke-width:4;fill:none}.tx{font-size:16px;font-weight:700;text-anchor:middle;fill:var(--ink)}.txw{font-size:15px;font-weight:700;text-anchor:middle;fill:#fff}.draw{stroke-dasharray:200;animation:draw 1s both}.slide{transition:transform .8s}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes draw{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
+@media (max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);margin:12px auto;padding:0 10px;gap:12px}.card{padding:16px}
+nav{display:flex;overflow-x:auto;gap:4px;padding:6px;max-height:none}nav h4,nav button small{display:none}nav button{width:auto;flex:none}.tabs{padding:6px 4px;gap:2px}.tabs button{padding:8px 10px;font-size:15px}.tabs small{display:none}.stats{grid-template-columns:repeat(2,1fr)}.mrow{grid-template-columns:1fr 50px}.mrow span{grid-column:1/-1}.step{flex-wrap:wrap}.step .lb{width:100%;padding:0}.set>div,.olist>div{grid-template-columns:1fr;gap:2px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.topics{flex-wrap:wrap}.viz svg .sm{font-size:15px}
+.mg{width:110px;height:70px;vertical-align:middle;background:#fff;border-radius:6px}.mgx{stroke:#5d6678;stroke-width:1.6;fill:none}.mgl{stroke:var(--acc);stroke-width:3;fill:none}
+.gl2{stroke:#e4572e;stroke-width:2.5}.dsh{stroke:#8a94a6;stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.step .txt,.exa,.set span,.opt{overflow-wrap:anywhere}
+</style>
+<script>(()=>{const wa=u=>String(u).startsWith("https://wa.me/")&&!navigator.onLine,go=u=>{const x=new URL(u),t=x.searchParams.get("text")||"";try{navigator.clipboard.writeText(t).catch(()=>{});}catch(e){}location.href="whatsapp://send?phone="+x.pathname.slice(1)+"&text="+encodeURIComponent(t);},o=window.open.bind(window);
+window.open=(u,...a)=>wa(u)?(go(u),null):o(u,...a);
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a");if(a&&wa(a.href)){e.preventDefault();go(a.href);}});})();</script></head>
+<body>
+<header>
+  <div class="brand">The Classes<small>WPH11 Physics Unit 1 &middot; M3 Walkthrough</small></div>
+  <div class="sp"></div>
+  <div class="ctrl">
+    <label><input type="checkbox" id="voiceOn" checked> Voice</label>
+    <select id="rate" title="Speaking speed"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Fast</option></select>
+    <button class="b" id="stopBtn" style="padding:4px 10px">Stop voice</button>
+  </div>
+</header>
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<script>
+"use strict";
+const T=(t,m)=>({t,m:m?"1 mark":""});
+const M=t=>T(t,1);
+const TIP=tip=>({tip});
+const SVG=svg=>({svg});
+const CK=(k,q,o)=>({c:{k,q,o}});
+/* Helpers shared by every topic file. */
+const G=(n,page,group,session,marks,about,hints,steps)=>({n,page,group,topic:session,marks,src:session,hints,steps,
+ q:'<div class="src"><div><span class="lab">'+n+' · '+session+' · '+marks+' mark'+(marks>1?"s":"")+'</span></div><div class="open">Open your <b>Topical Booklet</b> at <b>page '+page+'</b>, question <b>'+n+'</b>.</div></div><p>'+about+'</p>'});
+const GM=(n,page,group,session,about,hint,opts,ans,fb,method)=>G(n,page,group,session,1,about,[hint],
+ [CK(group,"Which option is correct?",opts.map((o,i)=>["<b>"+"ABCD"[i]+"</b>&nbsp; "+o,"ABCD"[i]===ans?1:0,fb[i]])),...method,{cmp:{opts,ans,fb}}]);
+const FS=(l,t,m)=>({l,t,m:m?"1 mark":""});
+/* sample answers: [verdict, marks, out of, what the student wrote, [[1 or 0, why]...]] marked from the official scheme */
+const CMP=(...cards)=>({cmp:{cards}});
+/* a June 2025 question already written in wch11_paper.js (JUN), re-used under its study-guide number */
+const JQ=(n,page,group,jn,extra=[],about)=>{const j=JUN.find(q=>q.n===jn),c=j.steps[0].c,one=j.marks===1&&c&&c.o.length===4;
+ return G(n,page,group,"June 2025 · Q"+jn.replace(/\(.*/,""),j.marks,about||j.about,j.hints,[...j.steps,...(one?[{cmp:{list:c.o}}]:[]),...extra]);};
+
+/* concept notes sit above the questions of their group; open on the first one */
+const CONCEPT=i=>{const g=PAPER[i].group,first=i===0||PAPER[i-1].group!==g,ns=PAPER.filter(q=>q.group===g).map(q=>q.n);
+ return '<details class="card concept"'+(first&&S.q[i].phase==="attempt"?" open":"")+'><summary>Concept notes: '+g+' <span class="note">(for '+ns.join(", ")+')</span></summary>'+playTop(g)+CONCEPTS[g]+(SETOUT[g]?'<h3>How to set it out</h3>'+SETOUT[g]:'')+playEnd(g)+'</details>';};
+
+/* ---------- visuals ---------- */
+const btnRow=(names,on)=>'<div class="vbtns">'+names.map((n,i)=>`<button class="b" data-v="${i}" aria-pressed="${i===on}">${n}</button>`).join("")+'</div>';
+const onRow=(el,fn)=>{const bs=[...el.querySelectorAll(".vbtns .b")];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute("aria-pressed",x===b));fn(+b.dataset.v);});};
+/* tap buttons, show a picture and a line of text: items = [button, svg inner html, text] */
+const showViz=(el,title,items,box="0 0 400 200",start=0)=>{el.innerHTML=`<p class="vt">${title}</p>${btnRow(items.map(x=>x[0]),start)}<svg viewBox="${box}" role="img"></svg><p class="vout" aria-live="polite"></p>`;
+ const go=i=>{el.querySelector("svg").innerHTML=items[i][1];el.querySelector(".vout").innerHTML=items[i][2];};onRow(el,go);go(start);};
+/* molecule sketch: item = [name, shape, angle, centre, outer, [[degrees, b|l]...], pairs in words] */
+function shapeViz(el,title,m,start){
+  el.innerHTML=`<p class="vt">${title}</p>${btnRow(m.map(x=>x[0]),start)}<svg viewBox="-110 -105 220 210" aria-label="Molecule sketch">${Array.from({length:6},()=>'<g class="arm"><line x1="22" y1="0" x2="62" y2="0"/><g class="end"><circle cx="78" cy="0" r="17"/><text class="al"></text></g><g class="lp"><ellipse cx="46" cy="0" rx="22" ry="15"/><circle cx="46" cy="-5" r="3.5"/><circle cx="46" cy="5" r="3.5"/></g></g>').join("")}<circle r="24" class="cen"/><text class="ct" y="6"></text></svg><p class="vout" aria-live="polite"></p><p class="note">Flat sketch: most real molecules are 3D.</p>`;
+  const arms=[...el.querySelectorAll(".arm")];
+  const go=i=>{const x=m[i];el.querySelector(".ct").textContent=x[3];arms.forEach((a,k)=>{const [d,t]=x[5][k]||[90,"x"];a.style.transform=`rotate(${d}deg)`;a.dataset.t=t;const l=a.querySelector(".al");l.textContent=x[4];l.style.transform=`translate(78px,0) rotate(${-d}deg)`;});
+    el.querySelector(".vout").innerHTML=`<b>${x[0]}</b>: ${x[6]} → ${x[1]}, <b class="win">${x[2]}</b>`;};
+  onRow(el,go);go(start);
+}
+/* step player: steps = [label, html] */
+function stepViz(el,title,steps,draw){let k=0;
+  el.innerHTML=`<p class="vt">${title}</p><div class="rhyme">${steps.map(s=>`<span>${s[0]}</span>`).join("")}</div><div class="stage"></div><p class="vout" aria-live="polite"></p><button class="b pri">Next step</button>`;
+  const go=()=>{el.querySelectorAll(".rhyme span").forEach((s,i)=>s.className=i===k?"on":"");el.querySelector(".stage").innerHTML=draw(k);el.querySelector(".vout").innerHTML=steps[k][1];el.querySelector("button").textContent=k===steps.length-1?"Play again":"Next step";};
+  el.querySelector("button").onclick=()=>{k=(k+1)%steps.length;go();};go();}
+
+/* ---------- quiz question generators ----------
+   num(question, answer, unit, [[wrong value, why]...], working)   txt(question, answer, [[wrong, why]...], working) */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const mix=a=>a.slice().sort(()=>Math.random()-.5);
+const fmt=x=>{if(x===0)return "0";const a=Math.abs(x);if(a>=.01&&a<999.5)return String(x.toPrecision(3));let e=Math.floor(Math.log10(a)),m=(x/10**e).toPrecision(3);if(+m>=10){e++;m=(x/10**e).toPrecision(3);}return `${m} × 10<sup>${String(e).replace("-","−")}</sup>`;};
+const num=(q,a,unit,w,sol)=>({q,num:a,unit,a:fmt(a)+unit,w:w.map(([v,y])=>[fmt(v)+unit,y]),vals:[a,...w.map(x=>x[0])],sol});
+const txt=(q,a,w,sol)=>({q,a,w,sol});
+/* fixed-wording bank: rows of [question, answer, [wrong or [wrong, why]...], reason] */
+const BANK=rows=>()=>{const [q,a,w,s]=pick(rows);return txt(q,a,mix(w).slice(0,3).map(x=>Array.isArray(x)?x:[x,""]),s);};
+const L=6.02e23;
+const sb=n=>n===1?"":`<sub>${n}</sub>`;
+const alkane=n=>`C${sb(n)}H${sb(2*n+2)}`,alkene=n=>`C${sb(n)}H${sb(2*n)}`;
+const HASH=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h;};
+const MIXUP=(o,seed)=>o.map(x=>[HASH(seed+x[0])%9973,x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+
+/* Made by index.py from the two WPH11 PDFs. name:[topic, booklet page, marks, answer letter, context, worked-solutions page] */
+const IDX={
+"Jan 2022 Q1":["M1", 3, 1, "A", "Displacement-time graph", 2],
+"Jan 2022 Q3":["M1", 4, 1, "A", "v-t to s-t graph", 2],
+"Jan 2022 Q5":["M1", 5, 1, "C", "Falling object on the Moon", 2],
+"Jun 2022 Q5":["M1", 5, 1, "B", "g experiment error", 2],
+"Jun 2022 Q8":["M1", 6, 1, "D", "Areas under v-t graph", 2],
+"Oct 2022 Q1":["M1", 6, 1, "B", "Area under v-t graph", 2],
+"Oct 2022 Q4":["M1", 7, 1, "A", "a-t to v-t graph", 2],
+"Jan 2023 Q4":["M1", 8, 1, "D", "Accurate g measurement", 3],
+"Jan 2023 Q5":["M1", 8, 1, "C", "Racing car suvat", 3],
+"Jan 2023 Q7":["M1", 9, 1, "B", "Ball thrown up graphs", 3],
+"Jun 2023 Q6":["M1", 10, 1, "B", "g from graph gradient", 3],
+"Jun 2023 Q7":["M1", 10, 1, "D", "Car acceleration suvat", 3],
+"Jun 2024 Q2":["M1", 11, 1, "C", "Interpreting v-t graph", 3],
+"Jun 2024 Q8":["M1", 11, 1, "A", "High value of g", 3],
+"Oct 2024 Q3":["M1", 12, 1, "D", "Average velocity from s-t graph", 3],
+"Jan 2025 Q2":["M1", 13, 1, "C", "Coin and feather", 4],
+"Jan 2025 Q5":["M1", 13, 1, "D", "Area under deceleration-time", 4],
+"Jan 2025 Q7":["M1", 14, 1, "C", "Graph method for g (CP1)", 4],
+"Jan 2025 Q8":["M1", 15, 1, "D", "Distance from v-t graph", 4],
+"Jun 2025 Q6":["M1", 16, 1, "B", "s-t graph, constant acceleration", 4],
+"Jun 2023 Q11":["M1", 17, 3, null, "Falling on Mars vs Earth", 4],
+"Jun 2023 Q12":["M1", 18, 5, null, "Diver displacement-time graph", 5],
+"Jun 2024 Q13":["M1", 20, 6, null, "Two racing cars", 5],
+"Oct 2024 Q14":["M1", 22, 6, null, "Strobe photo of falling ball (CP1)", 6],
+"Jun 2025 Q12":["M1", 24, 5, null, "Bike ride", 6],
+"Jan 2022 Q2":["M2", 27, 1, "D", "Vector/scalar table", 7],
+"Jan 2022 Q4":["M2", 28, 1, "C", "Parachutist resultant velocity", 7],
+"Jun 2022 Q3":["M2", 29, 1, "D", "Scalar quantity", 7],
+"Oct 2022 Q2":["M2", 29, 1, "C", "Vector quantity", 7],
+"Oct 2022 Q7":["M2", 30, 1, "C", "Vector addition diagram", 7],
+"Jan 2023 Q1":["M2", 30, 1, "C", "Scalar quantity", 7],
+"Jan 2023 Q6":["M2", 31, 1, "B", "Forces on a bubble", 7],
+"Jun 2023 Q1":["M2", 32, 1, "D", "Vector quantity", 8],
+"Jun 2024 Q4":["M2", 32, 1, "C", "Vector expression", 8],
+"Oct 2024 Q2":["M2", 32, 1, "A", "Pair of vectors", 8],
+"Oct 2024 Q5":["M2", 33, 1, "A", "Box sliding at constant speed", 8],
+"Oct 2024 Q9":["M2", 33, 1, "C", "Tugboats pulling ship", 8],
+"Jan 2025 Q3":["M2", 34, 1, "C", "Acceleration and work", 8],
+"Jan 2025 Q10":["M2", 34, 1, "B", "Traffic lights on wire", 8],
+"Jun 2025 Q5":["M2", 35, 1, "B", "Picture on a wire", 8],
+"Jun 2025 Q7":["M2", 36, 1, "D", "Resultant force on helicopter", 9],
+"Jun 2025 Q8":["M2", 37, 1, "C", "Box on ramp", 9],
+"Jun 2022 Q16":["M2", 38, 9, null, "Kite in equilibrium", 9],
+"Jun 2023 Q17":["M2", 40, 8, null, "Moored buoy", 9],
+"Jun 2024 Q19":["M2", 43, 12, null, "Zip-line", 10],
+"Oct 2024 Q11":["M2", 47, 2, null, "Scale diagram, perpendicular forces", 11],
+"Jun 2025 Q3":["M3", 49, 1, "B", "Balls rolling off table", 12],
+"Jan 2022 Q18":["M3", 50, 9, null, "Motorcycle river jump", 12],
+"Jun 2022 Q18":["M3", 52, 8, null, "Golf shot to raised green", 12],
+"Oct 2022 Q15":["M3", 54, 7, null, "Ball over a wall", 13],
+"Jan 2023 Q11":["M3", 56, 3, null, "Stone off a cliff", 13],
+"Jun 2023 Q14":["M3", 57, 4, null, "Batted ball range", 14],
+"Jun 2024 Q17":["M3", 58, 9, null, "Stone into a tyre", 14],
+"Oct 2024 Q15":["M3", 60, 11, null, "High jumper", 15],
+"Jan 2025 Q19":["M3", 62, 11, null, "Projectile from mountain", 15],
+"Jun 2025 Q13":["M3", 64, 3, null, "Basketball hoop height", 16],
+"Jan 2022 Q7":["M4", 66, 1, "B", "Pushing a trolley", 17],
+"Jun 2022 Q6":["M4", 67, 1, "B", "Rocket losing mass", 17],
+"Jan 2023 Q2":["M4", 67, 1, "A", "Gravitational field strength", 17],
+"Jan 2023 Q10":["M4", 68, 1, "B", "Newton's third law pair", 17],
+"Jun 2023 Q5":["M4", 68, 1, "A", "Third-law pair properties", 17],
+"Jun 2024 Q10":["M4", 68, 1, "A", "Ship drag force", 17],
+"Oct 2024 Q4":["M4", 69, 1, "B", "Cable car third-law pair", 17],
+"Jan 2025 Q9":["M4", 70, 1, "C", "Drag from free-body diagram", 18],
+"Jun 2025 Q4":["M4", 70, 1, "C", "Not a third-law pair", 18],
+"Jan 2022 Q14":["M4", 71, 6, null, "Scales in a lift (6-mark)", 18],
+"Jun 2022 Q11":["M4", 72, 4, null, "Disc on magnetic base", 18],
+"Oct 2022 Q11":["M4", 74, 5, null, "Motor boat terminal velocity", 19],
+"Oct 2022 Q18":["M4", 75, 9, null, "Railway engine and truck", 19],
+"Jan 2023 Q15":["M4", 77, 14, null, "Trampoline (6-mark)", 20],
+"Jun 2023 Q18":["M4", 80, 6, null, "Balloon rocket (6-mark)", 21],
+"Oct 2024 Q17":["M4", 81, 10, null, "Bungee jump (6-mark)", 21],
+"Jan 2025 Q11":["M4", 82, 3, null, "Mass of passengers", 22],
+"Jun 2025 Q11":["M4", 83, 3, null, "Weight of boat", 22],
+"Jun 2025 Q20":["M4", 84, 15, null, "Skydiver", 22],
+"Oct 2024 Q8":["M5", 89, 1, "B", "Bat hitting balls", 24],
+"Jun 2025 Q10":["M5", 90, 1, "A", "Toy train and truck", 24],
+"Jan 2022 Q11":["M5", 91, 7, null, "Asteroid collision", 24],
+"Jun 2022 Q17":["M5", 93, 10, null, "Bumper cars", 25],
+"Oct 2022 Q16":["M5", 95, 7, null, "Speed skaters collision", 25],
+"Jan 2023 Q16":["M5", 97, 10, null, "Spacecraft module separation", 26],
+"Jun 2023 Q15":["M5", 99, 6, null, "Ball launcher recoil", 26],
+"Jun 2024 Q15":["M5", 101, 7, null, "Colliding balls", 27],
+"Jan 2025 Q14":["M5", 103, 4, null, "Air-track gliders", 27],
+"Jun 2025 Q18":["M5", 104, 11, null, "Newton's cradle (6-mark)", 28],
+"Jan 2022 Q9":["M6", 108, 1, "C", "Beam on two supports", 29],
+"Jun 2024 Q7":["M6", 108, 1, "D", "Centre of gravity definition", 29],
+"Oct 2024 Q10":["M6", 109, 1, "A", "Plank balanced on cylinder", 29],
+"Jun 2025 Q2":["M6", 110, 1, "A", "Balanced see-saw", 29],
+"Jun 2022 Q13":["M6", 111, 6, null, "Coat hook", 29],
+"Oct 2022 Q13":["M6", 113, 7, null, "Wheelbarrow", 30],
+"Jan 2023 Q13":["M6", 115, 8, null, "Stone on a step", 30],
+"Jun 2023 Q19":["M6", 117, 13, null, "Tower crane", 31],
+"Jun 2024 Q18":["M6", 120, 10, null, "Lorry on a bridge", 31],
+"Oct 2024 Q13":["M6", 123, 5, null, "Bicycle pedal lever", 32],
+"Jan 2025 Q16":["M6", 125, 8, null, "Rice balance", 32],
+"Jun 2025 Q19":["M6", 127, 9, null, "Bicycle rack rail", 32],
+"Jun 2022 Q1":["M7", 131, 1, "C", "Machine power and energy", 34],
+"Jun 2022 Q9":["M7", 131, 1, "D", "Cyclist on slope", 34],
+"Oct 2022 Q9":["M7", 132, 1, "A", "Proton and electron KE", 34],
+"Oct 2022 Q10":["M7", 132, 1, "C", "Pump efficiency", 34],
+"Jan 2023 Q3":["M7", 133, 1, "B", "Spring launching object", 34],
+"Jan 2023 Q8":["M7", 134, 1, "B", "Motor lifting mass", 34],
+"Jun 2023 Q2":["M7", 134, 1, "B", "Windsurfer work at angle", 34],
+"Jun 2023 Q8":["M7", 135, 1, "C", "Object down frictionless slope", 35],
+"Jun 2024 Q1":["M7", 135, 1, "A", "Mine pump efficiency", 35],
+"Oct 2024 Q6":["M7", 136, 1, "C", "Escalator input power", 35],
+"Jun 2025 Q9":["M7", 136, 1, "A", "Braking power", 35],
+"Jan 2022 Q12":["M7", 137, 8, null, "Lift with counterweight", 35],
+"Jun 2022 Q14":["M7", 139, 8, null, "Regenerative braking", 36],
+"Oct 2022 Q19":["M7", 141, 9, null, "Cyclist up a slope", 36],
+"Jan 2023 Q17":["M7", 143, 10, null, "High Striker game", 37],
+"Jun 2023 Q13":["M7", 145, 4, null, "High-speed train energy", 37],
+"Jun 2024 Q11":["M7", 146, 5, null, "Train up an incline", 38],
+"Jan 2025 Q12":["M7", 147, 3, null, "Skier down slope", 38],
+"Jan 2025 Q13":["M7", 148, 4, null, "Escape lane", 38],
+"Jan 2025 Q15":["M7", 150, 7, null, "Hydroelectric power station", 39],
+"Jun 2025 Q14":["M7", 152, 4, null, "Regenerative braking uphill", 39],
+"Jun 2025 Q1":["T1", 154, 1, "D", "Upthrust on cube", 40],
+"Jan 2022 Q15":["T1", 155, 10, null, "Floating brass cylinder", 40],
+"Jun 2022 Q15":["T1", 157, 6, null, "Galilean thermometer (6-mark)", 41],
+"Oct 2022 Q14":["T1", 159, 10, null, "Helium balloon (6-mark)", 41],
+"Jan 2023 Q18":["T1", 161, 12, null, "Object sinking / lift bag", 42],
+"Jun 2024 Q12":["T1", 163, 5, null, "Floating iceberg", 42],
+"Oct 2024 Q16":["T1", 165, 10, null, "Hydrometer", 43],
+"Jan 2025 Q18":["T1", 168, 11, null, "Submarine (6-mark)", 43],
+"Jan 2022 Q6":["T2", 171, 1, "B", "Terminal velocity vs mass", 45],
+"Jun 2022 Q2":["T2", 172, 1, "B", "Sphere in viscous liquid", 45],
+"Oct 2022 Q3":["T2", 172, 1, "C", "Stokes' law conditions", 45],
+"Jun 2023 Q9":["T2", 173, 1, "B", "Temperature and terminal velocity", 45],
+"Jun 2024 Q3":["T2", 173, 1, "C", "Stokes' law conditions", 45],
+"Jan 2022 Q17":["T2", 174, 11, null, "Sphere in viscous liquid", 45],
+"Jun 2022 Q19":["T2", 176, 14, null, "Falling-sphere viscometer", 46],
+"Oct 2022 Q17":["T2", 179, 9, null, "Sinking forams", 47],
+"Jan 2023 Q12":["T2", 181, 6, null, "Falling-ball viscosity", 47],
+"Jun 2023 Q16":["T2", 182, 7, null, "Rising air bubble", 48],
+"Jun 2024 Q14":["T2", 183, 6, null, "Sand grain in water", 48],
+"Oct 2024 Q19":["T2", 184, 12, null, "Deep-sea diver", 49],
+"Jan 2025 Q20":["T2", 186, 10, null, "Sphere falling in oil", 49],
+"Jun 2025 Q16":["T2", 188, 7, null, "Viscosity of vegetable oil (CP2)", 50],
+"Jan 2022 Q8":["T3", 191, 1, "A", "Breaking force vs diameter", 51],
+"Jun 2022 Q4":["T3", 191, 1, "C", "Stress-strain graph", 51],
+"Jun 2022 Q10":["T3", 192, 1, "B", "Spring stiffness from compression", 51],
+"Oct 2022 Q5":["T3", 192, 1, "C", "Meaning of large Young modulus", 51],
+"Jan 2023 Q9":["T3", 193, 1, "B", "Young modulus practical", 51],
+"Jun 2023 Q3":["T3", 193, 1, "C", "Greatest wire extension", 51],
+"Jun 2023 Q10":["T3", 194, 1, "D", "Springs in series", 51],
+"Jun 2024 Q5":["T3", 195, 1, "D", "Spring stiffness from graph", 52],
+"Jun 2024 Q9":["T3", 196, 1, "B", "Wire extension before breaking", 52],
+"Oct 2024 Q7":["T3", 196, 1, "A", "Wire at elastic limit", 52],
+"Jan 2025 Q1":["T3", 197, 1, "B", "Young modulus from graph", 52],
+"Jan 2025 Q4":["T3", 197, 1, "D", "Beyond elastic limit", 52],
+"Jan 2025 Q6":["T3", 198, 1, "A", "Second spring extension", 52],
+"Jan 2022 Q13":["T3", 199, 9, null, "Tyrolean traverse rope", 52],
+"Jun 2022 Q12":["T3", 201, 5, null, "Steel cable elastic limit", 53],
+"Oct 2022 Q12":["T3", 202, 7, null, "Young modulus of constantan", 53],
+"Jan 2023 Q14":["T3", 204, 7, null, "Compressed machine part", 54],
+"Jun 2023 Q20":["T3", 206, 14, null, "Actor on a cable", 54],
+"Jun 2024 Q16":["T3", 209, 10, null, "Young modulus of copper (6-mark)", 55],
+"Oct 2024 Q12":["T3", 210, 2, null, "Spring new length", 56],
+"Oct 2024 Q18":["T3", 211, 12, null, "Spider silk vs steel", 56],
+"Jan 2025 Q17":["T3", 213, 9, null, "Tugboat rope test", 57],
+"Jun 2025 Q17":["T3", 215, 9, null, "Violin strings", 57],
+"Jun 2022 Q7":["T4", 219, 1, "D", "Springs in series and parallel", 58],
+"Oct 2022 Q6":["T4", 220, 1, "B", "Rubber band hysteresis", 58],
+"Oct 2022 Q8":["T4", 221, 1, "C", "Parallel springs energy", 58],
+"Jun 2023 Q4":["T4", 222, 1, "B", "Work from force-extension graph", 58],
+"Jun 2024 Q6":["T4", 223, 1, "B", "Work done stretching spring", 58],
+"Jan 2022 Q16":["T4", 224, 10, null, "Pinball spring launcher", 58],
+"Jun 2025 Q15":["T4", 226, 4, null, "Brick under compression", 59],
+"Jan 2022 Q10":["G", 228, 1, "B", "Equivalent units", 60],
+"Oct 2024 Q1":["G", 228, 1, "D", "Unit equivalent to watt", 60]};
+/* Helpers shared by every WPH11 topic file. Page, marks, context and answer letter come from wph11_index.js. */
+const LONG=n=>n.replace(/^(\w+) (\d+) Q/,(m,a,y)=>({Jan:"January",Jun:"June",Oct:"October"}[a]+" "+y+" · Q"));
+const PQ=(n,group,about,hints,steps)=>{const [,page,marks,,ctx,sp]=IDX[n];return {...G(LONG(n),page,group,ctx,marks,about,hints,steps),n,src:LONG(n),sp};};
+const PM=(n,group,about,hint,opts,ans,fb,method)=>{if(ans!==IDX[n][3])throw new Error(n+": answer "+ans+" but the solutions say "+IDX[n][3]);
+ return PQ(n,group,about,[hint],[CK(group,"Which option is correct?",opts.map((o,i)=>["<b>"+"ABCD"[i]+"</b>&nbsp; "+o,"ABCD"[i]===ans?1:0,fb[i]])),...method,{cmp:{opts,ans,fb}}]);};
+/* sample answers for one part of a long question */
+const CMPP=(part,...cards)=>({cmp:{part,cards}});
+
+const MS=" m s<sup>−1</sup>",MS2=" m s<sup>−2</sup>";
+const RAD=x=>"√("+x+")";
+const V_=(s,u)=>`<i>${s}</i>${u?`<sub>${u}</sub>`:""}`;
+/* random number from a to b in steps */
+const rnd=(a,b,st=1)=>+(a+st*Math.floor(Math.random()*(Math.round((b-a)/st)+1))).toFixed(6);
+
+/* small sketch graph for options: path data in a 110 x 70 box, time axis at height z */
+const GR=(d,z=60)=>`<svg class="mg" viewBox="0 0 110 70" aria-hidden="true"><path d="M10 4V66M10 ${z}H106" class="mgx"/><path d="${d}" class="mgl"/></svg>`;
+
+/* graph axes: returns scales, the axes and a curve maker. box = [left, top, right, bottom] */
+const AXES=({x,y,xl="",yl="",box=[44,18,390,180],xt=[],yt=[]})=>{const [l,t,r,b]=box,X=v=>+(l+(v-x[0])/(x[1]-x[0])*(r-l)).toFixed(1),Y=v=>+(b-(v-y[0])/(y[1]-y[0])*(b-t)).toFixed(1),z=Y(Math.max(y[0],Math.min(y[1],0)));
+ return {X,Y,z,base:`<path d="M${l} ${t-6}V${b}M${l} ${z}H${r+6}" class="mgx"/>${xt.map(v=>`<path d="M${X(v)} ${z}v5" class="mgx"/><text x="${X(v)}" y="${z+17}" class="sm">${v}</text>`).join("")}${yt.map(v=>`<path d="M${l} ${Y(v)}h-5" class="mgx"/><text x="${l-8}" y="${Y(v)+4}" class="sm" style="text-anchor:end">${String(v).replace("-","−")}</text>`).join("")}<text x="${l+6}" y="${t-6}" class="sm" style="text-anchor:start">${yl}</text><text x="${r}" y="${z-7}" class="sm" style="text-anchor:end">${xl}</text>`,
+  curve:(f,a,e,cls="gl",n=60)=>{let d="";for(let i=0;i<=n;i++){const v=a+(e-a)*i/n;d+=(i?"L":"M")+X(v)+" "+Y(f(v));}return `<path d="${d}" class="${cls}" fill="none"/>`;},
+  area:(f,a,e,fill,n=40)=>{let d=`M${X(a)} ${Y(0)}`;for(let i=0;i<=n;i++){const v=a+(e-a)*i/n;d+=`L${X(v)} ${Y(f(v))}`;}return `<path d="${d}L${X(e)} ${Y(0)}Z" fill="${fill}" opacity=".55"/>`;}};};
+const ARW=(x1,y1,x2,y2,c="#e4572e",w=4)=>{const L_=Math.hypot(x2-x1,y2-y1);if(L_<3)return "";const u=(x2-x1)/L_,v=(y2-y1)/L_,h=Math.min(12,L_*.6);
+ return `<path d="M${x1} ${y1}L${x2-u*h*.7} ${y2-v*h*.7}" stroke="${c}" stroke-width="${w}" fill="none"/><path d="M${x2} ${y2}L${x2-u*h-v*h*.55} ${y2-v*h+u*h*.55}L${x2-u*h+v*h*.55} ${y2-v*h-u*h*.55}Z" fill="${c}"/>`;};
+const TX=(x,y,t,a="middle",c="")=>`<text x="${x}" y="${y}" class="sm" style="text-anchor:${a}${c?";font-weight:700;fill:"+c:""}">${t}</text>`;
+
+/* sliders + moving picture. ctl = [label, min, max, step, start, unit]; draw(values, p from 0 to 1) gives svg; say(values) gives the line below */
+function simViz(el,title,ctl,draw,tell,box="0 0 400 220",ms=2600){
+  el.innerHTML=`<p class="vt">${title}</p>${ctl.map(([n,a,b,s,v,u],i)=>`<label>${n}: <b data-o="${i}"></b><input type="range" data-i="${i}" min="${a}" max="${b}" step="${s}" value="${v}" aria-label="${n}"></label>`).join("")}<svg viewBox="${box}" role="img" aria-label="${title}"></svg><p class="vout" aria-live="polite"></p><button class="b pri" type="button">Play</button>`;
+  const inp=[...el.querySelectorAll("input")],vals=()=>inp.map(i=>+i.value);let run=0;
+  const show=p=>{el.querySelector("svg").innerHTML=draw(vals(),p);};
+  const text=()=>{const v=vals();el.querySelectorAll("[data-o]").forEach((o,i)=>o.innerHTML=String(v[i]).replace("-","−")+(ctl[i][5]||""));el.querySelector(".vout").innerHTML=tell(v);};
+  const play=()=>{const me=++run;let t0=null;if(CALM)return show(1);const f=t=>{if(me!==run||!el.isConnected)return;if(t0===null)t0=t;const p=Math.min(1,(t-t0)/ms);show(p);if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);};
+  inp.forEach(i=>i.oninput=()=>{run++;show(1);text();});el.querySelector("button").onclick=play;show(1);text();play();
+}
+
+/* powers of ten, and the note for starred (6-mark extended writing) questions: wording follows the front page of the WPH11 papers */
+const TEN=n=>` × 10<sup>${String(n).replace("-","−")}</sup>`;
+const STAR=()=>TIP("This is a starred (*) question. The front of the exam paper says marks are also given for a logical order that shows how your points link. Write short linked sentences: because..., so..., therefore...");
+
+/* a spring drawn from x = a to x = b at height y */
+const COIL=(a,b,y)=>{const n=10,w=(b-a)/(n+2);let d=`M${a} ${y}L${a+w} ${y}`;for(let i=0;i<n;i++)d+=`L${(a+w*(i+1.5)).toFixed(1)} ${y+(i%2?13:-13)}`;return `<path d="${d}L${b-w} ${y}L${b} ${y}" fill="none" stroke="#5d6678" stroke-width="3"/>`;};
+/* M3 of the WPH11 Topical Booklet: Projectiles (10 questions, 66 marks). */
+const IND="Horizontal and vertical motion are separate",ANG="Launched at an angle",DED="Does it clear it? Does it land there?";
+const D_=Math.PI/180,sn=a=>Math.sin(a*D_),cs=a=>Math.cos(a*D_);
+
+const CONCEPTS={
+[IND]:`<p>A projectile has <b>two motions at once</b>. They do not affect each other. <b>Time</b> is the only thing they share.</p>
+<table><tr><th></th><th>Horizontal</th><th>Vertical</th></tr><tr><td>Force</td><td>none</td><td>weight</td></tr><tr><td>Acceleration</td><td>0</td><td>9.81${MS2} down</td></tr><tr><td>Velocity</td><td><b>constant</b></td><td>changes all the time</td></tr><tr><td>Equation</td><td>x = v<sub>H</sub>t</td><td>suvat</td></tr></table>
+<p><b>Thrown horizontally:</b> the starting <b>vertical</b> velocity is <b>zero</b>. So the fall time comes from s = ½gt², exactly as if it was dropped.</p>
+<p>A ball thrown sideways and a ball dropped from the same height land <b>at the same time</b>. The mass and the sideways speed make no difference to the time.</p>
+<p><b>Landing velocity:</b> find v<sub>V</sub> from v² = u² + 2as, keep v<sub>H</sub>, then use Pythagoras for the size and tan for the angle.</p>
+<p class="trap"><b>Trap:</b> don't put the horizontal speed into s = ut + ½gt². That equation is for the vertical motion only.</p>`,
+[ANG]:`<p><b>Step 1:</b> split the launch velocity u at angle θ to the horizontal.</p>
+<table><tr><th>Horizontal</th><th>Vertical</th></tr><tr><td>v<sub>H</sub> = u cos θ</td><td>v<sub>V</sub> = u sin θ</td></tr></table>
+<p><b>At the highest point</b> the <b>vertical</b> velocity is zero. The horizontal velocity is still there. So 0 = v<sub>V</sub>² − 2gs gives the height gained.</p>
+<p><b>Back to the same height:</b> the vertical displacement is zero, so t = ${FR("2v<sub>V</sub>","g")}. The time up equals the time down.</p>
+<p><b>Distance:</b> x = v<sub>H</sub> × t.</p>
+<p><b>Best angle:</b> a bigger angle gives more time in the air but less horizontal speed. Somewhere in the middle the distance is greatest.</p>
+<p class="trap"><b>Trap:</b> the height you calculate is above the <b>launch point</b>. Add the height of the hand or the cliff if the question wants the height above the ground.</p>`,
+[DED]:`<p>"Deduce whether" means: <b>calculate a number, compare it, then say yes or no</b>. The last mark is for the comparison.</p>
+<p><b>Will it clear a wall?</b> Use the horizontal motion to find the time to reach the wall. Use that time in the vertical motion to find the height there. Compare with the wall.</p>
+<p><b>Where does it land?</b> Use the vertical motion to find the time, then x = v<sub>H</sub>t. Compare with the gap.</p>
+<p><b>Landing higher or lower than the start:</b> take up as positive. Landing below the start means s is <b>negative</b>. Put it in s = v<sub>V</sub>t − ½gt² and solve the quadratic, or go up to the top and then down in two steps.</p>
+<p><b>Two answers for t?</b> Take the <b>larger</b> one when the object is on the way down.</p>
+<p><b>With air resistance:</b> v<sub>H</sub> gets smaller, the highest point is lower and the time in the air is shorter. So it lands sooner and nearer.</p>
+<p class="trap"><b>Trap:</b> never finish with only a number. Write "102 m is greater than 100 m, so the rider lands safely".</p>`};
+
+const TRICKS={
+[IND]:`<b>"Sideways stays, down speeds up".</b> Horizontal velocity never changes. Vertical velocity grows by 9.81 every second.`,
+[ANG]:`<b>"Cos goes across, sin goes skywards".</b> v<sub>H</sub> = u <b>c</b>os θ, a<b>c</b>ross. v<sub>V</sub> = u <b>s</b>in θ, <b>s</b>kywards.`,
+[DED]:`<b>"Number, compare, decide".</b> Three things, every time the question says "deduce".`};
+const FLIPS={
+[IND]:[["Horizontal acceleration of a projectile?","Zero"],["Thrown horizontally: starting vertical velocity?","Zero"],["What links the two motions?","Time"],["Heavier ball off the same table: longer or shorter time?","The same time"]],
+[ANG]:[["Vertical velocity at the highest point?","Zero"],["Horizontal part of u at angle θ?","u cos θ"],["Time to return to the same height?","2u sin θ ÷ g"],["Bigger angle: more time or less time in the air?","More time"]],
+[DED]:[["Which motion gives the time to reach a wall?","Horizontal"],["Which motion gives the time to land?","Vertical"],["Landing 3 m below the start, up positive. s = ?","−3 m"],["Last line of a \"deduce\" answer?","Compare the numbers and decide"]]};
+const SETOUT={
+[IND]:`<p>A stone is thrown horizontally at 3.8${MS} from a 12 m cliff. How far from the cliff does it land?</p>`+SET([["Vertical","s = ½gt², so t = "+RAD(FR("2 × 12","9.81"))+" = 1.56 s"],["Horizontal","x = v<sub>H</sub>t"],["Put in","3.8 × 1.56"],["Answer","<b>5.9 m</b>"]]),
+[ANG]:`<p>A ball is hit at 37${MS} at 53° to the horizontal. How far does it go before it is back at the same height?</p>`+SET([["Split",`v<sub>V</sub> = 37 sin 53° = 29.5${MS}, v<sub>H</sub> = 37 cos 53° = 22.3${MS}`],["Time","t = "+FR("2 × 29.5","9.81")+" = 6.02 s"],["Put in","22.3 × 6.02"],["Answer","<b>134 m</b>"]]),
+[DED]:`<p>A ball leaves at 9.70${MS} at 49.0°. A wall is 5.00 m away and 3.00 m higher than the hand. Does the ball clear it?</p>`+SET([["Time","t = "+FR("5.00","9.70 cos 49.0°")+" = 0.786 s"],["Height","s = 7.32 × 0.786 − ½ × 9.81 × 0.786² = 2.72 m"],["Compare","2.72 m is less than 3.00 m"],["Answer","<b>No, it hits the wall</b>"]])};
+
+const VIZ={
+[IND](el){simViz(el,"Orange is dropped. Blue is pushed sideways at the same moment. Compare the heights.",[["Sideways speed",0,10,1,6,MS],["Table height",1,5,.5,3," m"]],([v,h],p)=>{
+  const T0=Math.sqrt(2*h/9.81),t=T0*p,k=34,y0=196-h*k,X=x=>60+x*31,Y=q=>y0+k*.5*9.81*q*q,f=(x,q,c,o=1,r=7)=>`<circle cx="${x}" cy="${Y(q)-r}" r="${r}" fill="${c}" opacity="${o}"/>`;let g="";const n=6;
+  for(let i=0;i<=n;i++){const q=T0*i/n;if(q>t+1e-9)break;g+=`<path d="M46 ${Y(q)-7}H${X(v*q)}" class="dsh"/>`+f(46,q,"#e4572e",.35)+f(X(v*q),q,"#1f5fbf",.35);}
+  return `<path d="M4 ${y0}H36M20 ${y0}V196M0 196H400" stroke="#5d6678" stroke-width="4"/>${g}${f(46,t,"#e4572e",1,8)}${f(X(v*t),t,"#1f5fbf",1,8)}${TX(390,18,`t = ${t.toFixed(2)} s`,"end")}`;},
+  ([v,h])=>{const T0=Math.sqrt(2*h/9.81);return `Both land at <b class="win">${T0.toFixed(2)} s</b>. Blue lands ${v} × ${T0.toFixed(2)} = <b class="win">${(v*T0).toFixed(1)} m</b> away. ${v?"Change the speed: the time stays the same.":"With no sideways speed they fall together."}`;},"0 0 400 205",2600);},
+[ANG](el){simViz(el,"Launch a ball. Blue is the horizontal velocity. Green is the vertical velocity.",[["Speed",10,25,1,20,MS],["Angle",15,80,5,50,"°"]],([u,a],p)=>{
+  const H=u*cs(a),V=u*sn(a),T0=2*V/9.81,k=5.4,X=t=>28+H*t*k,Y=t=>190-(V*t-4.905*t*t)*k,t=T0*p;let d="";for(let i=0;i<=50;i++){const q=t*i/50;d+=(i?"L":"M")+X(q).toFixed(1)+" "+Y(q).toFixed(1);}
+  const vy=V-9.81*t;return `<path d="M0 190H400" class="mgx"/><path d="${d}" class="gl" fill="none"/>${ARW(X(t),Y(t),X(t)+H*2.2,Y(t),"#1f5fbf",3)}${ARW(X(t),Y(t),X(t),Y(t)-vy*2.2,"#2e8b57",3)}<circle cx="${X(t)}" cy="${Y(t)}" r="7" class="gas"/>`;},
+  ([u,a])=>{const H=u*cs(a),V=u*sn(a),t=2*V/9.81;return `v<sub>H</sub> = ${H.toFixed(1)}, v<sub>V</sub> = ${V.toFixed(1)}${MS}. Time = ${t.toFixed(2)} s. Height = ${(V*V/19.62).toFixed(1)} m. Distance = <b class="win">${(H*t).toFixed(1)} m</b>. ${a===45?"45° gives the greatest distance on flat ground.":"Try 45°."}`;},"0 -145 400 340",2800);},
+[DED](el){simViz(el,"The wall is 5.0 m away. Its top is 3.0 m above the hand. Can you clear it?",[["Speed",7,14,.1,9.7,MS],["Angle",30,75,1,49,"°"]],([u,a],p)=>{
+  const H=u*cs(a),V=u*sn(a),tw=5/H,hw=V*tw-4.905*tw*tw,T1=(V+Math.sqrt(V*V+2*9.81*1.5))/9.81,te=hw>=3||hw<-1.5?T1:tw,k=30,X=x=>30+x*k,Y=y=>205-y*k,t=te*p;let d="";for(let i=0;i<=50;i++){const q=t*i/50;d+=(i?"L":"M")+X(H*q).toFixed(1)+" "+Y(V*q-4.905*q*q).toFixed(1);}
+  return `<path d="M0 ${Y(-1.5)}H400" class="mgx"/><path d="M30 ${Y(0)}H400" class="dsh"/><rect x="${X(5)}" y="${Y(3)}" width="8" height="${4.5*k}" fill="#8a94a6"/><path d="${d}" class="gl" fill="none"/><circle cx="${X(H*t)}" cy="${Y(V*t-4.905*t*t)}" r="7" class="gas"/>${TX(X(5)+14,Y(3)+5,"3.0 m","start")}`;},
+  ([u,a])=>{const H=u*cs(a),V=u*sn(a),t=5/H,h=V*t-4.905*t*t;return `Time to the wall = 5.0 ÷ ${H.toFixed(2)} = ${t.toFixed(3)} s. Height there = ${h.toFixed(2).replace("-","−")} m. ${h>=3?`<b class="win">Greater than 3.0 m, so it clears the wall.</b>`:h<-1.5?"It lands before the wall.":"<b>Less than 3.0 m, so it hits the wall.</b>"}`;},"0 -80 400 340",2600);}};
+
+const fallT=(h,v=0)=>(v+Math.sqrt(v*v+2*9.81*h))/9.81;
+const GEN={
+[IND]:[
+ ()=>{const h=rnd(1,40),v=rnd(2,20),t=fallT(h);return num(`A stone is thrown horizontally at ${v}${MS} from a cliff ${h} m high. How far from the bottom of the cliff does it land?`,v*t," m",[[v*2*h/9.81,"You forgot the square root for the time."],[v*Math.sqrt(h/9.81),"You missed the 2: t² = 2s ÷ g."],[v*t/2,"The horizontal velocity is constant, so there is no ½."]],[["Time","t = √(2 × s ÷ g)"],["Put in",`${v} × `+RAD(FR(`2 × ${h}`,"9.81"))]]);},
+ ()=>{const v=rnd(2,15),t=rnd(.4,3,.1);return num(`A ball rolls off a ledge at ${v}${MS} and lands ${t} s later. How high is the ledge?`,.5*9.81*t*t," m",[[v*t,"That is the horizontal distance."],[9.81*t*t,"You missed the ½."],[v*t+.5*9.81*t*t,"The starting vertical velocity is zero. Leave out the horizontal speed."]],[["Vertical","u = 0, so s = ½gt²"],["Put in",`½ × 9.81 × ${t}²`]]);},
+ ()=>{const v=rnd(2,12),h=rnd(1,10,.5);return num(`A ball leaves a shelf horizontally at ${v}${MS} and falls ${h} m. What is the size of its velocity as it lands?`,Math.sqrt(v*v+2*9.81*h),MS,[[Math.sqrt(2*9.81*h),"That is only the vertical part."],[v+Math.sqrt(2*9.81*h),"The two parts are at right angles, so use Pythagoras."],[Math.sqrt(v*v+9.81*h),"You missed the 2 in v² = 2gs."]],[["Vertical","v<sub>V</sub>² = 2gs"],["Put in",`√(${v}² + 2 × 9.81 × ${h})`]]);},
+ BANK([["A ball rolls off a table at speed v and lands after time t. A ball of twice the mass rolls off at 3v. How long does it take?","t",[["3t","Horizontal speed does not change the fall time."],[FR("t","3"),"It goes further, not faster downwards."],["2t","Mass does not change the fall time."]],"The time depends only on the height and g."],["Which is true for a projectile with no air resistance?","Its horizontal velocity is constant",[["Its vertical velocity is constant","Gravity changes it by 9.81 every second."],["Its acceleration is zero at the top","It is 9.81 downwards all the time."],["Its speed is constant","The vertical part changes, so the speed changes."]],"No horizontal force, so no horizontal acceleration."]])],
+[ANG]:[
+ ()=>{const u=rnd(8,45),a=rnd(20,70);return num(`A ball is kicked at ${u}${MS} at ${a}° to the horizontal. What is the vertical component of its velocity?`,u*sn(a),MS,[[u*cs(a),"That is the horizontal component."],[u*Math.tan(a*D_),"tan links the two components."],[u/sn(a),"A component is never bigger than the velocity."]],[["Formula","v<sub>V</sub> = u sin θ"],["Put in",`${u} × sin ${a}°`]]);},
+ ()=>{const u=rnd(8,40),a=rnd(25,75);return num(`A stone is thrown at ${u}${MS} at ${a}° to the horizontal. How high above the launch point does it rise?`,(u*sn(a))**2/19.62," m",[[u*u/19.62,"Use only the vertical part of the velocity."],[(u*sn(a))**2/9.81,"You missed the 2 in 2gs."],[u*sn(a)/19.62,"Square the vertical velocity."]],[["At the top","0 = v<sub>V</sub>² − 2gs"],["Put in",FR(`(${u} × sin ${a}°)²`,"2 × 9.81")]]);},
+ ()=>{const u=rnd(10,40),a=rnd(20,75);return num(`A golf ball leaves the ground at ${u}${MS} at ${a}° to the horizontal and lands on level ground. How long is it in the air?`,2*u*sn(a)/9.81," s",[[u*sn(a)/9.81,"That is only the time to the top. Double it."],[2*u/9.81,"Use only the vertical part of the velocity."],[2*u*cs(a)/9.81,"The time depends on the vertical part: use sin."]],[["Time up and down","t = "+FR("2v<sub>V</sub>","g")],["Put in",FR(`2 × ${u} × sin ${a}°`,"9.81")]]);},
+ ()=>{const u=rnd(10,35),a=rnd(20,75);return num(`A ball is hit at ${u}${MS} at ${a}° to the horizontal. How far does it travel horizontally before returning to its starting height?`,u*cs(a)*2*u*sn(a)/9.81," m",[[u*2*u*sn(a)/9.81,"Use u cos θ for the horizontal distance, not u."],[u*cs(a)*u*sn(a)/9.81,"That is only halfway: the time to the top."],[u*sn(a)*2*u*sn(a)/9.81,"The horizontal part needs cos."]],[["Time","t = "+FR("2 × u sin θ","g")],["Put in",`${u} × cos ${a}° × `+FR(`2 × ${u} × sin ${a}°`,"9.81")]]);},
+ BANK([["A ball is at the highest point of its flight. Which is true?","Its vertical velocity is zero",[["Its velocity is zero","It is still moving sideways."],["Its acceleration is zero","Gravity never stops."],["Its horizontal velocity is zero","It keeps the same horizontal velocity all the way."]],"It has stopped rising and has not started to fall."],["The launch angle is increased from 20° to 30°. The speed stays the same. What happens?","More time in the air, less horizontal velocity",[["Less time in the air, more horizontal velocity","sin θ grows and cos θ shrinks, so it is the other way round."],["More time in the air, more horizontal velocity","cos θ gets smaller, so v<sub>H</sub> falls."],["Less time in the air, less horizontal velocity","sin θ gets bigger, so it stays up longer."]],"u sin θ rises and u cos θ falls."]])],
+[DED]:[
+ ()=>{const u=rnd(8,20),a=rnd(35,60),x=rnd(3,8),t=x/(u*cs(a)),h=u*sn(a)*t-4.905*t*t;if(h<.5)return {a:"",w:[["",""],["",""],["",""]]};return num(`A ball is thrown at ${u}${MS} at ${a}° to the horizontal towards a wall ${x} m away. How far above the hand is it when it reaches the wall?`,h," m",[[u*sn(a)*t,"You left out the fall: − ½gt²."],[u*sn(a)*t+4.905*t*t,"Gravity acts downwards, so subtract."],[u*sn(a)*t-9.81*t*t,"You missed the ½."]],[["Time",`t = `+FR(x,`${u} × cos ${a}°`)+` = ${t.toFixed(4)} s`],["Put in",`${u} × sin ${a}° × ${t.toFixed(4)} − ½ × 9.81 × ${t.toFixed(4)}²`]]);},
+ ()=>{const u=rnd(8,40),a=rnd(20,70),x=rnd(5,60);return num(`A ball leaves at ${u}${MS} at ${a}° to the horizontal. How long does it take to travel ${x} m horizontally?`,x/(u*cs(a))," s",[[x/(u*sn(a)),"Horizontal motion needs cos."],[x/u,"Use only the horizontal part of the velocity."],[x*u*cs(a),"Time = distance ÷ velocity."]],[["Formula","t = "+FR("x","u cos θ")],["Put in",FR(x,`${u} × cos ${a}°`)]]);},
+ ()=>{const v=rnd(3,20),h=rnd(1,30),t=fallT(h,v);return num(`A stone leaves a cliff with a vertical velocity of ${v}${MS} upwards. It lands ${h} m below the cliff top. How long is it in the air?`,t," s",[[2*v/9.81,"That is the time to get back to the cliff top. It then falls further."],[fallT(h),"It was moving up at the start, so it takes longer."],[(Math.sqrt(v*v+2*9.81*h)-v)/9.81,"That is the time if it was thrown downwards."]],[["Up positive",`−${h} = ${v}t − ½ × 9.81 × t²`],["Put in","t = "+FR(`${v} + √(${v}² + 2 × 9.81 × ${h})`,"9.81")]]);},
+ BANK([["How does air resistance change a long jump on a motorbike?","The bike lands nearer, because v<sub>H</sub> falls and the flight is shorter",[["The bike lands further, because it stays up longer","It does not rise as high, so the flight is shorter."],["Nothing changes, because the bike is heavy","Heavy objects still feel drag."],["Only the height changes","The horizontal velocity falls too."]],"Drag acts against the motion, so it slows both parts."],["s = v<sub>V</sub>t − ½gt² gives t = 0.4 s and t = 6.6 s for landing on a hill. Which one is right?","6.6 s, because it lands on the way down",[["0.4 s, because it is the first answer","At 0.4 s it passes that height going up."],["Both, so add them","They are two different moments."],["Neither, so take the average","That is the time at the highest point."]],"The smaller time is on the way up."]])]};
+
+const PAPER=[
+PM("Jun 2025 Q3",IND,"A ball of mass m rolls off a table at speed v and lands after time t. A second ball of mass 2m rolls off at 2v. How long does it take to land?","Which motion decides the time: horizontal or vertical?",
+ ["2t","t",FR("t","2"),FR("t","4")],"B",["Mass does not change the fall time.","Same height, same g, same time.","Faster sideways does not mean faster down.","Neither the mass nor the speed matters for the fall."],
+ [T("Both balls start with zero vertical velocity and fall the same height"),M("s = ½gt², so t is the same: <b>B</b>")]),
+PQ("Jan 2023 Q11",IND,"A stone is thrown horizontally at 3.8"+MS+" from a cliff 12 m high. Calculate the horizontal distance from the bottom of the cliff to where it lands (3).",
+ ["Find the time from the vertical motion first.","What is the starting vertical velocity?"],
+ [CK(IND,"What do you put into s = ut + ½at² for the vertical motion?",[["u = 0, s = 12, a = 9.81",1,"It is thrown sideways, so it has no vertical velocity at the start."],["u = 3.8, s = 12, a = 9.81",0,"3.8 is horizontal. It does not belong in the vertical equation."],["u = 3.8, s = 12, a = 0",0,"Vertically it accelerates at g."]]),
+  FS("Vertical","12 = ½ × 9.81 × t²",1),FS("Time","t = "+RAD(FR("2 × 12","9.81"))+" = 1.56 s",1),FS("Horizontal","x = 3.8 × 1.56 = <b>5.9 m</b>",1),
+  CMP(["Worst",0,3,"12 = 3.8t + 4.905t², t = 1.22 s, so x = 4.6 m",[[0,"The horizontal speed is in the vertical equation"],[0,"So the time is wrong"],[0,"So the distance is wrong"]]],["Middle",2,3,"12 = ½ × 9.81 × t²<br>t = 1.56 s<br>x = ½ × 3.8 × 1.56 = 3.0 m",[[1,"Vertical equation"],[1,"Time"],[0,"The horizontal velocity is constant, so there is no ½"]]],["Best",3,3,"12 = ½ × 9.81 × t², t = 1.56 s<br>x = 3.8 × 1.56 = 5.9 m",[[1,"Vertical equation with u = 0"],[1,"Time"],[1,"Distance with unit"]]])]),
+PQ("Oct 2024 Q15",IND,"A high jumper weighs 680 N. <b>(a)</b> He pushes on the ground with 890 N. Explain, using Newton's third law, why he accelerates upwards (3). <b>(b)(i)</b> He moves horizontally over the bar with 409 J of kinetic energy. Show that his speed is about 3.4"+MS+" (3). <b>(b)(ii)</b> He then falls 1.4 m. Calculate his velocity as he lands (5).",
+ ["(a) What does the ground do to him? Is it more than his weight?","(b)(i) You need his mass, not his weight.","(b)(ii) Find the vertical part, keep the horizontal part, then combine."],
+ [FS("(a) Third law","He pushes the ground down with 890 N, so the <b>ground pushes him up with 890 N</b>",1),FS("(a) Compare","890 N is greater than his weight of 680 N",1),FS("(a) Resultant","There is a resultant force of <b>210 N upwards</b>, so he accelerates upwards",1),
+  FS("(b)(i) Mass","m = "+FR("680","9.81")+" = 69.3 kg",1),FS("(b)(i) Formula","E<sub>k</sub> = ½mv², so v = "+RAD(FR("2 × 409","69.3")),1),FS("Answer",`v = <b>3.44${MS}</b>, about 3.4${MS}`,1),
+  CK(IND,"(b)(ii) What is his vertical velocity just as he passes over the bar?",[["zero",1,"He is moving horizontally, so there is no vertical part yet."],["3.44"+MS,0,"That is his horizontal velocity."],["9.81"+MS,0,"9.81 is an acceleration."]]),
+  FS("(b)(ii) Vertical","v<sub>V</sub>² = 0 + 2 × 9.81 × 1.4",1),FS("(b)(ii) Vertical",`v<sub>V</sub> = 5.24${MS}`,1),FS("(b)(ii) Combine","v = √(3.44² + 5.24²)",1),FS("(b)(ii) Size",`v = <b>6.3${MS}</b>`,1),FS("(b)(ii) Angle","tan θ = "+FR("3.44","5.24")+", so θ = <b>33° from the vertical</b>",1),
+  CMPP("part (a)",["Middle",2,3,"The ground pushes back with 890 N. This is bigger than his weight, so he goes up.",[[1,"Third law force"],[1,"Compared with the weight"],[0,"Say there is a resultant force, so he accelerates"]]],["Worst",0,3,"Every action has an equal and opposite reaction, so he jumps.",[[0,"Does not say which forces act on what"],[0,"No comparison with the weight"],[0,"No resultant force"]]],["Best",3,3,"He pushes down on the ground with 890 N, so the ground pushes up on him with 890 N. This is more than 680 N, so there is a resultant of 210 N up and he accelerates up.",[[1,"Third law pair named"],[1,"Compared"],[1,"Resultant and acceleration"]]]),
+  CMPP("part (b)",["Best",8,8,"(i) m = 680 ÷ 9.81 = 69.3 kg. v = √(2 × 409 ÷ 69.3) = 3.44.<br>(ii) v<sub>V</sub> = √(2 × 9.81 × 1.4) = 5.24. v = √(3.44² + 5.24²) = 6.3"+MS+". θ = 33° from the vertical.",[[1,"Mass"],[1,"Kinetic energy equation"],[1,"3.44"],[1,"Vertical equation"],[1,"5.24"],[1,"Pythagoras"],[1,"6.3 with unit"],[1,"Angle from the vertical"]]],["Worst",1,8,"(i) v = √(2 × 409 ÷ 680) = 1.1<br>(ii) v = √(3.4² + 2 × 9.81 × 1.4) = 6.2, straight down",[[0,"680 N is the weight, not the mass"],[1,"Kinetic energy equation"],[0,"Wrong value for a \"show that\""],[0,"Horizontal speed used in the vertical equation"],[0,"No vertical part found"],[0,"Not shown as two parts at right angles"],[0,"The value looks close, but the method shown is wrong"],[0,"Wrong direction"]]],["Middle",5,8,"(i) 69.3 kg, v = 3.44.<br>(ii) v<sub>V</sub> = √(2 × 9.81 × 1.4) = 5.24. v = 3.44 + 5.24 = 8.7"+MS,[[1,"Mass"],[1,"Equation"],[1,"3.44"],[1,"Vertical equation"],[1,"5.24"],[0,"Parts at right angles do not simply add"],[0,"Wrong value"],[0,"No angle"]]])]),
+
+PQ("Jun 2023 Q14",ANG,"A ball leaves a bat at 37"+MS+" at 53° to the horizontal. Calculate the horizontal distance it travels before it returns to the height it was hit from (4).",
+ ["Split the velocity into two parts.","At the same height the vertical displacement is zero."],
+ [FS("Split",`v<sub>V</sub> = 37 sin 53° = 29.5${MS} and v<sub>H</sub> = 37 cos 53° = 22.3${MS}`,1),
+  CK(ANG,"How do you get the time for the whole flight?",[["t = "+FR("2 × 29.5","9.81"),1,"Up takes 29.5 ÷ 9.81, and down takes the same."],["t = "+FR("29.5","9.81"),0,"That is only the time to the top."],["t = "+FR("2 × 37","9.81"),0,"Use the vertical part only."]]),
+  FS("Time","0 = 29.5t − ½ × 9.81 × t²",1),FS("Time","t = 6.02 s",1),FS("Answer","x = 22.3 × 6.02 = <b>134 m</b>",1),
+  CMP(["Middle",2,4,"v<sub>V</sub> = 29.5, v<sub>H</sub> = 22.3<br>t = 29.5 ÷ 9.81 = 3.01 s<br>x = 67 m",[[1,"Components"],[1,"Right idea for the vertical motion"],[0,"This is only the time to the top. Double it"],[0,"So the distance is half of what it should be"]]],["Worst",0,4,"t = 37 ÷ 9.81 = 3.77 s, x = 37 × 3.77 = 140 m",[[0,"No components"],[0,"Uses the whole velocity for the vertical motion"],[0,"Wrong time"],[0,"Uses the whole velocity for the distance. Close to 134 m only by luck"]]],["Best",4,4,"v<sub>V</sub> = 29.5, v<sub>H</sub> = 22.3<br>t = 2 × 29.5 ÷ 9.81 = 6.02 s<br>x = 22.3 × 6.02 = 134 m",[[1,"Components"],[1,"Vertical equation"],[1,"Whole time"],[1,"134 m"]]])]),
+PQ("Jun 2025 Q13",ANG,"A basketball is thrown from 1.7 m above the floor. Its vertical velocity is 5.1"+MS+" at the start and 2.1"+MS+" as it enters the hoop. Deduce whether the hoop is 3.0 m above the floor (3).",
+ ["Use only the vertical motion.","v² = u² + 2as has no time in it."],
+ [FS("Formula","v² = u² − 2gs: 2.1² = 5.1² − 2 × 9.81 × s",1),CK(ANG,"The ball is falling at 2.1"+MS+" as it enters the hoop. Does the minus sign matter in v²?",[["No, because (−2.1)² = 2.1²",1,"Squaring removes the sign."],["Yes, so use −2.1² = −4.41",0,"The whole number is squared, so it is positive."],["Yes, so change g to −9.81 as well",0,"g is already taken as downwards."]]),
+  FS("Height gained","s = "+FR("26.01 − 4.41","19.62")+" = 1.10 m",1),FS("Compare","d = 1.7 + 1.10 = 2.8 m. This is not 3.0 m, so <b>no</b>, the hoop is too low",1),
+  CMP(["Best",3,3,"2.1² = 5.1² − 2 × 9.81 × s, s = 1.10 m<br>d = 1.7 + 1.1 = 2.8 m, which is less than 3.0 m, so d was not 3.0 m.",[[1,"Equation"],[1,"1.10 m"],[1,"Adds 1.7 m, compares and decides"]]],["Worst",0,3,"s = ½ × (5.1 + 2.1) = 3.6 m, so no.",[[0,"No time in the equation, so this is a velocity, not a distance"],[0,"Wrong value"],[0,"The decision is not based on a right number"]]],["Middle",2,3,"2.1² = 5.1² − 2 × 9.81 × s, s = 1.10 m, which is not 3.0 m, so no.",[[1,"Equation"],[1,"1.10 m"],[0,"1.10 m is above the hand. Add 1.7 m before you compare"]]])]),
+PQ("Jun 2024 Q17",ANG,"A child throws a stone at 6.3"+MS+" at 55° to the horizontal from 1.25 m above the water. <b>(a)</b> Show that the vertical part is about 5"+MS+" and the horizontal part about 4"+MS+" (2). <b>(b)</b> Show that the greatest height above the water is about 3 m (3). <b>(c)</b> A tyre's inside runs from 3.9 m to 4.7 m away. Deduce whether the stone lands inside (4).",
+ ["(a) sin for vertical, cos for horizontal.","(b) At the top the vertical velocity is zero. Then add the height of the hand.","(c) Up is positive, so the stone ends at −1.25 m."],
+ [FS("(a) Vertical",`6.3 sin 55° = <b>5.16${MS}</b>`,1),FS("(a) Horizontal",`6.3 cos 55° = <b>3.61${MS}</b>`,1),
+  FS("(b) At the top","0 = 5.16² − 2 × 9.81 × s",1),FS("(b) Height gained","s = "+FR("5.16²","2 × 9.81")+" = 1.36 m",1),FS("(b) Answer","1.25 + 1.36 = <b>2.6 m</b>, about 3 m",1),
+  CK(ANG,"(c) Up is positive. What is s when the stone reaches the water?",[["−1.25 m",1,"It ends 1.25 m below the hand."],["+1.25 m",0,"The water is below the hand, so s is negative."],["0",0,"It goes lower than where it started."]]),
+  FS("(c) Vertical","−1.25 = 5.16t − ½ × 9.81 × t²",1),FS("(c) Time","t = "+FR("5.16 + √(5.16² + 2 × 9.81 × 1.25)","9.81")+" = 1.26 s",1),FS("(c) Horizontal","x = 3.61 × 1.26 = <b>4.54 m</b>",1),FS("(c) Decide","4.54 m is between 3.9 m and 4.7 m, so <b>yes</b>, it lands inside",1),
+  TIP("If you don't like quadratics: time up = 5.16 ÷ 9.81 = 0.526 s. Then fall 2.61 m from rest: 0.729 s. Total 1.26 s."),
+  CMP(["Middle",5,9,"(a) 5.16 and 3.61.<br>(b) s = 5.16² ÷ 19.62 = 1.36 m.<br>(c) t = 2 × 5.16 ÷ 9.81 = 1.05 s, x = 3.61 × 1.05 = 3.8 m, so it misses.",[[1,"Vertical"],[1,"Horizontal"],[1,"Equation at the top"],[1,"1.36 m"],[0,"Add 1.25 m to get the height above the water"],[0,"That time only brings it back to the height of the hand"],[0,"Wrong time"],[1,"x = v<sub>H</sub>t used correctly"],[0,"So the decision is wrong"]]],["Best",9,9,"(a) 5.16 and 3.61"+MS+".<br>(b) 1.36 + 1.25 = 2.61 m.<br>(c) −1.25 = 5.16t − 4.905t², t = 1.26 s, x = 4.54 m. This is between 3.9 and 4.7 m, so it lands inside.",[[1,"Vertical"],[1,"Horizontal"],[1,"Equation at the top"],[1,"Height gained"],[1,"Hand height added"],[1,"Displacement of −1.25 m"],[1,"Time"],[1,"Distance"],[1,"Compared with both edges"]]],["Worst",1,9,"(a) 6.3 cos 55° = 3.61 vertical.<br>(b) 6.3² ÷ 19.62 = 2.0 m<br>(c) x = 6.3 × 1 = 6.3 m, so no.",[[0,"cos gives the horizontal part"],[0,"The two parts are mixed up"],[1,"Knows v = 0 at the top"],[0,"Uses the whole velocity"],[0,"Does not add 1.25 m"],[0,"The time is a guess"],[0,"No working for the time"],[0,"Uses the whole velocity"],[0,"The decision is based on wrong numbers"]]])]),
+
+PQ("Oct 2022 Q15",DED,"A boy throws a ball at 9.70"+MS+" at 49.0° to the horizontal. A wall is 5.00 m away, and its top is 3.00 m above his hand. <b>(a)</b> Show that the ball takes about 0.8 s to reach the wall (3). <b>(b)</b> Deduce whether the ball goes over (4).",
+ ["(a) Horizontal velocity is constant.","(b) Use the time from (a) in the vertical motion."],
+ [FS("(a) Horizontal",`v<sub>H</sub> = 9.70 cos 49.0° = 6.36${MS}`,1),FS("(a) Formula","t = "+FR("distance","v<sub>H</sub>")+" = "+FR("5.00","6.36"),1),FS("(a) Answer","t = <b>0.786 s</b>, about 0.8 s",1),
+  CK(DED,"(b) What do you need to find now?",[["The height of the ball at 0.786 s",1,"Then compare it with 3.00 m."],["The greatest height of the ball",0,"The ball may not be at its highest when it reaches the wall."],["The time to land",0,"The wall is reached long before that."]]),
+  FS("(b) Vertical",`v<sub>V</sub> = 9.70 sin 49.0° = 7.32${MS}`,1),FS("(b) Put in","s = 7.32 × 0.786 − ½ × 9.81 × 0.786²",1),FS("(b) Height","s = <b>2.72 m</b>",1),FS("(b) Decide","2.72 m is less than 3.00 m, so it <b>does not go over</b>",1),
+  CMP(["Best",7,7,"(a) 9.70 cos 49° = 6.36, t = 5.00 ÷ 6.36 = 0.786 s.<br>(b) 9.70 sin 49° = 7.32. s = 7.32 × 0.786 − 4.905 × 0.786² = 2.72 m. Less than 3.00 m, so it hits the wall.",[[1,"Horizontal part"],[1,"Distance ÷ velocity"],[1,"0.786 s"],[1,"Vertical part"],[1,"Equation with −½gt²"],[1,"2.72 m"],[1,"Compared and decided"]]],["Middle",4,7,"(a) 6.36, t = 0.786 s.<br>(b) v<sub>V</sub> = 7.32, s = 7.32 × 0.786 = 5.75 m, so it goes over.",[[1,"Horizontal part"],[1,"Method"],[1,"0.786 s"],[1,"Vertical part"],[0,"Gravity is missing: − ½gt²"],[0,"Wrong height"],[0,"So the decision is wrong"]]],["Worst",0,7,"(a) t = 5.00 ÷ 9.70 = 0.5 s.<br>(b) He throws it at 49°, so it goes over.",[[0,"No horizontal part"],[0,"Uses the whole velocity"],[0,"Not about 0.8 s"],[0,"No vertical part"],[0,"No equation"],[0,"No height"],[0,"A decision needs a number"]]])]),
+PQ("Jan 2022 Q18",DED,"A stunt rider leaves a ramp at 35"+MS+" at 25° to the horizontal, 3.0 m above the far bank. The river is 100 m wide. <b>(a)</b> Calculate both components of the velocity (2). <b>(b)</b> Deduce whether the rider lands on the other side (4). <b>(c)</b> Explain how air resistance would affect the jump (3).",
+ ["(a) cos for horizontal, sin for vertical.","(b) Up positive: s = −3.0 m. Solve for t, then find x.","(c) Drag acts against the motion. What happens to each part of the velocity?"],
+ [FS("(a) Horizontal",`35 cos 25° = <b>31.7${MS}</b>`,1),FS("(a) Vertical",`35 sin 25° = <b>14.8${MS}</b>`,1),
+  CK(DED,"(b) Which equation describes the vertical motion until landing?",[["−3.0 = 14.8t − ½ × 9.81 × t²",1,"Up is positive, and the rider lands 3.0 m below the ramp."],["3.0 = 14.8t − ½ × 9.81 × t²",0,"That is 3.0 m above the ramp."],["−3.0 = 31.7t − ½ × 9.81 × t²",0,"31.7 is the horizontal part."]]),
+  FS("(b) Vertical","−3.0 = 14.8t − ½ × 9.81 × t²",1),FS("(b) Time","t = "+FR("14.8 + √(14.8² + 2 × 9.81 × 3.0)","9.81")+" = 3.21 s",1),FS("(b) Horizontal","x = 31.7 × 3.21 = <b>102 m</b>",1),FS("(b) Decide","102 m is greater than 100 m, so the rider <b>lands on the other side</b>",1),
+  FS("(c) Horizontal","Drag acts against the motion, so the <b>horizontal velocity decreases</b>",1),FS("(c) Vertical","The rider does not rise as high, so there is <b>less time in the air</b>",1),FS("(c) Result","The horizontal distance is shorter, so the rider may <b>not reach</b> the other side",1),
+  CMP(["Worst",2,9,"(a) 35 cos 25° = 31.7 and 35 sin 25° = 14.8.<br>(b) t = 100 ÷ 35 = 2.9 s, so it lands.<br>(c) Air resistance makes the jump harder.",[[1,"Horizontal"],[1,"Vertical"],[0,"No vertical equation"],[0,"Uses the whole velocity"],[0,"No distance found"],[0,"No comparison"],[0,"Does not say what happens to the velocity"],[0,"Nothing about time or height"],[0,"\"Harder\" is not physics"]]],["Best",9,9,"(a) 31.7 and 14.8.<br>(b) −3.0 = 14.8t − 4.905t², t = 3.21 s, x = 102 m, more than 100 m, so it lands.<br>(c) Drag reduces the horizontal velocity. The maximum height and the time in the air are smaller. So the distance is smaller and the rider may land in the river.",[[1,"Horizontal"],[1,"Vertical"],[1,"Vertical equation"],[1,"Time"],[1,"Distance"],[1,"Comparison"],[1,"Horizontal velocity decreases"],[1,"Less time in the air"],[1,"Shorter distance, may not clear it"]]],["Middle",6,9,"(a) 31.7 and 14.8.<br>(b) t = 2 × 14.8 ÷ 9.81 = 3.02 s. x = 31.7 × 3.02 = 95.7 m, less than 100 m, so no.<br>(c) It slows down horizontally, so it doesn't go as far.",[[1,"Horizontal"],[1,"Vertical"],[0,"The rider lands 3.0 m lower than the ramp, not level with it"],[0,"So the time is too short"],[1,"x = v<sub>H</sub>t used correctly"],[1,"Compared with 100 m using this value"],[1,"Horizontal velocity decreases"],[0,"Nothing about height or time"],[1,"Shorter distance"]]])]),
+PQ("Jun 2022 Q18",DED,"A golf ball is hit at 52"+MS+" at 41° to the horizontal. It lands on ground 11 m higher. <b>(a)</b> Show that the vertical part of its velocity is about 30"+MS+" (2). <b>(b)</b> Show that it lands after about 7 s (3). <b>(c)</b> The hole is 250 m away. Deduce whether the ball lands within 5.0 m of it (3).",
+ ["(b) Up positive, s = +11 m. You will get two times.","(c) Horizontal distance first, then the gap to the hole."],
+ [FS("(a) Formula","v<sub>V</sub> = 52 × sin 41°",1),FS("(a) Answer",`v<sub>V</sub> = <b>34.1${MS}</b>, about 30${MS} to 1 significant figure`,1),
+  FS("(b) Vertical","11 = 34.1t − ½ × 9.81 × t²",1),CK(DED,"(b) The quadratic gives t = 0.34 s and t = 6.62 s. Which is the landing time?",[["6.62 s",1,"It lands on the way down."],["0.34 s",0,"That is when it passes 11 m on the way up."],["3.48 s",0,"The average of the two is the time at the top."]]),
+  FS("(b) Solve","t = "+FR("34.1 + √(34.1² − 2 × 9.81 × 11)","9.81"),1),FS("(b) Answer","t = <b>6.62 s</b>, about 7 s",1),
+  FS("(c) Horizontal",`v<sub>H</sub> = 52 cos 41° = 39.2${MS}`,1),FS("(c) Distance","x = 39.2 × 6.62 = 260 m",1),FS("(c) Decide","260 − 250 = about 10 m, which is more than 5.0 m, so <b>no</b>",1),
+  CMP(["Middle",5,8,"(a) 52 sin 41° = 34.1.<br>(b) t = 2 × 34.1 ÷ 9.81 = 6.95 s.<br>(c) 52 cos 41° = 39.2, x = 39.2 × 6.95 = 272 m. 22 m past the hole, so no.",[[1,"Method"],[1,"34.1"],[0,"This time is for landing at the starting height. The green is 11 m higher"],[0,"No equation with s = 11 m"],[0,"Close to 7 s, but the method ignores the 11 m"],[1,"Horizontal part"],[1,"x = v<sub>H</sub>t used correctly"],[1,"Compared with 5.0 m and decided"]]],["Worst",0,8,"(a) 52 cos 41° = 39.<br>(b) 250 ÷ 39 = 6.4 s.<br>(c) It should reach the hole.",[[0,"cos gives the horizontal part"],[0,"Not about 30"],[0,"Uses the 250 m, but the ball does not land there"],[0,"No vertical motion"],[0,"Wrong method"],[0,"No calculation"],[0,"No distance"],[0,"No comparison"]]],["Best",8,8,"(a) 52 sin 41° = 34.1.<br>(b) 11 = 34.1t − 4.905t², t = 6.62 s (on the way down).<br>(c) x = 39.2 × 6.62 = 260 m. It is about 10 m past the hole, more than 5.0 m, so no.",[[1,"Method"],[1,"34.1"],[1,"Equation with s = 11"],[1,"Solved correctly"],[1,"Larger root"],[1,"Horizontal part"],[1,"Distance"],[1,"Compared and decided"]]])]),
+PQ("Jan 2025 Q19",DED,"A projectile is launched at 500"+MS+" at 22° to the horizontal from 2.0 km above the sea. A ship is 15 km away. <b>(a)(i)</b> Show that it is above the ship after about 30 s (3). <b>(a)(ii)</b> Find its height above the sea then (4). <b>(b)</b> As the launch angle increases, the horizontal distance rises to a maximum and then falls. Explain why (4).",
+ ["(a)(i) 15 km = 15 000 m. Use the horizontal part.","(a)(ii) The equation gives the height above the launch site.","(b) What does each component control?"],
+ [FS("(a)(i) Horizontal",`v<sub>H</sub> = 500 cos 22° = 464${MS}`,1),FS("(a)(i) Put in","t = "+FR("15 000","464"),1),FS("(a)(i) Answer","t = <b>32.4 s</b>, about 30 s",1),
+  FS("(a)(ii) Vertical",`v<sub>V</sub> = 500 sin 22° = 187${MS}`,1),FS("(a)(ii) Put in","s = 187.3 × 32.4 − ½ × 9.81 × 32.4²",1),FS("(a)(ii) Height gained","s = 925 m (about 920 m with rounded numbers)",1),FS("(a)(ii) Above the sea","2000 + 925 = <b>2930 m</b>",1),
+  CK(DED,"(b) What happens to each component as θ increases?",[["u sin θ increases and u cos θ decreases",1,"More time in the air, but slower across."],["both increase",0,"cos θ gets smaller as θ gets bigger."],["u sin θ decreases and u cos θ increases",0,"The other way round."]]),
+  FS("(b) Vertical","A bigger angle gives a bigger vertical component, so it is <b>in the air for longer</b>",1),FS("(b) Horizontal","A bigger angle gives a <b>smaller horizontal component</b>",1),FS("(b) Link","Distance = horizontal velocity × time, so the two changes work against each other",1),FS("(b) Maximum","At small angles the extra time wins. At large angles the loss of horizontal velocity wins. In between there is a maximum",1),
+  CMPP("part (a)",["Best",7,7,"(i) 500 cos 22° = 463.6, t = 15 000 ÷ 463.6 = 32.4 s.<br>(ii) 187.3 × 32.4 − 4.905 × 32.4² = 920 m. Height = 2900 m.",[[1,"Horizontal part"],[1,"Distance ÷ velocity"],[1,"32.4 s"],[1,"Vertical part"],[1,"Right equation"],[1,"Height gained"],[1,"Adds 2.0 km"]]],["Worst",0,7,"(i) t = 15 ÷ 500 = 0.03, so 30 s.<br>(ii) 500 × 30 = 15 000 m",[[0,"No horizontal part"],[0,"Uses km with"+MS],[0,"Changed the answer to fit. Examiners spot this"],[0,"No vertical part"],[0,"No gravity"],[0,"Wrong value"],[0,"2.0 km not added"]]],["Middle",6,7,"(i) 463.6, t = 32.4 s.<br>(ii) 187.3 × 32.4 − 4.905 × 32.4² = 920 m",[[1,"Horizontal part"],[1,"Method"],[1,"32.4 s"],[1,"Vertical part"],[1,"Right equation"],[1,"Height gained"],[0,"Height above the sea: add 2000 m"]]]),
+  CMPP("part (b)",["Worst",0,4,"45° is the best angle for a projectile.",[[0,"No vertical component"],[0,"No horizontal component"],[0,"No link to distance"],[0,"A remembered fact is not an explanation. It is not even true from a mountain"]]],["Middle",2,4,"When the angle goes up the vertical component is bigger so it stays up longer. The horizontal component gets smaller.",[[1,"Longer time"],[1,"Smaller horizontal velocity"],[0,"Say distance = horizontal velocity × time"],[0,"Does not explain why there is a maximum"]]],["Best",4,4,"Bigger angle: bigger vertical component, so more time in the air, but a smaller horizontal component. Distance = v<sub>H</sub> × t. At first the time grows faster than v<sub>H</sub> falls, later v<sub>H</sub> falls faster, so there is a maximum in between.",[[1,"Time increases"],[1,"Horizontal velocity decreases"],[1,"Distance = v<sub>H</sub>t"],[1,"Balance gives a maximum"]]])])
+];
+
+
+const TOPIC_NAME="WPH11 M3",TOPIC_NO='M3';
+
+const TOTAL=PAPER.reduce((s,q)=>s+q.marks,0);
+
+/* ---------- sketches ---------- */
+function sketch(kind){
+  const ie=kind==="ie",d=ie?[["Li",520],["Be",900],["B",801],["C",1086],["N",1402],["O",1314],["F",1681],["Ne",2081]]:[["70",9],["72",6],["74",1]];
+  const W=420,H=240,top=ie?2200:10,X=i=>60+i*(ie?48:120),Y=v=>200-v/top*170;
+  let s=`<svg class="sk" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><line x1="40" y1="200" x2="410" y2="200" stroke="#8a94a6"/><line x1="40" y1="200" x2="40" y2="20" stroke="#8a94a6"/>
+  <text x="46" y="16" font-size="12" fill="#5d6678">${ie?"1st ionisation energy / kJ per mol":"relative abundance"}</text><text x="340" y="232" font-size="12" fill="#5d6678">${ie?"element":"m/z"}</text>`;
+  if(ie)s+=`<polyline fill="none" stroke="#0f8b8d" stroke-width="2.5" points="${d.map((p,i)=>X(i)+","+Y(p[1])).join(" ")}"/>`;
+  d.forEach((p,i)=>{s+=ie?`<circle cx="${X(i)}" cy="${Y(p[1])}" r="4" fill="#14213d"/>`:`<line x1="${X(i)}" y1="200" x2="${X(i)}" y2="${Y(p[1])}" stroke="#0f8b8d" stroke-width="5"/>`;
+    s+=`<text x="${X(i)-8}" y="218" font-size="13" fill="#14213d">${p[0]}</text><text x="${X(i)-12}" y="${Y(p[1])-8}" font-size="11" fill="#5d6678">${p[1]}</text>`;});
+  return s+"</svg>";
+}
+
+/* ---------- state ---------- */
+const KEY="wph11_m3_v1";
+let S={name:"",started:false,done:false,cur:0,q:PAPER.map(()=>({phase:"attempt",hints:0,step:0,checks:{},finished:false}))};
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&o.q&&o.q.length===PAPER.length)S=o;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ---------- voice ---------- */
+const synth=window.speechSynthesis||null;let voice=null;
+function pickVoice(){if(!synth)return;const v=synth.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice;}
+function speakable(html){
+  const d=document.createElement("div");d.innerHTML=html;
+  d.querySelectorAll(".fr").forEach(e=>{const s=e.children;e.replaceWith(" "+s[0].textContent+" over "+s[1].textContent+" ");});
+  d.querySelectorAll(".rt").forEach(e=>{e.replaceWith(" "+e.textContent+" ");});
+  d.querySelectorAll("sup").forEach(e=>{const t=e.textContent.trim();e.replaceWith(t==="2"?" squared ":t==="3"?" cubed ":" to the power "+t+" ");});
+  d.querySelectorAll(".mks").forEach(e=>e.replaceWith(" for "+e.textContent.replace(/[()]/g,"")+" marks. "));
+  let t=d.textContent;
+  const map=[[/WMA11\/01 · /g,""],[/ · Q(\d+) · /g," question $1, "],[/marksOpen/g,"marks. Open"],[/√/g," root "],[/∛/g," cube root of "],[/²/g," squared "],[/³/g," cubed "],[/⁴/g," to the fourth "],[/⁵/g," to the fifth "],[/−/g," minus "],[/×/g," times "],[/÷/g," divided by "],[/≥/g," greater than or equal to "],[/≤/g," less than or equal to "],[/>/g," greater than "],[/</g," less than "],[/≠/g," not equal to "],[/⇒/g,", so "],[/→/g," becomes "],[/θ/g," theta "],[/½/g," a half "],[/¼/g," a quarter "],[/¾/g," three quarters "],[/°/g," degrees "],[/±/g," plus or minus "],[/\+/g," plus "],[/=/g," equals "],[/∫/g," integral of "],[/″/g," double dash "],[/′/g," dash "],[/₁/g," 1 "],[/₂/g," 2 "],[/π/g," pi "],[/\(a\)/g,"part a."],[/\(b\)/g,"part b."],[/\(c\)/g,"part c."],[/\bf\(/g,"f of ("],[/\s+/g," "]];
+  for(const [a,b] of map)t=t.replace(a,b);
+  return t.trim();
+}
+function say(html){if(!synth||!document.getElementById("voiceOn").checked)return;synth.cancel();const u=new SpeechSynthesisUtterance(speakable(html));u.rate=+document.getElementById("rate").value;if(voice)u.voice=voice;u.lang=voice?voice.lang:"en-GB";synth.speak(u);}
+document.getElementById("stopBtn").onclick=()=>synth&&synth.cancel();
+
+/* ---------- helpers ---------- */
+const $m=document.getElementById("main"),$n=document.getElementById("nav");
+const checkIdx=i=>PAPER[i].steps.map((s,j)=>s.c?j:-1).filter(j=>j>=0);
+function solved(i,idx){const ch=S.q[i].checks[idx];return !!(ch&&ch.tried.some(k=>PAPER[i].steps[idx].c.o[k][1]));}
+function firstRight(i,idx){const ch=S.q[i].checks[idx];return !!(ch&&ch.tried.length&&PAPER[i].steps[idx].c.o[ch.tried[0]][1]);}
+function qScore(i){const ids=checkIdx(i);return [ids.filter(j=>firstRight(i,j)).length,ids.length];}
+
+/* ---------- rendering ---------- */
+function renderNav(){
+  let h=`<h4>M3 questions</h4>`;
+  PAPER.forEach((q,i)=>{const st=S.q[i];const cls=st.finished?"done":st.phase!=="attempt"?"part":"";const [a,b]=qScore(i);
+    if(i===0||PAPER[i-1].group!==q.group)h+=`<h4>${q.group}</h4>`;
+    h+=`<button class="${S.started&&!S.done&&S.cur===i?"cur":""}" data-i="${i}"><span class="dot ${cls}"></span>${q.n} <small>${q.topic}</small><span class="mk">${st.finished?a+"/"+b:""}</span></button>`;});
+  h+=`<button data-i="res" class="${S.done?"cur":""}" style="margin-top:8px;font-weight:600">Concept report</button>`;
+  $n.innerHTML=h;
+  $n.querySelectorAll("button").forEach(b=>b.onclick=()=>{S.started=true;if(b.dataset.i==="res")S.done=true;else{S.done=false;S.cur=+b.dataset.i;}save();render();});
+}
+function render(){synth&&synth.cancel();renderNav();drawTabs();if(VIEW){drawView();return;}if(!S.started)renderStart();else if(S.done)renderResults();else{renderQ();window.scrollTo(0,0);}}
+
+function renderStart(){
+  const n=PAPER.reduce((s,q,i)=>s+checkIdx(i).length,0);
+  $m.innerHTML=`<div class="card"><h1>M3 · Projectiles</h1>
+  <p><b>Every past-paper question of M3</b> from your Topical Booklet (${TOTAL} marks), grouped by concept, with <b>${n} checks</b>. Page numbers are for the PDF <b>WPH11_Unit1_Topical_Booklet</b> from the zip Sir sent (228 pages). Keep it open next to this page.</p>
+  <ol><li><b>Read the concept notes</b>, then try the question in your guide. Take a hint if you need one.</li>
+  <li><b>Walk through the answer</b> step by step, read aloud. Each "1 mark" badge is one of the marks printed for that question.</li>
+  <li><b>Answer the checks.</b> You can't move on until each one is right. Your first try is what counts in the report.</li></ol>
+  <p>Then use the <b>Quiz maker</b> for fresh questions, and <b>My progress</b> to see each day. Everything saves in this browser, so always use the same phone or laptop.</p>
+  <h3>Your name</h3><input type="text" id="nm" placeholder="your name" value="${S.name.replace(/[<>&"]/g,"")}">
+  <div class="btns"><button class="b pri" id="go">Start</button></div>
+  <p class="note" style="margin-top:18px">Questions are Pearson Edexcel WPH11/01 past-paper items (© Pearson), read from your Topical Booklet. Marks per part are the ones printed there. The marking points follow The Classes Worked Solutions, not Pearson's official mark scheme. Not produced or endorsed by Pearson. Prepared by The Classes.</p></div>`;
+  document.getElementById("go").onclick=()=>{S.name=document.getElementById("nm").value.trim();S.started=true;S.cur=0;save();render();};
+}
+
+function renderQ(){
+  const i=S.cur,q=PAPER[i],st=S.q[i];
+  let h=`${CONCEPT(i)}<div class="card"><div class="qhead"><h2>${q.n}</h2><span class="tag">${q.topic}</span><span class="tag m">${q.marks} mark${q.marks>1?"s":""}</span></div>
+  <div class="qtext">${q.q}</div>`;
+  for(let k=0;k<st.hints;k++)h+=`<div class="hint"><b>Hint ${k+1}:</b> ${q.hints[k]}</div>`;
+  if(st.phase==="attempt"){
+    h+=`<div class="btns"><button class="b" id="read">Read aloud</button>
+    ${st.hints<q.hints.length?`<button class="b" id="hint">Show hint ${st.hints+1} of ${q.hints.length}</button>`:""}
+    <button class="b pri" id="walk">Start the walkthrough</button></div>
+    <p class="note">Try it on paper first, even part of it. You'll learn more from the walkthrough if you've had a go.</p>`;
+  }
+  h+=`</div>`;
+  if(st.phase!=="attempt")h+=`<div class="card"><h3 style="margin-top:0">Walkthrough</h3><div id="steps"></div><div class="btns" id="stepBtns"></div></div>`;
+  $m.innerHTML=h;
+  const on=(id,fn)=>{const e=document.getElementById(id);if(e)e.onclick=fn;};
+  on("read",()=>say(q.q));
+  on("hint",()=>{st.hints++;save();renderQ();say(q.hints[st.hints-1]);});
+  on("walk",()=>{st.phase="walk";st.step=0;save();renderQ();advance(true);});
+  if(st.phase!=="attempt")drawSteps(false);
+  mountPlay(q.group);
+}
+
+function stepHTML(s,idx,i){
+  if(s.svg)return `<div>${sketch(s.svg)}</div>`;
+  if(s.tip)return `<div class="step tip"><span class="code">TIP</span><div class="txt">${s.tip}</div></div>`;
+  if(s.c){const ch=S.q[i].checks[idx]||{tried:[]};
+    let h=`<div class="check" data-idx="${idx}"><div class="ck">Concept: ${s.c.k}</div><div class="cq">${s.c.q}</div>`;
+    (/^<b>A</.test(s.c.o[0][0])?s.c.o:MIXUP(s.c.o,PAPER[i].n+s.c.q)).forEach(o=>{const k=s.c.o.indexOf(o),t=ch.tried.includes(k);h+=`<button class="opt ${t?(o[1]?"ok":"no"):""}" data-k="${k}">${o[0]}</button>`;});
+    const lastK=ch.tried[ch.tried.length-1];
+    if(lastK!==undefined){const o=s.c.o[lastK];h+=`<div class="fb ${o[1]?"ok":"no"}">${o[1]?"&#10003; ":"&#10007; "}${o[2]}${o[1]?"":" Try again."}</div>`;}
+    return h+`</div>`;}
+  if(s.cmp)return cmpHTML(s.cmp);
+  return `<div class="step">${s.l?`<div class="lb">${s.l}</div>`:""}<div class="txt">${s.t}</div>${s.m?`<span class="code">${s.m}</span>`:""}</div>`;
+}
+function drawSteps(speakLast){
+  const i=S.cur,q=PAPER[i],st=S.q[i],box=document.getElementById("steps");
+  let h="";for(let k=0;k<st.step;k++)h+=stepHTML(q.steps[k],k,i);box.innerHTML=h;
+  box.querySelectorAll(".check").forEach(c=>{const idx=+c.dataset.idx;c.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(solved(i,idx))return;const ch=st.checks[idx]||(st.checks[idx]={tried:[]});const k=+b.dataset.k;
+    if(!ch.tried.includes(k))ch.tried.push(k);else{ch.tried.splice(ch.tried.indexOf(k),1);ch.tried.push(k);}
+    save();drawSteps(false);const o=q.steps[idx].c.o[k];say((o[1]?"Correct. ":"Not quite. ")+o[2]);});});
+  const blocked=st.step>0&&q.steps[st.step-1].c&&!solved(i,st.step-1);
+  const btns=document.getElementById("stepBtns");
+  if(st.step<q.steps.length){btns.innerHTML=`<button class="b pri" id="next" ${blocked?"disabled":""}>${blocked?"Answer the concept check to continue":"Next step"}</button><button class="b" id="again">Repeat aloud</button>`;}
+  else if(blocked){btns.innerHTML=`<span class="note">Answer the concept check to finish this question.</span>`;}
+  else{if(!st.finished){st.finished=true;save();renderNav();drawTabs();}const [a,b]=qScore(i);
+    btns.innerHTML=`<div class="qdone"><b>${q.n} complete.</b> Concept checks right first time: ${a} of ${b}. Compare your paper with page ${q.sp} of the Worked Solutions PDF.</div>
+    <button class="b navy" id="nextq">${i<PAPER.length-1?"Next question":"See my concept report"}</button><button class="b" id="again">Repeat aloud</button>`;}
+  const on=(id,fn)=>{const e=document.getElementById(id);if(e)e.onclick=fn;};
+  on("next",()=>advance(true));
+  on("again",()=>{const s=q.steps[st.step-1];if(s)say(s.t||s.tip||(s.c&&s.c.q)||"");});
+  on("nextq",()=>{if(i<PAPER.length-1)S.cur=i+1;else S.done=true;save();render();});
+  if(speakLast&&st.step>0){const s=q.steps[st.step-1];say(s.t||s.tip||(s.c&&s.c.q)||"");
+    const el=box.lastElementChild;if(el){el.classList.add("new");el.scrollIntoView({behavior:"smooth",block:"center"});}}
+}
+function advance(sp){const st=S.q[S.cur],q=PAPER[S.cur];if(st.step<q.steps.length)st.step++;
+  while(st.step<q.steps.length&&q.steps[st.step-1].svg)st.step++;save();drawSteps(sp);}
+
+function renderResults(){
+  const con={};
+  PAPER.forEach((q,i)=>checkIdx(i).forEach(j=>{const k=q.steps[j].c.k;const c=con[k]||(con[k]={n:0,first:0,tried:0,qs:new Set()});
+    if(S.q[i].checks[j]&&S.q[i].checks[j].tried.length){c.tried++;c.qs.add(q.n);if(firstRight(i,j))c.first++;}c.n++;}));
+  const list=Object.entries(con).filter(([k,c])=>c.tried>0);
+  const weak=list.filter(([k,c])=>c.first<c.tried).sort((a,b)=>(a[1].first/a[1].tried)-(b[1].first/b[1].tried));
+  const strong=list.filter(([k,c])=>c.first===c.tried);
+  const tot=list.reduce((s,[k,c])=>s+c.tried,0),right=list.reduce((s,[k,c])=>s+c.first,0);
+  const finished=S.q.filter(x=>x.finished).length;
+  let h=`<div class="card"><h1>Concept report${S.name?" for "+S.name.replace(/[<>&]/g,""):""}</h1>
+  <div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-end;margin:12px 0 6px">
+   <div><div class="big">${right}/${tot}</div><div class="note">concept checks right first time</div></div>
+   <div><div class="big" style="font-size:30px">${finished}/${PAPER.length}</div><div class="note">questions walked through</div></div>
+   <div><div class="big" style="font-size:30px">${S.q.reduce((s,x)=>s+x.hints,0)}</div><div class="note">hints used</div></div></div>
+  <h3>Revisit these concepts</h3>`;
+  if(!list.length)h+=`<p>No concept checks answered yet.</p>`;
+  else if(!weak.length)h+=`<p>Every concept you met was right first time. Reread the TIP boxes once more before tomorrow.</p>`;
+  else{h+=`<table><tr><th>Concept</th><th>Right first time</th><th>Seen in</th></tr>`;
+    weak.forEach(([k,c])=>h+=`<tr><td><b>${k}</b></td><td><span class="pill ${c.first?"a":"r"}">${c.first}/${c.tried}</span></td><td>${[...c.qs].join(", ")}</td></tr>`);h+=`</table>`;}
+  h+=`<h3>Secure</h3>${strong.length?`<p>${strong.map(([k])=>k).join(" · ")}</p>`:`<p class="note">None yet.</p>`}`;
+  h+=`<h3>By question</h3><table><tr><th>Q</th><th>Source</th><th>Topic</th><th>Checks right first time</th><th>Hints</th></tr>`;
+  PAPER.forEach((q,i)=>{const [a,b]=qScore(i);const st=S.q[i];h+=`<tr><td>${q.n}</td><td>${q.src}</td><td>${q.topic}</td><td>${st.finished?`<span class="pill ${a===b?"g":a>=b/2?"a":"r"}">${a}/${b}</span>`:`<span class="note">not done</span>`}</td><td>${st.hints}</td></tr>`;});
+  h+=`</table><div class="btns"><button class="b pri" id="wa">Send report to Sir on WhatsApp</button><button class="b" id="cp">Copy summary</button><button class="b" id="rs">Reset everything</button></div><p class="note" id="cpm"></p></div>`;
+  $m.innerHTML=h;
+  const summary=`WPH11 M3 walkthrough${S.name?" ("+S.name+")":""}: ${finished}/${PAPER.length} questions, concept checks right first time ${right}/${tot}.`+
+    (weak.length?`\nRevisit: ${weak.map(([k,c])=>`${k} (${c.first}/${c.tried})`).join(", ")}`:"\nNo weak concepts.");
+  document.getElementById("wa").onclick=()=>window.open("https://wa.me/923363861205?text="+encodeURIComponent(summary),"_blank");
+  document.getElementById("cp").onclick=()=>{const ok=()=>document.getElementById("cpm").textContent="Copied.";
+    if(navigator.clipboard)navigator.clipboard.writeText(summary).then(ok,()=>{document.getElementById("cpm").textContent=summary;});else document.getElementById("cpm").textContent=summary;};
+  document.getElementById("rs").onclick=()=>{const b=document.getElementById("rs");if(b.dataset.sure){try{localStorage.removeItem(KEY);}catch(e){}location.reload();}else{b.dataset.sure=1;b.textContent="Click again to erase all progress";}};
+  say(weak.length?`You got ${right} of ${tot} concept checks right first time. Revisit ${weak.slice(0,3).map(([k])=>k).join(", ")}.`:`You got ${right} of ${tot} concept checks right first time.`);
+}
+/* Student layer shared by every topic page: tabs, concept extras, quiz maker, daily progress.
+   Needs from the topic files: TRICKS, FLIPS, VIZ, GEN (keyed by concept) and TOPIC_NAME. */
+const SIR="923363861205"; // results open in WhatsApp addressed to this number
+const CALM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const LOGKEY=KEY+"_quiz";
+let VIEW="",QUIZ=null,LOG=[];
+try{const o=JSON.parse(localStorage.getItem(LOGKEY));if(Array.isArray(o))LOG=o;}catch(e){}
+const saveLog=()=>{try{localStorage.setItem(LOGKEY,JSON.stringify(LOG));}catch(e){}};
+const NAMES=Object.keys(GEN),byId=id=>document.getElementById(id);
+const clean=s=>String(s||"").replace(/[<>&"]/g,"");
+const pct=(r,t)=>t?Math.round(r/t*100):0;
+const tone=p=>p>=80?"g":p>=50?"a":"r";
+const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const dayName=k=>new Date(k+"T12:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
+const wa=t=>`https://wa.me/${SIR}?text=${encodeURIComponent(t)}`;
+
+/* ---------- tabs ---------- */
+const TABS=document.createElement("div");TABS.className="tabs";document.querySelector("header").after(TABS);
+const links=document.createElement("div");links.className="topics";links.innerHTML="Topics "+['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'T1', 'T2', 'T3', 'T4', 'G'].map(n=>n===TOPIC_NO?`<b>${n}</b>`:`<a href="WPH11_${n}_Walkthrough.html">${n}</a>`).join("");document.querySelector("header .sp").after(links);
+function drawTabs(){
+  document.body.dataset.view=VIEW;const done=S.q.filter(x=>x.finished).length;
+  TABS.innerHTML=[["","Learn",`${done}/${PAPER.length}`],["quiz","Quiz maker",""],["prog","My progress",streak()?`${streak()} day streak`:""]].map(([v,n,x])=>`<button data-v="${v}" ${VIEW===v?'class="cur" aria-current="page"':""}>${n}${x?` <small>${x}</small>`:""}</button>`).join("");
+  TABS.querySelectorAll("button").forEach(b=>b.onclick=()=>{VIEW=b.dataset.v;render();window.scrollTo(0,0);});
+}
+function drawView(){VIEW==="quiz"?(QUIZ?quizQ():quizSetup()):progress();}
+
+/* ---------- concept card extras ---------- */
+const playTop=g=>`<div class="trick"><span>Memory trick</span><div>${TRICKS[g]}</div></div><div class="viz"></div>`;
+const playEnd=g=>`<h3>Flashcards: say the answer, then tap</h3><div class="flips">${FLIPS[g].map(([a,b])=>`<button class="flip" aria-label="Flashcard: ${a}"><span class="in"><span class="fa">${a}</span><span class="ba">${b}</span></span></button>`).join("")}</div>`;
+function mountPlay(g){const v=$m.querySelector(".viz");if(v)VIZ[g](v);$m.querySelectorAll(".flip").forEach(f=>f.onclick=()=>f.classList.toggle("on"));
+  const c=$n.querySelector(".cur");if(c&&innerWidth<=820)$n.scrollLeft=c.offsetLeft-60;}
+
+/* ---------- mark scheme comparison ---------- */
+const optList=l=>`<div class="olist">${l.map(([t,ok,why])=>`<div class="${ok?"ok":"no"}"><b>${ok?"Best answer":"0 marks"}</b><span>${t}${why?`<br><small>${why}</small>`:""}</span></div>`).join("")}</div>`;
+function cmpHTML(c){
+  if(c.list)return `<div class="cmp"><h3>The best option, and the slip behind each wrong one</h3>${optList(c.list)}</div>`;
+  if(c.opts)return `<div class="cmp"><h3>The best option, and the slip behind each wrong one</h3>${optList(c.opts.map((o,i)=>[`<b>${"ABCD"[i]}</b>&nbsp; ${o}`,"ABCD"[i]===c.ans,c.fb[i]]))}</div>`;
+  return `<div class="cmp"><h3>You are the examiner${c.part?": "+c.part:""}</h3><p>Three students answered this question. Decide the marks yourself, then tap to check.</p>${c.cards.map(([v,m,of,a,p],i)=>`<details class="ex ${v.toLowerCase()}"><summary><b>Student ${"ABC"[i]}</b><span class="exa">${a}</span><span class="tapme">Tap to see the marks (out of ${of})</span></summary><p class="verdict">${v} answer: ${m}/${of}</p><ul>${p.map(([k,w])=>`<li class="${k?"y":"n"}">${w}</li>`).join("")}</ul></details>`).join("")}</div>`;
+}
+
+/* ---------- quiz maker ---------- */
+function mastery(){ // last 20 answers per concept
+  const m={};NAMES.forEach(n=>m[n]=[]);
+  LOG.forEach(a=>Object.entries(a.by).forEach(([n,[r,t]])=>{if(m[n])for(let i=0;i<t;i++)m[n].push(i<r?1:0);}));
+  return Object.fromEntries(NAMES.map(n=>{const l=m[n].slice(-20);return [n,[l.reduce((a,b)=>a+b,0),l.length]];}));
+}
+const weakNames=()=>{const m=mastery();return NAMES.filter(n=>m[n][1]&&pct(...m[n])<80);};
+function FR(a,b){return `<span class="fr"><span>${a}</span><span>${b}</span></span>`;}
+function SET(rows){return `<div class="set">${rows.map(([l,t])=>`<div class="${l.startsWith("Answer")?"ans":""}"><b>${l}</b><span>${t}</span></div>`).join("")}</div>`;}
+function makeQ(concept,last){ // new numbers every time; retry until four clearly different options
+  for(let i=0;i<200;i++){const gi=Math.floor(Math.random()*GEN[concept].length);if(gi===last&&GEN[concept].length>1&&i<20)continue;
+    const x=GEN[concept][gi](),all=[x.a,...x.w.map(w=>w[0])];
+    if(new Set(all).size!==4)continue;
+    if(x.vals&&x.vals.slice(1).some(v=>Math.abs(v-x.vals[0])<=.04*Math.abs(x.vals[0])))continue;
+    return {...x,concept,gi,opts:[[x.a,1,""],...x.w.map(w=>[w[0],0,w[1]])].sort(()=>Math.random()-.5)};}
+  throw new Error("no valid question for "+concept);
+}
+function makeQuiz(concepts,n,type){
+  const last={};let bag=[];const qs=[];
+  while(qs.length<n){if(!bag.length)bag=concepts.slice().sort(()=>Math.random()-.5);const c=bag.pop(),q=makeQ(c,last[c]);last[c]=q.gi;qs.push(q);}
+  return {qs,i:0,type,start:Date.now(),ans:[]};
+}
+function quizSetup(pre){
+  const m=mastery(),weak=weakNames(),on=pre||NAMES;
+  $m.innerHTML=`<div class="card"><h1>Quiz maker</h1><p>Pick your concepts. The numbers change every time, so you can't memorise the answers.</p>
+  ${S.name?"":`<h3>Your name</h3><input type="text" id="qnm" placeholder="your name">`}
+  <h3>Concepts</h3><div class="chips">${NAMES.map((n,i)=>`<label><input type="checkbox" value="${i}" ${on.includes(n)?"checked":""}><span>${n}${m[n][1]?` <i class="pill ${tone(pct(...m[n]))}">${pct(...m[n])}%</i>`:""}</span></label>`).join("")}</div>
+  <div class="btns"><button class="b" id="qall">All</button><button class="b" id="qnone">None</button>${weak.length?`<button class="b" id="qweak">Only my weak ones (${weak.length})</button>`:""}</div>
+  <h3>How many questions?</h3><div class="chips one">${[5,10,15,20].map(n=>`<label><input type="radio" name="qn" value="${n}" ${n===10?"checked":""}><span>${n}</span></label>`).join("")}</div>
+  <h3>Answer style</h3><div class="chips one"><label><input type="radio" name="qt" value="" checked><span>Choose A to D</span></label><label><input type="radio" name="qt" value="1"><span>Type the number (harder)</span></label></div>
+  <div class="btns"><button class="b pri" id="qgo">Make my quiz</button></div><p class="note" id="qmsg" role="alert"></p></div>`;
+  const cs=[...$m.querySelectorAll(".chips:not(.one) input")],set=f=>cs.forEach(c=>c.checked=f(NAMES[+c.value]));
+  byId("qall").onclick=()=>set(()=>true);byId("qnone").onclick=()=>set(()=>false);if(weak.length)byId("qweak").onclick=()=>set(n=>weak.includes(n));
+  byId("qgo").onclick=()=>{const c=cs.filter(x=>x.checked).map(x=>NAMES[+x.value]);if(!c.length){byId("qmsg").textContent="Tick at least one concept.";return;}
+    if(byId("qnm")){S.name=byId("qnm").value.trim();save();}
+    QUIZ=makeQuiz(c,+$m.querySelector("[name=qn]:checked").value,!!$m.querySelector("[name=qt]:checked").value);quizQ();window.scrollTo(0,0);};
+}
+/* accepts 0.0012, 1.2e-3, 1.2 x 10^-3 and 1.2×10−3 */
+function readNum(s){s=s.replace(/[−–]/g,"-").replace(/[,\s]/g,"").replace(/[x×*]10\^?\(?([-+]?\d+)\)?$/i,"e$1");return s!==""&&isFinite(+s)?+s:NaN;}
+function quizQ(){
+  const Q=QUIZ,q=Q.qs[Q.i],typed=Q.type&&q.num!==undefined;
+  $m.innerHTML=`<div class="card qz"><div class="qhead"><h2>Question ${Q.i+1} of ${Q.qs.length}</h2><span class="tag">${q.concept}</span><button class="b quit" id="quit">Quit</button></div>
+  <div class="timerbar"><div style="width:${Q.i/Q.qs.length*100}%"></div></div><p class="qq">${q.q}</p>
+  ${typed?`<form id="tf"><input type="text" id="ta" autocomplete="off" aria-label="Your answer"> <b>${q.unit}</b> <button class="b pri">Check</button><p class="note" id="tm">3 significant figures. For powers of ten type 1.2e-3 or 1.2 x 10^-3.</p></form>`:q.opts.map((o,k)=>`<button class="opt" data-k="${k}"><b>${"ABCD"[k]}</b>&nbsp; ${o[0]}</button>`).join("")}
+  <div id="qf" aria-live="polite"></div></div>`;
+  const finish=(ok,why)=>{Q.ans.push(ok?1:0);
+    byId("qf").innerHTML=`<div class="fb ${ok?"ok":"no"} pop"><b>${ok?"Correct!":"Not this time."}</b> ${why||""}${Array.isArray(q.sol)?SET([...q.sol,["Answer",`<b>${q.a}</b>`]])+`<p class="note">In the exam, write every line. A slip at the end can still leave you the method marks.</p>`:SET([["Why",q.sol],["Answer",`<b>${q.a}</b>`]])}<details class="why"><summary>Why each option is right or wrong</summary>${optList(q.opts)}</details>${ok?"":`<div class="trick"><span>Memory trick</span><div>${TRICKS[q.concept]}</div></div>`}</div><div class="btns"><button class="b pri" id="qnx">${Q.i+1<Q.qs.length?"Next question":"See my result"}</button></div>`;
+    $m.querySelector(".timerbar div").style.width=(Q.i+1)/Q.qs.length*100+"%";
+    byId("qnx").onclick=()=>{Q.i++;Q.i<Q.qs.length?quizQ():quizEnd();window.scrollTo(0,0);};byId("qnx").focus({preventScroll:true});byId("qf").scrollIntoView({behavior:CALM?"auto":"smooth",block:"nearest"});};
+  if(typed){byId("tf").onsubmit=e=>{e.preventDefault();const v=readNum(byId("ta").value);if(isNaN(v)){byId("tm").textContent="Type a number, for example 0.0125 or 1.25e-2.";return;}
+    byId("ta").disabled=true;$m.querySelector("#tf button").disabled=true;finish(Math.abs(v-q.num)<=.01*Math.abs(q.num),`You typed ${clean(byId("ta").value)}.`);};byId("ta").focus({preventScroll:true});}
+  else $m.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const o=q.opts[+b.dataset.k];$m.querySelectorAll(".opt").forEach((x,k)=>{x.disabled=true;if(q.opts[k][1])x.classList.add("ok");});if(!o[1])b.classList.add("no");finish(!!o[1],o[2]);});
+  const quit=byId("quit");quit.onclick=()=>{if(quit.dataset.sure){QUIZ=null;quizSetup();}else{quit.dataset.sure=1;quit.textContent="Tap again to quit";}};
+}
+function quizEnd(){
+  const Q=QUIZ,by={};Q.qs.forEach((q,i)=>{const b=by[q.concept]||(by[q.concept]=[0,0]);b[0]+=Q.ans[i];b[1]++;});
+  const now=new Date(),a={d:dayKey(now),t:now.toTimeString().slice(0,5),r:Q.ans.reduce((x,y)=>x+y,0),n:Q.qs.length,by,min:Math.max(1,Math.round((Date.now()-Q.start)/60000)),typed:Q.type,sent:false};
+  LOG.push(a);saveLog();QUIZ=null;drawTabs();showResult(LOG.length-1);
+}
+const rows=by=>Object.entries(by).map(([n,[r,t]])=>`<div class="mrow"><span>${n}</span><div class="mbar"><div class="${tone(pct(r,t))}" style="--w:${pct(r,t)}%"></div></div><b>${r}/${t}</b></div>`).join("");
+function resultText(i){
+  const a=LOG[i],today=LOG.slice(0,i+1).filter(x=>x.d===a.d).length,weak=Object.entries(a.by).filter(([,[r,t]])=>pct(r,t)<80).map(([n])=>n);
+  return `${TOPIC_NAME} quiz: ${clean(S.name)||"Student"}\n${dayName(a.d)}, ${a.t}. Attempt ${today} today, ${i+1} in total\nScore: ${a.r}/${a.n} (${pct(a.r,a.n)}%) in ${a.min} min${a.typed?", typed answers":""}\n\n${Object.entries(a.by).map(([n,[r,t]])=>`- ${n}: ${r}/${t}`).join("\n")}\n\n${weak.length?"Needs work: "+weak.join(", "):"No weak concepts this time."}\n\n${daysText()}`;
+}
+function sendBtn(id,label,text,mark){return {html:`<a class="b pri send" id="${id}" href="${wa(text)}" target="_blank" rel="noopener">${label}</a>`,bind(){byId(id).addEventListener("click",()=>{mark.forEach(a=>a.sent=true);saveLog();setTimeout(()=>{const n=byId("sentmsg");if(n)n.textContent="WhatsApp opened. Press send there to finish.";},300);});}};}
+function showResult(i){
+  const a=LOG[i],p=pct(a.r,a.n),s=sendBtn("snd","Send result to Sir on WhatsApp",resultText(i),[a]),miss=Object.entries(a.by).filter(([,[r,t]])=>r<t).map(([n])=>n);
+  $m.innerHTML=`<div class="card"><h1>${p>=80?"Great work":p>=50?"Getting there":"Good practice"}${S.name?", "+clean(S.name):""}!</h1>
+  <div class="ring ${tone(p)}" style="--p:${p}"><b>${a.r}/${a.n}</b><small>${p}%</small></div><h3>By concept</h3>${rows(a.by)}
+  <div class="btns">${s.html}${miss.length?`<button class="b" id="again2">Practise what I missed</button>`:""}<button class="b" id="newq">New quiz</button></div><p class="note" id="sentmsg" role="status">Send every attempt, even the bad ones. That is how Sir knows what to teach next.</p></div>`;
+  s.bind();byId("newq").onclick=()=>quizSetup();if(miss.length)byId("again2").onclick=()=>quizSetup(miss);
+}
+
+/* ---------- day by day progress ---------- */
+function days(){const d={};LOG.forEach(a=>{const x=d[a.d]||(d[a.d]={r:0,n:0,k:0});x.r+=a.r;x.n+=a.n;x.k++;});return d;}
+function lastDays(n){return Array.from({length:n},(_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(n-1-i));return dayKey(d);});}
+function streak(){const d=days(),d0=new Date();d0.setHours(12,0,0,0);let n=0;if(!d[dayKey(d0)])d0.setDate(d0.getDate()-1);while(d[dayKey(d0)]){n++;d0.setDate(d0.getDate()-1);}return n;}
+function daysText(){const d=days(),l=lastDays(7).filter(k=>d[k]);return `Last 7 days (${l.length} of 7 practised):\n`+l.map(k=>`- ${dayName(k)}: ${d[k].r}/${d[k].n} (${pct(d[k].r,d[k].n)}%), ${d[k].k} quiz${d[k].k>1?"zes":""}`).join("\n");}
+function progress(){
+  const d=days(),l=lastDays(14),mx=Math.max(10,...l.map(k=>d[k]?d[k].n:0)),m=mastery(),un=LOG.filter(a=>!a.sent),done=S.q.filter(x=>x.finished).length;
+  if(!LOG.length){$m.innerHTML=`<div class="card"><h1>My progress</h1><p>No quizzes yet. Finish one and your chart starts here.</p><div class="btns"><button class="b pri" id="pq">Make a quiz</button></div></div>`;byId("pq").onclick=()=>{VIEW="quiz";render();};return;}
+  const seen=Object.fromEntries(NAMES.filter(n=>m[n][1]).map(n=>[n,m[n]])),weak=weakNames();
+  const text=`${TOPIC_NAME} progress: ${clean(S.name)||"Student"}\nStreak: ${streak()} day${streak()===1?"":"s"}. Walkthrough: ${done}/${PAPER.length} questions\n\n${daysText()}\n\nBy concept (last 20 answers):\n${Object.entries(seen).map(([n,[r,t]])=>`- ${n}: ${pct(r,t)}%`).join("\n")}\n\n${weak.length?"Needs work: "+weak.join(", "):"No weak concepts."}`;
+  const s=sendBtn("snd","Send progress to Sir on WhatsApp",text,un);
+  $m.innerHTML=`<div class="card"><h1>My progress</h1><div class="stats"><div><b>${streak()}</b>day streak</div><div><b>${LOG.length}</b>quizzes</div><div><b>${LOG.reduce((x,a)=>x+a.n,0)}</b>questions</div><div><b>${pct(LOG.reduce((x,a)=>x+a.r,0),LOG.reduce((x,a)=>x+a.n,0))}%</b>correct</div></div>
+  <h3>Last 14 days</h3><div class="days">${l.map(k=>{const x=d[k],p=x?pct(x.r,x.n):0;return `<div title="${dayName(k)}: ${x?`${x.r}/${x.n}`:"no quiz"}"><small>${x?p+"%":""}</small><i class="${x?tone(p):"z"}" style="--h:${x?Math.max(6,x.n/mx*100):2}%"></i><small>${+k.slice(8)}</small></div>`;}).join("")}</div><p class="note">Taller bar = more questions. Green 80% or more, amber 50% or more, red below 50%.</p>
+  <h3>Concept strength (last 20 answers)</h3>${rows(seen)}
+  <div class="btns">${s.html}${weak.length?`<button class="b" id="pw">Practise weak concepts</button>`:""}</div><p class="note" id="sentmsg" role="status">${un.length?`${un.length} result${un.length>1?"s":""} not sent to Sir yet.`:""}</p>
+  <h3>Every attempt</h3><table><tr><th>Day</th><th>Time</th><th>Score</th><th>Sent</th></tr>${LOG.map(a=>`<tr><td>${dayName(a.d)}</td><td>${a.t}</td><td><span class="pill ${tone(pct(a.r,a.n))}">${a.r}/${a.n}</span></td><td>${a.sent?"Yes":"No"}</td></tr>`).reverse().slice(0,30).join("")}</table></div>`;
+  s.bind();if(weak.length)byId("pw").onclick=()=>{VIEW="quiz";QUIZ=null;render();quizSetup(weak);};
+}
+render();
+
+</script>
+</body>
+</html>

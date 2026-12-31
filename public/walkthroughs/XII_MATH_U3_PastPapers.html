@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Class XII Maths Unit 3: Differentiation, past-paper questions | The Classes</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;margin:0 auto;max-width:640px;padding:14px;color:#14213d;background:#fff;overflow-wrap:anywhere}h1{font-size:1.3rem}h2{font-size:1.1rem;margin-top:28px}.card{border:1px solid #dbe2ec;border-radius:10px;padding:12px;margin:10px 0}.m{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:1.05em}.ans{background:#ecfdf5;border-left:4px solid #059669;padding:6px 10px;border-radius:6px}.step{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.step{animation:none}}button{font:inherit;text-align:left;width:100%;margin:4px 0;padding:10px;border:1px solid #94a3b8;border-radius:8px;background:#fff;color:inherit;cursor:pointer}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em}.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}</style></head><body>
+<p><b>The Classes</b> · Class XII Maths (Karachi Board)</p><p><a href="/learn">&larr; All lessons</a> · <a href="https://wa.me/923363861205?text=Class%20XII%20Maths%20Unit%203%20Differentiation%3A%20I%20have%20a%20question" target="_blank" rel="noopener">Ask on WhatsApp</a></p><h1>Unit 3: Differentiation, past-paper questions</h1>
+<p>Board paper style ke 6 sawal, Sir Wasi ki Chapter 3 guide se. Har sawal pehle khud hal karein, phir "Agla step" dabayein.</p>
+<h2>1. Yaad rakhein</h2>
+<div class="card"><b>First principle:</b> <span class="m">f′(x) = lim<sub>h→0</sub> <span class="frac"><span>f(x+h) − f(x)</span><span>h</span></span></span></div>
+<div class="card"><b>Implicit:</b> dono sides ko x ke respect se differentiate karein; y wali har term ke saath <span class="m">dy/dx</span> lagta hai. <b>Parametric:</b> <span class="m">dy/dx = (dy/dt) ÷ (dx/dt)</span>.</div>
+<div class="card"><b>Useful results:</b> <span class="m">lim<sub>θ→0</sub> sinθ/θ = 1</span>, <span class="m">sin2x = 2 sinx cosx</span>, <span class="m">1 + cos2x = 2cos²x</span>, <span class="m">1 − cos t = 2sin²(t/2)</span>.</div>
+<h2>2. Sawal: pehle khud hal karein</h2><div id="n"></div>
+<script>
+const NU=[
+{q:"First principle se <span class='m'>cos x</span> ka derivative nikalein.",s:[
+"<span class='m'>f(x) = cos x</span>, to <span class='m'>f(x+h) − f(x) = cos(x+h) − cos x</span>",
+"Formula <span class='m'>cosA − cosB = −2 sin((A+B)/2) sin((A−B)/2)</span> lagayein: <span class='m'>= −2 sin(x + h/2) sin(h/2)</span>",
+"h se divide karein: <span class='m'>−sin(x + h/2) · <span class='frac'><span>sin(h/2)</span><span>h/2</span></span></span>",
+"<span class='m'>h→0</span>: <span class='m'>sin(h/2)/(h/2) → 1</span> aur <span class='m'>sin(x + h/2) → sin x</span>",
+"<span class='ans m'>d/dx (cos x) = −sin x</span>"]},
+{q:"First principle se <span class='m'>1/x³</span> ka derivative nikalein.",s:[
+"<span class='m'>f(x+h) − f(x) = <span class='frac'><span>1</span><span>(x+h)³</span></span> − <span class='frac'><span>1</span><span>x³</span></span> = <span class='frac'><span>x³ − (x+h)³</span><span>x³(x+h)³</span></span></span>",
+"<span class='m'>x³ − (x+h)³ = −(3x²h + 3xh² + h³) = −h(3x² + 3xh + h²)</span>",
+"h se divide karein: <span class='m'><span class='frac'><span>−(3x² + 3xh + h²)</span><span>x³(x+h)³</span></span></span>",
+"<span class='m'>h→0</span>: <span class='m'><span class='frac'><span>−3x²</span><span>x³ · x³</span></span> = −3/x⁴</span>",
+"<span class='ans m'>d/dx (1/x³) = −3/x⁴</span>"]},
+{q:"<span class='m'>y = tan⁻¹<span class='frac'><span>sin2x</span><span>1 + cos2x</span></span></span> ho to <span class='m'>dy/dx</span> nikalein.",s:[
+"Pehle andar wala hissa simplify karein: <span class='m'>sin2x = 2 sinx cosx</span>, <span class='m'>1 + cos2x = 2cos²x</span>",
+"<span class='m'><span class='frac'><span>2 sinx cosx</span><span>2cos²x</span></span> = tan x</span>",
+"To <span class='m'>y = tan⁻¹(tan x) = x</span> (principal range <span class='m'>−π/2 &lt; x &lt; π/2</span> mein)",
+"<span class='ans m'>dy/dx = 1</span>"]},
+{q:"<span class='m'>x<sup>y</sup> = y<sup>x</sup></span> ho to <span class='m'>dy/dx</span> nikalein.",s:[
+"Dono taraf ln lein: <span class='m'>y ln x = x ln y</span>",
+"x ke respect se differentiate karein (product rule): <span class='m'>y·(1/x) + ln x·(dy/dx) = ln y + x·(1/y)·(dy/dx)</span>",
+"dy/dx wali terms ek taraf: <span class='m'>(dy/dx)(ln x − x/y) = ln y − y/x</span>",
+"Dono ko xy se multiply karke saaf karein: <span class='m'>(dy/dx)·x(y ln x − x) = y(x ln y − y)</span>",
+"<span class='ans m'>dy/dx = <span class='frac'><span>y(x ln y − y)</span><span>x(y ln x − x)</span></span></span>"]},
+{q:"<span class='m'>x = 4(t − sin t)</span>, <span class='m'>y = 4(1 + cos t)</span> ho to <span class='m'>dy/dx</span> nikalein.",s:[
+"<span class='m'>dx/dt = 4(1 − cos t)</span>",
+"<span class='m'>dy/dt = −4 sin t</span>",
+"<span class='m'>dy/dx = <span class='frac'><span>−4 sin t</span><span>4(1 − cos t)</span></span> = <span class='frac'><span>−sin t</span><span>1 − cos t</span></span></span>",
+"Half-angle: <span class='m'><span class='frac'><span>−2 sin(t/2) cos(t/2)</span><span>2 sin²(t/2)</span></span></span>",
+"<span class='ans m'>dy/dx = −sin t/(1 − cos t) = −cot(t/2)</span>"]},
+{q:"<span class='m'>x√(1+y) + y√(1+x) = 0</span> ho to sabit karein ke <span class='m'>dy/dx = −1/(1+x)²</span>.",s:[
+"<span class='m'>x√(1+y) = −y√(1+x)</span>; dono taraf square karein: <span class='m'>x²(1+y) = y²(1+x)</span>",
+"<span class='m'>x² − y² + x²y − xy² = 0</span> → <span class='m'>(x − y)(x + y) + xy(x − y) = 0</span>",
+"<span class='m'>(x − y)(x + y + xy) = 0</span>. <span class='m'>x = y</span> rakhein to <span class='m'>2x√(1+x) = 0</span>, jo sirf <span class='m'>x = 0</span> par sach hai, is liye <span class='m'>x + y + xy = 0</span>",
+"<span class='m'>y(1 + x) = −x</span> → <span class='m'>y = −x/(1+x)</span>",
+"Quotient rule: <span class='m'>dy/dx = −<span class='frac'><span>(1+x)·1 − x·1</span><span>(1+x)²</span></span></span>",
+"<span class='ans m'>dy/dx = −1/(1+x)²</span> &nbsp;(proved)"]}];
+const el=(t,h,p)=>{const e=document.createElement(t);e.innerHTML=h;p.appendChild(e);return e};
+NU.forEach((q,i)=>{const d=el('div','<b>Q'+(i+1)+'.</b> '+q.q,document.getElementById('n'));d.className='card';let k=0;const b=el('button','Agla step dikhayein',d);
+ b.onclick=()=>{const p=el('p',q.s[k++],d);p.className='step';d.insertBefore(p,b);if(k===q.s.length)b.remove();};});
+</script></body></html>

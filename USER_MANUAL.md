@@ -61,7 +61,7 @@ Tell each person their email and starting password. They can change it with "For
 - Only students ticked into a course appear on its attendance list.
 - "Students only" materials need a signed-in student. "Public" ones are visible to anyone.
 - Payment *methods* are recorded by you. There is no online payment on the website.
-- Exam marks can't be entered on the website yet, so exam results and student progress stay empty for now.
+- **Exams → Enter exam marks:** pick an exam, type each student's marks (out of the exam's total), **Save**. The website works out the percentage, grade (A 80%+, B 70%+, C 60%+, D 50%+, F below) and pass/fail (the exam's passing marks, or half the total if none is set). Leave a box blank to skip that student. Students and parents see results straight away.
 
 ---
 
@@ -70,6 +70,7 @@ Tell each person their email and starting password. They can change it with "For
 | Page | What it does |
 |---|---|
 | **Overview** | Your courses |
+| **Exam Marks** | Pick an exam for one of your courses, type each student's marks, **Save**. Grade and pass/fail are worked out for you. Works on draft exams too |
 | **Mark Attendance** | Pick one of your courses and a date, mark each student, **Save**. You only see your own courses and students' names |
 | **Video Lectures** | Add YouTube lectures for your students. You can edit or delete only your own |
 | **Notes & Past Papers** | Upload PDFs for your students. You can edit or delete only your own |

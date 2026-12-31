@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { formatDate, formatDateTime } from "@/utils/format";
 import { FileText, Plus } from "lucide-react";
 import { ExamForm } from "@/components/forms/exam-form";
+import { ExamMarksEntry } from "@/components/forms/exam-marks-entry";
 
 export default function AdminExamsPage() {
   const [exams, setExams] = useState<any[]>([]);
@@ -82,6 +83,7 @@ export default function AdminExamsPage() {
   return (
     <div>
       <PageHeader title="Exam Management" description="Manage exams and results" action={<Button onClick={handleOpenAdd}><Plus className="h-4 w-4" /> Create Exam</Button>} />
+      <ExamMarksEntry />
       {exams.length === 0 ? (
         <Card><CardContent><EmptyState icon={FileText} title="No exams scheduled" description="Create exams for your courses." action={<Button onClick={handleOpenAdd}><Plus className="h-4 w-4" /> Create Exam</Button>} /></CardContent></Card>
       ) : (

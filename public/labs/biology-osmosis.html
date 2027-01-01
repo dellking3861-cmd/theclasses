@@ -4,6 +4,8 @@
 <p><a href="/learn">&larr; All lessons</a> · <a href="https://wa.me/923363861205?text=Osmosis%20lab%3A%20I%20have%20a%20question" target="_blank" rel="noopener">Ask on WhatsApp</a></p>
 <h1>Osmosis Lab: potato cores in sucrose solution</h1>
 <p><span class="tag">Class IX</span><span class="tag">XI (First Year)</span><span class="tag">O Level</span><span class="tag">A Level</span><span class="tag">MDCAT</span></p>
+<div class="card guide"><b>🧭 Yeh page kaise chalayein</b><ol><li>Pehle neeche <b>Concept</b> parhein (book ka topic: Osmosis).</li><li><b>Hissa 1:</b> slider ko 0 se 1 tak hilayein aur dekhein paani ke neele dots andar jaate hain ya bahar.</li><li><b>Hissa 2:</b> list se ek solution chunein aur <b>“Core daalein”</b> dabayein. Reading table mein khud aa jayegi. 4 alag solutions ke liye dohrayein; graph khud ban jayega.</li><li><b>Hissa 3:</b> hal shuda numericals: pehle <b>Hint</b> dekhein, khud copy par try karein, phir steps milayein.</li><li><b>Hissa 4:</b> MCQs. Ghalat jawab par hint milega, sahi par wajah.</li></ol></div>
+<h2>Concept (book se)</h2><div class="card"><p><b>Osmosis:</b> paani ke molecules ki <b>partially permeable membrane</b> ke paar <b>high water potential</b> (kam solute) se <b>low water potential</b> (zyada solute) ki taraf net movement. Is mein energy nahi lagti (passive).</p><ul><li><b>Hypotonic</b> solution (cell se zyada paani): paani andar jata hai. Plant cell <b>turgid</b>; animal cell phat sakta hai (<b>haemolysis</b>).</li><li><b>Hypertonic</b> solution (cell se kam paani): paani bahar nikalta hai. Plant cell <b>plasmolysed</b>; animal cell sikurr jata hai (<b>crenation</b>).</li><li><b>Isotonic</b>: dono taraf barabar, koi net movement nahi.</li></ul><p>Formula: <b>% change in mass = (final − initial) ÷ initial × 100</b></p></div>
 
 <h2>1. Dekhein: paani kis taraf jata hai?</h2>
 <div class="card">
@@ -15,7 +17,7 @@
 
 <h2>2. Practical: isotonic point dhoondein</h2>
 <div class="card">
-  <p class="muted">Har concentration ke liye ek potato core weigh karein, 30 minute solution mein rakhein, phir dobara weigh karein. Kam az kam 4 readings lein.</p>
+  <p class="muted">Koi asal experiment nahi karna: sab kuch isi page par hai. Solution chunein, button dabayein, aur table aur graph khud bharte jayenge. 💡 Hint: 0.2 aur 0.4 ke darmiyan zaroor readings lein, wahin graph 0% ko cross karta hai.</p>
   <div class="row">
     <div><label for="pick">Solution</label><select id="pick"></select></div>
   </div>
@@ -28,7 +30,8 @@
   <p id="iso" aria-live="polite"></p>
 </div>
 
-<h2>3. Conclusion: check karein</h2><div id="q"></div>
+<h2>3. Hal shuda numericals</h2><div id="sv"></div>
+<h2>4. MCQs: check karein</h2><div id="q"></div>
 <p class="muted">Model: potato tissue roughly isotonic with about 0.3 mol/dm³ sucrose. Real potatoes vary, so your class result can differ a little.</p>
 
 <script src="lab.js"></script>
@@ -94,18 +97,19 @@ function render() {
 render();
 
 // --- 3. conclusion ---
+Lab.solved($('sv'), [{"q": "Ek potato core ka mass 2.50 g tha. Pure water mein 30 min ke baad 2.90 g ho gaya. % change nikalein.", "h": "Formula: (final − initial) ÷ initial × 100", "s": ["Change = 2.90 − 2.50 = +0.40 g", "% change = 0.40 ÷ 2.50 × 100", "<b>= +16%</b> (mass barha, paani andar gaya: solution hypotonic)"]}, {"q": "Core 3.20 g se 2.72 g ho gaya. % change nikalein aur batayein solution kaisa tha.", "h": "Change negative aayega, kyun ke mass kam hua.", "s": ["Change = 2.72 − 3.20 = −0.48 g", "% change = −0.48 ÷ 3.20 × 100 = <b>−15%</b>", "Mass kam hua, yani paani bahar nikla: solution <b>hypertonic</b> tha"]}, {"q": "0.2 mol/dm³ par +6% aur 0.4 mol/dm³ par −6% change aaya. Isotonic point kahan hoga?", "h": "Isotonic point par % change zero hota hai.", "s": ["0% dono readings ke bilkul beech mein hai (+6 aur −6)", "Beech ka concentration = (0.2 + 0.4) ÷ 2", "<b>≈ 0.3 mol/dm³</b>: is concentration par potato cells ka water potential solution ke barabar hai"]}]);
 Lab.mcq($('q'), [
-  { q: 'Pure water (0 mol/dm³) mein potato core ka mass kyun barhta hai?', o: ['Paani ka water potential cells se zyada hai, is liye paani andar jata hai', 'Sucrose cells ke andar jati hai', 'Cells paani bana leti hain', 'Cell wall phat jati hai'], w: 'Paani high water potential se low water potential ki taraf jata hai.' },
-  { q: 'Isotonic point par kya sach hai?', o: ['Net water movement zero hai', 'Cells mein koi paani nahi', 'Sucrose ki concentration zero hai', 'Mass sab se zyada barhta hai'], w: 'Dono taraf water potential barabar, is liye mass change almost zero.' },
-  { q: 'Hum % change kyun plot karte hain, sirf mass change kyun nahi?', o: ['Har core ka initial mass mukhtalif hota hai', 'Graph khoobsurat lagta hai', 'Mass negative nahi ho sakta', 'Balance % mein parhta hai'], w: 'Percentage se alag size ke cores ka fair comparison hota hai.' },
-  { q: 'Concentrated sucrose mein cells ki halat kya hoti hai?', o: ['Plasmolysed: cytoplasm cell wall se alag ho jata hai', 'Turgid', 'Lysed (phat jati hain)', 'Koi farq nahi'], w: 'Plant cells ki cell wall phatne nahi deti; paani nikalne se plasmolysis hoti hai.' },
-  { q: 'Osmosis ki sahi definition?', o: ['Paani ke molecules ki partially permeable membrane ke paar high water potential se low water potential ki taraf net movement', 'Solute ki high se low concentration ki taraf movement', 'Energy (ATP) use kar ke paani ki movement', 'Kisi bhi membrane ke paar gases ki movement'], w: 'Osmosis sirf paani ki aur partially permeable membrane ke paar hoti hai.' },
-  { q: 'Pure water ka water potential kitna hota hai?', o: ['0 (sab se zyada)', '−100 kPa', 'Sab se kam', 'Hamesha positive, 100 kPa'], w: 'Pure water ka water potential zero hai; solute daalne se yeh negative hota hai.' },
-  { q: 'Paani mein sugar ghol dene se water potential:', o: ['Zyada negative ho jata hai', 'Positive ho jata hai', 'Zero ho jata hai', 'Nahi badalta'], w: 'Solute molecules paani ke free molecules kam kar dete hain.' },
-  { q: 'Red blood cell ko pure water mein rakhein to:', o: ['Phool kar phat jata hai (haemolysis)', 'Sikurr jata hai (crenation)', 'Plasmolysis hoti hai', 'Koi farq nahi parta'], w: 'Animal cell mein cell wall nahi hoti jo phatne se roke.' },
-  { q: 'Red blood cell ko concentrated salt solution mein rakhein to:', o: ['Sikurr jata hai (crenation)', 'Phat jata hai', 'Turgid ho jata hai', 'Bara ho jata hai'], w: 'Paani cell se bahar nikal jata hai.' },
-  { q: 'Potato cores ko weigh karne se pehle tissue paper se kyun sukhate hain?', o: ['Sirf tissue ka mass napne ke liye, upar laga solution hata kar', 'Core jaldi sukhane ke liye', 'Sucrose andar bhejne ke liye', 'Mass barhane ke liye'], w: 'Surface par laga solution reading ko ghalat kar deta hai.' },
-  { q: 'Kya osmosis ke liye cell ki energy (ATP) chahiye?', o: ['Nahi, yeh passive process hai', 'Haan, hamesha', 'Sirf plant cells mein', 'Sirf raat ko'], w: 'Osmosis water potential gradient ke sath hoti hai, energy nahi lagti.' },
-  { q: 'Turgor pressure plant ke liye kyun zaroori hai?', o: ['Naram (non-woody) tanon aur pattiyon ko seedha aur mazboot rakhta hai', 'Photosynthesis ko rokta hai', 'Cell wall ko tor deta hai', 'Roots ko paani lene se rokta hai'], w: 'Turgid cells plant ko sahara deti hain; paani kam ho to plant murjha jata hai.' },
+  { q: 'Pure water (0 mol/dm³) mein potato core ka mass kyun barhta hai?', o: ['Paani ka water potential cells se zyada hai, is liye paani andar jata hai', 'Sucrose cells ke andar jati hai', 'Cells paani bana leti hain', 'Cell wall phat jati hai'], w: 'Paani high water potential se low water potential ki taraf jata hai.' , h: "Pure water mein water potential zyada hai ya cell mein?" },
+  { q: 'Isotonic point par kya sach hai?', o: ['Net water movement zero hai', 'Cells mein koi paani nahi', 'Sucrose ki concentration zero hai', 'Mass sab se zyada barhta hai'], w: 'Dono taraf water potential barabar, is liye mass change almost zero.' , h: "Net movement ka matlab: andar aur bahar barabar." },
+  { q: 'Hum % change kyun plot karte hain, sirf mass change kyun nahi?', o: ['Har core ka initial mass mukhtalif hota hai', 'Graph khoobsurat lagta hai', 'Mass negative nahi ho sakta', 'Balance % mein parhta hai'], w: 'Percentage se alag size ke cores ka fair comparison hota hai.' , h: "Har core ka shuru ka mass alag tha." },
+  { q: 'Concentrated sucrose mein cells ki halat kya hoti hai?', o: ['Plasmolysed: cytoplasm cell wall se alag ho jata hai', 'Turgid', 'Lysed (phat jati hain)', 'Koi farq nahi'], w: 'Plant cells ki cell wall phatne nahi deti; paani nikalne se plasmolysis hoti hai.' , h: "Plant cell ki cell wall phatne nahi deti." },
+  { q: 'Osmosis ki sahi definition?', o: ['Paani ke molecules ki partially permeable membrane ke paar high water potential se low water potential ki taraf net movement', 'Solute ki high se low concentration ki taraf movement', 'Energy (ATP) use kar ke paani ki movement', 'Kisi bhi membrane ke paar gases ki movement'], w: 'Osmosis sirf paani ki aur partially permeable membrane ke paar hoti hai.' , h: "Osmosis sirf paani ki movement hai, aur membrane partially permeable hoti hai." },
+  { q: 'Pure water ka water potential kitna hota hai?', o: ['0 (sab se zyada)', '−100 kPa', 'Sab se kam', 'Hamesha positive, 100 kPa'], w: 'Pure water ka water potential zero hai; solute daalne se yeh negative hota hai.' , h: "Jis mein koi solute na ho, us ka water potential sab se zyada hota hai." },
+  { q: 'Paani mein sugar ghol dene se water potential:', o: ['Zyada negative ho jata hai', 'Positive ho jata hai', 'Zero ho jata hai', 'Nahi badalta'], w: 'Solute molecules paani ke free molecules kam kar dete hain.' , h: "Solute zyada → free paani kam → water potential aur neeche." },
+  { q: 'Red blood cell ko pure water mein rakhein to:', o: ['Phool kar phat jata hai (haemolysis)', 'Sikurr jata hai (crenation)', 'Plasmolysis hoti hai', 'Koi farq nahi parta'], w: 'Animal cell mein cell wall nahi hoti jo phatne se roke.' , h: "Animal cell ke gird cell wall nahi hoti." },
+  { q: 'Red blood cell ko concentrated salt solution mein rakhein to:', o: ['Sikurr jata hai (crenation)', 'Phat jata hai', 'Turgid ho jata hai', 'Bara ho jata hai'], w: 'Paani cell se bahar nikal jata hai.' , h: "Paani high se low water potential ki taraf jata hai; yahan bahar zyada salt hai." },
+  { q: 'Potato cores ko weigh karne se pehle tissue paper se kyun sukhate hain?', o: ['Sirf tissue ka mass napne ke liye, upar laga solution hata kar', 'Core jaldi sukhane ke liye', 'Sucrose andar bhejne ke liye', 'Mass barhane ke liye'], w: 'Surface par laga solution reading ko ghalat kar deta hai.' , h: "Reading sirf tissue ki honi chahiye." },
+  { q: 'Kya osmosis ke liye cell ki energy (ATP) chahiye?', o: ['Nahi, yeh passive process hai', 'Haan, hamesha', 'Sirf plant cells mein', 'Sirf raat ko'], w: 'Osmosis water potential gradient ke sath hoti hai, energy nahi lagti.' , h: "Osmosis passive hai ya active?" },
+  { q: 'Turgor pressure plant ke liye kyun zaroori hai?', o: ['Naram (non-woody) tanon aur pattiyon ko seedha aur mazboot rakhta hai', 'Photosynthesis ko rokta hai', 'Cell wall ko tor deta hai', 'Roots ko paani lene se rokta hai'], w: 'Turgid cells plant ko sahara deti hain; paani kam ho to plant murjha jata hai.' , h: "Murjhaya hua plant paani milne par seedha kyun ho jata hai?" },
 ]);
 </script></body></html>

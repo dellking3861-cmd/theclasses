@@ -23,3 +23,6 @@ th,td{overflow-wrap:normal;border:1px solid #dbe2ec;padding:6px;text-align:cente
 .tablewrap{overflow-x:auto}
 .muted{color:#5b6b82;font-size:.9rem}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.step{margin:6px 0;padding:6px 10px;background:#f8fafc;border-left:3px solid #0f8b8d;border-radius:4px}
+.guide{background:#fffbeb;border-color:#f59e0b}.guide ol{margin:6px 0;padding-left:22px}
+.card>button+button{margin-left:6px}

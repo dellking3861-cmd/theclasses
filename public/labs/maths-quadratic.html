@@ -6,6 +6,7 @@
 <h1>Unit 8: Quadratic Equations, solved walkthrough</h1>
 <p><span class="tag">Class IX</span><span class="tag">Sindh Board</span></p>
 <p>Har sawal pehle khud copy par hal karein, phir <b>“Agla step dikhayein”</b> dabayein aur apna kaam step by step milayein.</p>
+<div class="card guide"><b>🧭 Yeh page kaise chalayein</b><ol><li><b>Part A:</b> har sawal copy par khud hal karein.</li><li>Phir <b>“Agla step dikhayein”</b> dabate jayein aur har step apne kaam se milayein. Jahan farq ho, wahin ghalti hai.</li><li><b>Part B:</b> book ke MCQs. Ghalat jawab par hint milega, sahi par wajah. Score upar dikhta rahega.</li></ol></div>
 <h2>Part A: Long questions, hal shuda (<span id="nc"></span>)</h2><div id="n"></div>
 <h2>Part B: Review Exercise 8 MCQs aur True/False (<span id="mc"></span>)</h2>
 <p class="muted">Sindh Textbook Board, Mathematics IX, Review Exercise 8, pages 179–180.</p>
@@ -31,7 +32,7 @@ $('nc').textContent=NU.length+' sawal'; $('mc').textContent=MC.length+' sawal';
 NU.forEach(q=>{const d=document.createElement('div');d.className='card';d.innerHTML='<b>Q'+q.n+'.</b> '+q.q;let k=0;
  const b=document.createElement('button');b.textContent='Agla step dikhayein';d.appendChild(b);
  b.onclick=()=>{const p=document.createElement('p');p.className='step';p.innerHTML=q.s[k++];d.insertBefore(p,b);if(k===q.s.length)b.remove();};$('n').appendChild(d);});
-Lab.mcq($('m'),MC.map(q=>({n:'Review Ex 8, '+q.n+'.',q:q.q,o:q.o,w:q.w})));
+Lab.mcq($('m'),MC.map(q=>({n:'Review Ex 8, '+q.n+'.',q:q.q,o:q.o,w:q.w,h:'Part A ke hal shuda sawalon mein yahi tareeqa dekhein, ya definition yaad karein.'})));
 // score: first answer per question counts
 let right=0,done=0;$('m').querySelectorAll('.mcq').forEach(c=>{let t=false;c.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(t)return;t=true;done++;if(b.className==='ok')right++;$('score').textContent='Score: '+right+' / '+done+' (kul '+MC.length+')';}));});
 </script></body></html>

@@ -26,10 +26,21 @@ const Lab = {
       const fb = document.createElement('p'); fb.setAttribute('aria-live', 'polite');
       it.o.map((_, k) => [Math.random(), k]).sort((a, b) => a[0] - b[0]).map(p => p[1]).forEach(k => {
         const b = document.createElement('button'); b.innerHTML = it.o[k];
-        b.onclick = () => { b.className = k ? 'no' : 'ok'; fb.innerHTML = k ? 'Dobara koshish karein.' : 'Sahi! ' + it.w; };
+        b.onclick = () => { b.className = k ? 'no' : 'ok'; fb.innerHTML = k ? '💡 Hint: ' + (it.h || 'upar Concept wala hissa dobara parhein.') : '✅ Sahi! ' + it.w; };
         d.appendChild(b);
       });
       d.appendChild(fb); box.appendChild(d);
+    });
+  },
+  // solved questions: hint first, then steps one by one. items: [{q, h, s:[...]}]
+  solved(box, items) {
+    items.forEach((it, i) => {
+      const d = document.createElement('div'); d.className = 'card'; d.innerHTML = `<b>Numerical ${i + 1}.</b> ${it.q}`;
+      const hb = document.createElement('button'); hb.textContent = '💡 Hint dekhein'; d.appendChild(hb);
+      const sb = document.createElement('button'); sb.textContent = 'Agla step dikhayein'; sb.className = 'primary'; d.appendChild(sb);
+      hb.onclick = () => { const p = document.createElement('p'); p.className = 'step'; p.innerHTML = '💡 ' + it.h; d.insertBefore(p, hb); hb.remove(); };
+      let k = 0; sb.onclick = () => { const p = document.createElement('p'); p.className = 'step'; p.innerHTML = it.s[k++]; d.insertBefore(p, sb); if (k === it.s.length) sb.remove(); };
+      box.appendChild(d);
     });
   },
   // normal-ish noise for readings

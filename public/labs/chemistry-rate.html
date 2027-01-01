@@ -4,6 +4,8 @@
 <p><a href="/learn">&larr; All lessons</a> · <a href="https://wa.me/923363861205?text=Rate%20of%20reaction%20lab%3A%20I%20have%20a%20question" target="_blank" rel="noopener">Ask on WhatsApp</a></p>
 <h1>Rate of Reaction: disappearing cross</h1>
 <p><span class="tag">Class X</span><span class="tag">XI (First Year)</span><span class="tag">O Level</span><span class="tag">A Level</span><span class="tag">MDCAT</span></p>
+<div class="card guide"><b>🧭 Yeh page kaise chalayein</b><ol><li>Pehle neeche <b>Concept</b> parhein (book ka topic: Rate of Reaction).</li><li><b>Hissa 1:</b> list se thiosulfate ki miqdar chunein aur <b>“HCl daalein”</b> dabayein. Flask dhundla hoga aur X gayab hote hi stopwatch khud ruk jayegi.</li><li><b>Hissa 2:</b> 4 alag miqdaron ke liye dohrayein. Table aur graph khud bharenge.</li><li><b>Hissa 3:</b> hal shuda numericals: pehle <b>Hint</b>, phir khud try, phir steps.</li><li><b>Hissa 4:</b> MCQs. Ghalat jawab par hint milega.</li></ol></div>
+<h2>Concept (book se)</h2><div class="card"><p><b>Rate of reaction:</b> unit time mein reactant ki concentration kam hone ya product ki barhne ki raftaar. Unit: mol dm⁻³ s⁻¹.</p><p><b>Collision theory:</b> particles tabhi react karte hain jab woh takraayein aur un ke paas kam se kam <b>activation energy</b> ho.</p><ul><li><b>Concentration</b> barhe → zyada collisions → rate zyada</li><li><b>Temperature</b> barhe → tez particles, zyada ke paas activation energy</li><li><b>Surface area</b> barhe (powder) → zyada collisions</li><li><b>Catalyst</b> → kam activation energy wala raasta</li></ul></div>
 
 <div class="card">
   <p><b>Reaction:</b> <span class="readout">Na₂S₂O₃(aq) + 2HCl(aq) → 2NaCl(aq) + S(s) + SO₂(g) + H₂O(l)</span></p>
@@ -15,7 +17,7 @@
   <div class="row">
     <div><label for="vol">Sodium thiosulfate (0.25 mol/dm³)</label><select id="vol"></select></div>
   </div>
-  <p class="muted">Har flask mein kul volume 50 cm³ rakha jata hai (baqi paani), aur 10 cm³ HCl daala jata hai. Temperature sab mein 25 °C.</p>
+  <p class="muted">Koi asal experiment nahi karna: sab kuch isi page par hai. Miqdar chunein aur button dabayein. 💡 Hint: 10 aur 50 cm³ dono zaroor try karein, farq saaf nazar aayega.</p>
   <div class="stage"><svg id="flask" viewBox="0 0 360 230" role="img" aria-label="Conical flask over a paper cross; the solution turns cloudy until the cross disappears"></svg></div>
   <div class="row"><button class="primary" id="go">HCl daalein aur stopwatch shuru</button></div>
   <p id="watch" class="readout" aria-live="polite">Stopwatch: 0.0 s</p>
@@ -28,7 +30,8 @@
   <p id="res" aria-live="polite"></p>
 </div>
 
-<h2>3. Conclusion: check karein</h2><div id="q"></div>
+<h2>3. Hal shuda numericals</h2><div id="sv"></div>
+<h2>4. MCQs: check karein</h2><div id="q"></div>
 
 <script src="lab.js"></script>
 <script>
@@ -69,18 +72,19 @@ function render() {
 }
 render();
 
+Lab.solved($('sv'), [{"q": "X 40 s mein gayab hua. Rate (1/time) kitna hai?", "h": "Is experiment mein rate = 1 ÷ time", "s": ["Rate = 1 ÷ 40", "<b>= 0.025 s⁻¹</b>"]}, {"q": "20 cm³ thiosulfate (0.25 mol/dm³) mein 30 cm³ paani milaya. Nayi concentration?", "h": "Moles wahi rehte hain, volume barh jata hai: C₁V₁ = C₂V₂", "s": ["0.25 × 20 = C₂ × 50", "C₂ = 5 ÷ 50", "<b>= 0.10 mol/dm³</b>"]}, {"q": "0.10 mol/dm³ par X 50 s mein gayab hua. Concentration 0.20 mol/dm³ kar dein to taqreeban kitna time lagega?", "h": "Graph ne dikhaya: rate ∝ concentration.", "s": ["Concentration double → rate double", "Rate double → time aadha", "Time = 50 ÷ 2 = <b>≈ 25 s</b>"]}, {"q": "HCl ki concentration 40 s mein 0.50 se 0.30 mol/dm³ ho gayi. Average rate?", "h": "Rate = concentration mein change ÷ time", "s": ["Change = 0.50 − 0.30 = 0.20 mol/dm³", "Rate = 0.20 ÷ 40", "<b>= 0.005 mol dm⁻³ s⁻¹</b>"]}]);
 Lab.mcq($('q'), [
-  { q: 'Concentration barhane se rate kyun barhta hai?', o: ['Ek volume mein zyada particles, is liye zyada collisions per second', 'Particles ki energy barh jati hai', 'Activation energy kam ho jati hai', 'Sulfur kam banta hai'], w: 'Collision frequency barhti hai; energy wahi rehti hai jab tak temperature same ho.' },
-  { q: 'Har flask mein kul volume 50 cm³ kyun rakhte hain?', o: ['Taake sirf concentration badle aur fair test ho', 'Flask bhar jaye', 'Temperature barhe', 'HCl kam lage'], w: 'Same depth of solution, same amount of acid: sirf ek variable badalta hai.' },
-  { q: 'Is experiment mein “rate” ka andaza kaise lagate hain?', o: ['1 ÷ (X gayab hone ka time)', 'Time × concentration', 'Sulfur ka mass', 'Gas ka colour'], w: 'Har flask mein X tab gayab hota hai jab sulfur ki same miqdar ban jaye, is liye rate ∝ 1/t.' },
-  { q: 'Temperature barhane se yahi time kaisa hoga?', o: ['Kam', 'Zyada', 'Same', 'Pehle zyada phir kam'], w: 'Zyada particles ke paas activation energy hoti hai, is liye reaction tez.' },
-  { q: 'Rate of reaction ki definition?', o: ['Unit time mein reactant ya product ki concentration mein tabdeeli', 'Reaction ka kul time', 'Product ka kul mass', 'Activation energy ki value'], w: 'Rate = concentration mein change ÷ time.' },
-  { q: 'Catalyst reaction ko kaise tez karta hai?', o: ['Kam activation energy wala alternative raasta de kar', 'Particles ki energy barha kar', 'Temperature barha kar', 'Zyada product bana kar'], w: 'Catalyst khud use nahi hota aur yield nahi badalta.' },
-  { q: 'Marble ke tukron ke bajaye powder HCl ke sath kyun tez react karta hai?', o: ['Surface area zyada hai, is liye zyada collisions', 'Powder ka mass zyada hai', 'Powder garam hota hai', 'Powder catalyst hai'], w: 'Zyada surface area par zyada particles acid se takraate hain.' },
-  { q: 'Reaction chalte chalte rate kaisa hota jata hai?', o: ['Kam, kyun ke reactants ki concentration ghat-ti hai', 'Zyada', 'Same', 'Pehle zero phir zyada'], w: 'Kam particles, kam collisions per second.' },
-  { q: 'Activation energy kya hai?', o: ['Successful collision ke liye kam se kam zaroori energy', 'Reaction se nikalne wali heat', 'Particles ki average speed', 'Catalyst ki energy'], w: 'Is se kam energy wali collision reaction nahi karti.' },
-  { q: 'Temperature 10 °C barhane se aksar reactions ka rate taqreeban:', o: ['Double ho jata hai', 'Aadha ho jata hai', 'Nahi badalta', 'Das guna ho jata hai'], w: 'Yeh ek mota andaza (rule of thumb) hai; zyada particles ke paas activation energy hoti hai.' },
-  { q: 'Yeh experiment hawadaar (ventilated) jagah mein kyun karte hain?', o: ['SO₂ gas banti hai jo zehreeli aur irritant hai', 'Sulfur ud jata hai', 'HCl jal jata hai', 'Flask garam hota hai'], w: 'SO₂ saans ki naali ko nuqsan pohanchati hai.' },
-  { q: 'Rate ki unit kya hai?', o: ['mol dm⁻³ s⁻¹', 'mol dm⁻³', 's', 'g'], w: 'Concentration (mol dm⁻³) ÷ time (s).' },
+  { q: 'Concentration barhane se rate kyun barhta hai?', o: ['Ek volume mein zyada particles, is liye zyada collisions per second', 'Particles ki energy barh jati hai', 'Activation energy kam ho jati hai', 'Sulfur kam banta hai'], w: 'Collision frequency barhti hai; energy wahi rehti hai jab tak temperature same ho.' , h: "Ek volume mein particles zyada hon to kya hota hai?" },
+  { q: 'Har flask mein kul volume 50 cm³ kyun rakhte hain?', o: ['Taake sirf concentration badle aur fair test ho', 'Flask bhar jaye', 'Temperature barhe', 'HCl kam lage'], w: 'Same depth of solution, same amount of acid: sirf ek variable badalta hai.' , h: "Fair test mein kitne variables badalte hain?" },
+  { q: 'Is experiment mein “rate” ka andaza kaise lagate hain?', o: ['1 ÷ (X gayab hone ka time)', 'Time × concentration', 'Sulfur ka mass', 'Gas ka colour'], w: 'Har flask mein X tab gayab hota hai jab sulfur ki same miqdar ban jaye, is liye rate ∝ 1/t.' , h: "Har flask mein X kab gayab hota hai?" },
+  { q: 'Temperature barhane se yahi time kaisa hoga?', o: ['Kam', 'Zyada', 'Same', 'Pehle zyada phir kam'], w: 'Zyada particles ke paas activation energy hoti hai, is liye reaction tez.' , h: "Garam particles tez chalte hain." },
+  { q: 'Rate of reaction ki definition?', o: ['Unit time mein reactant ya product ki concentration mein tabdeeli', 'Reaction ka kul time', 'Product ka kul mass', 'Activation energy ki value'], w: 'Rate = concentration mein change ÷ time.' , h: "Rate ka taluq time aur concentration dono se hai." },
+  { q: 'Catalyst reaction ko kaise tez karta hai?', o: ['Kam activation energy wala alternative raasta de kar', 'Particles ki energy barha kar', 'Temperature barha kar', 'Zyada product bana kar'], w: 'Catalyst khud use nahi hota aur yield nahi badalta.' , h: "Catalyst khud kharch nahi hota; woh raasta badalta hai." },
+  { q: 'Marble ke tukron ke bajaye powder HCl ke sath kyun tez react karta hai?', o: ['Surface area zyada hai, is liye zyada collisions', 'Powder ka mass zyada hai', 'Powder garam hota hai', 'Powder catalyst hai'], w: 'Zyada surface area par zyada particles acid se takraate hain.' , h: "Powder mein acid ko kitni jagah milti hai?" },
+  { q: 'Reaction chalte chalte rate kaisa hota jata hai?', o: ['Kam, kyun ke reactants ki concentration ghat-ti hai', 'Zyada', 'Same', 'Pehle zero phir zyada'], w: 'Kam particles, kam collisions per second.' , h: "Waqt ke sath reactant bachta kitna hai?" },
+  { q: 'Activation energy kya hai?', o: ['Successful collision ke liye kam se kam zaroori energy', 'Reaction se nikalne wali heat', 'Particles ki average speed', 'Catalyst ki energy'], w: 'Is se kam energy wali collision reaction nahi karti.' , h: "Har collision reaction kyun nahi karti?" },
+  { q: 'Temperature 10 °C barhane se aksar reactions ka rate taqreeban:', o: ['Double ho jata hai', 'Aadha ho jata hai', 'Nahi badalta', 'Das guna ho jata hai'], w: 'Yeh ek mota andaza (rule of thumb) hai; zyada particles ke paas activation energy hoti hai.' , h: "Garmi se particles tez hote hain; yeh ek mota andaza hai." },
+  { q: 'Yeh experiment hawadaar (ventilated) jagah mein kyun karte hain?', o: ['SO₂ gas banti hai jo zehreeli aur irritant hai', 'Sulfur ud jata hai', 'HCl jal jata hai', 'Flask garam hota hai'], w: 'SO₂ saans ki naali ko nuqsan pohanchati hai.' , h: "Reaction mein kaunsi gas nikalti hai?" },
+  { q: 'Rate ki unit kya hai?', o: ['mol dm⁻³ s⁻¹', 'mol dm⁻³', 's', 'g'], w: 'Concentration (mol dm⁻³) ÷ time (s).' , h: "Concentration ki unit ÷ time ki unit." },
 ]);
 </script></body></html>

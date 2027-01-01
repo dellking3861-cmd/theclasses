@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simple Pendulum Lab: find g | The Classes virtual lab</title><link rel="stylesheet" href="lab.css"></head><body>
+<p><b>The Classes</b> · Virtual Physics Lab</p>
+<p><a href="/learn">&larr; All lessons</a> · <a href="https://wa.me/923363861205?text=Pendulum%20lab%3A%20I%20have%20a%20question" target="_blank" rel="noopener">Ask on WhatsApp</a></p>
+<h1>Simple Pendulum Lab: g ki value nikalein</h1>
+<p><span class="tag">Class IX</span><span class="tag">XI (First Year)</span><span class="tag">O Level</span><span class="tag">A Level</span><span class="tag">MDCAT</span></p>
+<div class="card guide"><b>🧭 Yeh page kaise chalayein</b><ol><li>Pehle neeche <b>Concept</b> parhein (book ka topic: Simple Pendulum).</li><li><b>Hissa 1:</b> slider se length badlein aur dekhein swing tez hota hai ya dheema.</li><li><b>Hissa 2:</b> <b>“20 oscillations ka time lein”</b> dabayein. Stopwatch khud chalegi aur reading table mein aa jayegi. 4 alag lengths par dohrayein; g khud nikal aayegi.</li><li><b>Hissa 3:</b> hal shuda numericals: pehle <b>Hint</b>, phir khud try, phir steps.</li><li><b>Hissa 4:</b> MCQs. Ghalat jawab par hint milega.</li></ol></div>
+<h2>Concept (book se)</h2><div class="card"><p><b>Simple pendulum:</b> ek halka dhaga aur us se latka bob jo apni <b>mean position</b> ke aas paas oscillate karta hai.</p><ul><li><b>Time period (T):</b> ek mukammal oscillation ka time. <b>Frequency:</b> f = 1/T (Hz)</li><li><b>Amplitude:</b> mean position se zyada se zyada faasla</li><li>Chhote angle par: <b>T = 2π√(L/g)</b>. T sirf <b>length</b> aur <b>g</b> par depend karta hai; mass aur (chhote) amplitude par nahi.</li><li>Extreme position par speed zero; mean position par maximum.</li></ul></div>
+
+<div class="card">
+  <p><b>Theory:</b> chhote angle (10° se kam) par <span class="readout">T = 2π√(L/g)</span>. Dono taraf square karein: <span class="readout">T² = (4π²/g)·L</span>. Is liye T² vs L ka graph origin se guzarne wali straight line hai, aur <span class="readout">g = 4π² ÷ slope</span>.</p>
+</div>
+
+<h2>1. Pendulum chalayein</h2>
+<div class="card">
+  <div class="stage"><svg id="pend" viewBox="0 0 360 250" role="img" aria-label="A simple pendulum swinging; its length follows the slider"></svg></div>
+  <label for="len">Length L: <span class="readout" id="lenv"></span></label>
+  <input id="len" type="range" min="0.2" max="1.5" step="0.05" value="0.6" aria-label="Pendulum length in metres">
+  <div class="row" style="margin-top:8px"><button class="primary" id="go">20 oscillations ka time lein</button></div>
+  <p id="watch" class="readout" aria-live="polite">Stopwatch: 0.00 s</p>
+</div>
+
+<h2>2. Readings aur graph</h2>
+<div class="card">
+  <p class="muted">Koi asal experiment nahi karna: sab kuch isi page par hai. Slider se length chunein aur button dabayein. 💡 Hint: lengths ek doosre se door rakhein (jaise 0.4, 0.8, 1.2, 1.5 m), graph ki line zyada saaf banegi.</p>
+  <div class="tablewrap"><table><thead><tr><th>L (m)</th><th>t for 20 (s)</th><th>T (s)</th><th>T² (s²)</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <svg id="graph" role="img" aria-label="Graph of T squared against length with best-fit line"></svg>
+  <p id="res" aria-live="polite"></p>
+</div>
+
+<h2>3. Hal shuda numericals</h2><div id="sv"></div>
+<h2>4. MCQs: check karein</h2><div id="q"></div>
+
+<script src="lab.js"></script>
+<script>
+const G = 9.81, $ = id => document.getElementById(id), rows = [];
+const period = L => 2 * Math.PI * Math.sqrt(L / G);
+let t0 = performance.now();
+function draw(t) {
+  const L = +$('len').value, T = period(L), th = 10 * Math.PI / 180 * Math.cos(2 * Math.PI * ((t - t0) / 1000) / T);
+  const px = 180 + Math.sin(th) * L * 140, py = 20 + Math.cos(th) * L * 140;
+  $('pend').innerHTML = `<rect x='90' y='12' width='180' height='8' fill='#475569'/>
+   <path d='M180 20 L${180 + Math.sin(10 * Math.PI / 180) * L * 140} ${20 + Math.cos(10 * Math.PI / 180) * L * 140}' stroke='#cbd5e1' stroke-dasharray='4 4'/>
+   <path d='M180 20 L${px} ${py}' stroke='#14213d' stroke-width='2'/><circle cx='${px}' cy='${py}' r='12' fill='#0f8b8d'/>
+   <text x='12' y='240' font-size='12'>L = ${L.toFixed(2)} m · T = ${T.toFixed(2)} s · amplitude 10°</text>`;
+  requestAnimationFrame(draw);
+}
+$('len').oninput = () => { $('lenv').textContent = (+$('len').value).toFixed(2) + ' m'; t0 = performance.now(); };
+$('len').oninput(); requestAnimationFrame(draw);
+
+$('go').onclick = () => {
+  const L = +$('len').value, real = 20 * period(L), shown = +(real + Lab.noise(0.12)).toFixed(2);
+  $('go').disabled = true; $('len').disabled = true; const start = performance.now(), speed = 8; // stopwatch runs 8x so you don't wait
+  const run = () => {
+    const el = (performance.now() - start) / 1000 * speed;
+    if (el < shown) { $('watch').textContent = `Stopwatch: ${el.toFixed(2)} s (8× fast)`; requestAnimationFrame(run); return; }
+    $('watch').textContent = `Stopwatch: ${shown.toFixed(2)} s for 20 oscillations`;
+    rows.push([L, shown]); $('go').disabled = false; $('len').disabled = false; render();
+  };
+  run();
+};
+function render() {
+  const data = rows.map(([L, t]) => [L, (t / 20) ** 2]);
+  $('tb').innerHTML = rows.map(([L, t]) => `<tr><td>${L.toFixed(2)}</td><td>${t.toFixed(2)}</td><td>${(t / 20).toFixed(3)}</td><td>${((t / 20) ** 2).toFixed(3)}</td></tr>`).join('');
+  const distinct = new Set(rows.map(r => r[0])).size;
+  // best-fit line through the origin: slope = Σ(L·T²) / Σ(L²)
+  const slope = data.reduce((s, [x, y]) => s + x * y, 0) / data.reduce((s, [x]) => s + x * x, 0);
+  Lab.plot($('graph'), data, { xmin: 0, xmax: 1.6, ymin: 0, ymax: 6.5, xl: 'Length L (m)', yl: 'T² (s²)', line: distinct >= 2 ? [[0, 0], [1.6, slope * 1.6]] : null });
+  $('res').innerHTML = distinct < 4 ? `${distinct} length(s) measured. Kam az kam 4 chahiye.`
+    : `<span class='result'>Slope = ${slope.toFixed(3)} s²/m, to g = 4π² ÷ ${slope.toFixed(3)} = <b>${(4 * Math.PI ** 2 / slope).toFixed(2)} m/s²</b> (asal value 9.81 m/s²).</span>`;
+}
+render();
+
+Lab.solved($('sv'), [{"q": "1.0 m lambe pendulum ka time period nikalein (g = 9.8 m/s²).", "h": "T = 2π√(L/g) mein values rakhein.", "s": ["T = 2π√(1.0 ÷ 9.8)", "√(0.102) = 0.319", "T = 2 × 3.14 × 0.319 = <b>2.0 s</b>"]}, {"q": "T = 1.5 s chahiye. Pendulum ki length kitni honi chahiye? (g = 9.8 m/s²)", "h": "Formula ko L ke liye ulta karein: L = gT² ÷ 4π²", "s": ["Dono taraf square: T² = 4π²L ÷ g", "L = gT² ÷ 4π² = 9.8 × 2.25 ÷ 39.5", "<b>L ≈ 0.56 m</b>"]}, {"q": "0.80 m ka pendulum 20 oscillations 36 s mein karta hai. g nikalein.", "h": "Pehle ek oscillation ka time nikalein, phir g = 4π²L ÷ T².", "s": ["T = 36 ÷ 20 = 1.8 s", "g = 4π²L ÷ T² = 39.5 × 0.80 ÷ 3.24", "<b>g ≈ 9.75 m/s²</b>"]}, {"q": "Pendulum ka period 2 s hai. Frequency kitni hai?", "h": "f = 1/T", "s": ["f = 1 ÷ 2", "<b>f = 0.5 Hz</b> (har second mein aadhi oscillation)"]}]);
+Lab.mcq($('q'), [
+  { q: 'Ek oscillation ke bajaye 20 oscillations ka time kyun lete hain?', o: ['Reaction-time error ka asar 20 guna kam ho jata hai', 'Pendulum tez chalta hai', 'g ki value barh jati hai', 'Stopwatch 20 tak hi ginti hai'], w: 'Error wohi ±0.1 s rehti hai lekin time 20 guna bara hota hai, to percentage error kam.' , h: "Stopwatch ki ghalti har reading mein taqreeban barabar hoti hai." },
+  { q: 'Length 4 guna karein to period kitna hoga?', o: ['2 guna', '4 guna', '16 guna', 'Same'], w: 'T ∝ √L, aur √4 = 2.' , h: "T ∝ √L" },
+  { q: 'Bob ka mass double karne se T par kya asar?', o: ['Koi asar nahi', 'T double', 'T aadha', 'T √2 guna'], w: 'T = 2π√(L/g) mein mass hai hi nahi.' , h: "Formula mein mass hai?" },
+  { q: 'Angle 10° se kam kyun rakhte hain?', o: ['Formula sirf chhote angle par sahi hai (simple harmonic motion)', 'Dhaga toot jata hai', 'g badal jati hai', 'Time kam lagta hai'], w: 'sin θ ≈ θ sirf chhote angles par sahi hota hai.' , h: "sin θ ≈ θ kab sahi hota hai?" },
+  { q: 'Time period ki definition?', o: ['Ek mukammal oscillation ka time', 'Aadhi oscillation ka time', 'Ek second mein oscillations', 'Bob ki speed'], w: 'Ek taraf se doosri taraf ja kar wapas aane ka time.' , h: "Ek taraf ja kar wapas usi jagah aane tak." },
+  { q: 'Agar T = 0.5 s ho to frequency kitni hogi?', o: ['2 Hz', '0.5 Hz', '5 Hz', '20 Hz'], w: 'f = 1/T = 1/0.5 = 2 Hz.' , h: "f = 1 ÷ T" },
+  { q: 'Extreme position par bob ki speed kitni hoti hai?', o: ['Zero', 'Maximum', 'Aadhi', 'Barabar g'], w: 'Wahan bob ek lamhe ko ruk kar wapas mudta hai; KE zero, PE maximum.' , h: "Bob mudne se pehle ek lamhe ko rukta hai." },
+  { q: 'Mean (beech wali) position par bob ki speed:', o: ['Maximum', 'Zero', 'Kam se kam', 'Constant g'], w: 'Wahan saari energy kinetic hoti hai.' , h: "Saari potential energy kahan kinetic ban jati hai?" },
+  { q: 'Isi pendulum ko Moon par le jayein (g kam) to period:', o: ['Barh jayega', 'Kam ho jayega', 'Same rahega', 'Zero ho jayega'], w: 'T = 2π√(L/g); g kam to T zyada.' , h: "Formula mein g neeche hai." },
+  { q: 'T = 2 s wale (seconds) pendulum ki length taqreeban:', o: ['0.99 m', '2 m', '0.25 m', '9.8 m'], w: 'L = gT²/4π² = 9.81 × 4 / 39.5 ≈ 0.99 m.' , h: "L = gT² ÷ 4π² mein T = 2 rakhein." },
+  { q: 'Timing ke liye mean position par fiducial mark kyun lagate hain?', o: ['Wahan bob sab se tez hota hai, is liye guzarna saaf nazar aata hai aur timing error kam hoti hai', 'Wahan bob rukta hai', 'Dhaga wahan se toot sakta hai', 'Angle napne ke liye'], w: 'Extreme par bob dheema hota hai aur rukne ka lamha pehchanna mushkil hai.' , h: "Bob kahan sab se tez hota hai?" },
+  { q: 'Length L kahan se kahan tak naapi jati hai?', o: ['Point of suspension se bob ke centre tak', 'Dhage ki poori length, bob ke bagair', 'Stand ke neeche se bob tak', 'Bob ke neeche tak'], w: 'Effective length bob ke centre of mass tak hoti hai.' , h: "Length bob ke kis hisse tak hoti hai?" },
+]);
+</script></body></html>

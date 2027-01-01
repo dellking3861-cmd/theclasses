@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quadratic Explorer: y = ax² + bx + c | The Classes maths lab</title><link rel="stylesheet" href="lab.css"></head><body>
+<p><b>The Classes</b> · Maths Lab</p>
+<p><a href="/learn">&larr; All lessons</a> · <a href="https://wa.me/923363861205?text=Quadratic%20explorer%3A%20I%20have%20a%20question" target="_blank" rel="noopener">Ask on WhatsApp</a></p>
+<h1>Quadratic Explorer: y = ax² + bx + c</h1>
+<p><span class="tag">Class X (Unit 20)</span><span class="tag">XI (First Year)</span><span class="tag">O Level</span><span class="tag">A Level</span></p>
+
+<h2>1. Sliders hilayein, graph dekhein</h2>
+<div class="card">
+  <svg id="graph" role="img" aria-label="Graph of the quadratic with its vertex and real roots marked"></svg>
+  <p class="readout" id="eq" style="text-align:center;font-size:1.1rem"></p>
+  <label for="a">a = <span class="readout" id="av"></span></label><input id="a" type="range" min="-3" max="3" step="0.5" value="1" aria-label="Coefficient a">
+  <label for="b">b = <span class="readout" id="bv"></span></label><input id="b" type="range" min="-6" max="6" step="1" value="0" aria-label="Coefficient b">
+  <label for="c">c = <span class="readout" id="cv"></span></label><input id="c" type="range" min="-6" max="6" step="1" value="-4" aria-label="Coefficient c">
+  <div id="facts" class="card" aria-live="polite"></div>
+</div>
+
+<h2>2. Challenges</h2>
+<div class="card"><p class="muted">Sliders se graph banayein. Sahi hone par challenge green ho jayega.</p><div id="ch"></div></div>
+
+<h2>3. Check karein</h2><div id="q"></div>
+
+<script src="lab.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = v => (Math.abs(v - Math.round(v)) < 1e-9 ? Math.round(v) : +v.toFixed(2)).toString();
+const term = (k, s, first) => k === 0 ? '' : (k < 0 ? ' − ' : first ? '' : ' + ') + (Math.abs(k) === 1 && s ? '' : fmt(Math.abs(k))) + s;
+const CH = [
+  { t: 'Roots barabar (equal) banayein', ok: (a, b, c) => a !== 0 && b * b - 4 * a * c === 0 },
+  { t: 'Vertex (1, −4) par le aayein', ok: (a, b, c) => a !== 0 && -b / (2 * a) === 1 && c - b * b / (4 * a) === -4 },
+  { t: 'Graph neeche ki taraf khule aur x-axis ko na chhuye', ok: (a, b, c) => a < 0 && b * b - 4 * a * c < 0 },
+  { t: 'Roots 2 aur −3 banayein', ok: (a, b, c) => a !== 0 && [2, -3].every(r => Math.abs(a * r * r + b * r + c) < 1e-9) },
+];
+$('ch').innerHTML = CH.map((c, i) => `<p id='ch${i}'>☐ ${c.t}</p>`).join('');
+function update() {
+  let a = +$('a').value; const b = +$('b').value, c = +$('c').value;
+  $('av').textContent = fmt(a); $('bv').textContent = fmt(b); $('cv').textContent = fmt(c);
+  $('eq').textContent = 'y = ' + ((term(a, 'x²', true) + term(b, 'x', !a) + term(c, '', !a && !b)).trim() || '0');
+  const D = b * b - 4 * a * c, marks = [];
+  let html;
+  if (a === 0) html = '<b>a = 0</b>: yeh quadratic nahi, straight line hai. a ko 0 ke ilawa rakhein.';
+  else {
+    const h = -b / (2 * a), k = c - b * b / (4 * a); marks.push([h, k, '#f59e0b']);
+    const nature = D > 0 ? 'do <b>real aur mukhtalif</b> roots' : D === 0 ? 'do <b>real aur barabar</b> roots' : '<b>koi real root nahi</b> (complex roots)';
+    let roots = '';
+    if (D >= 0) { const r1 = (-b + Math.sqrt(D)) / (2 * a), r2 = (-b - Math.sqrt(D)) / (2 * a); roots = D === 0 ? `x = ${fmt(r1)}` : `x = ${fmt(Math.min(r1, r2))} ya x = ${fmt(Math.max(r1, r2))}`; marks.push([r1, 0], [r2, 0]); }
+    html = `Discriminant <span class='readout'>D = b² − 4ac = ${fmt(b * b)} − ${fmt(4 * a * c)} = ${fmt(D)}</span> → ${nature}. ${roots ? 'Roots: <span class=readout>' + roots + '</span>.' : ''}<br>
+      Vertex <span class='readout'>(${fmt(h)}, ${fmt(k)})</span>, axis of symmetry <span class='readout'>x = ${fmt(h)}</span>. Graph ${a > 0 ? '<b>upar</b> khulta hai (minimum point)' : '<b>neeche</b> khulta hai (maximum point)'}. y-intercept <span class='readout'>(0, ${fmt(c)})</span>.`;
+  }
+  $('facts').innerHTML = html;
+  Lab.plot($('graph'), [], { xmin: -6, xmax: 6, ymin: -10, ymax: 10, xl: 'x', yl: 'y', fn: x => a * x * x + b * x + c, marks: marks.filter(([x, y]) => Math.abs(x) <= 6 && Math.abs(y) <= 10) });
+  CH.forEach((ch, i) => { const done = ch.ok(a, b, c), p = $('ch' + i); p.textContent = (done ? '✅ ' : '☐ ') + ch.t; p.style.color = done ? '#047857' : ''; });
+}
+['a', 'b', 'c'].forEach(id => $(id).oninput = update); update();
+
+Lab.mcq($('q'), [
+  { q: 'Agar D < 0 ho to graph x-axis ko kitni jagah kaat-ta hai?', o: ['Kahin nahi', 'Ek jagah', 'Do jagah', 'Teen jagah'], w: 'Real roots nahi, is liye graph x-axis ko nahi chhoota.' },
+  { q: 'y = 2x² − 8x + 5 ka axis of symmetry?', o: ['x = 2', 'x = −2', 'x = 4', 'x = 8'], w: 'x = −b/2a = 8/4 = 2.' },
+  { q: 'a ka sign kya batata hai?', o: ['Graph upar khulega ya neeche', 'Roots ki tadaad', 'y-intercept', 'Vertex ka x'], w: 'a > 0 upar (minimum), a < 0 neeche (maximum).' },
+  { q: 'x² − 6x + 9 = 0 ke roots?', o: ['Real aur barabar (x = 3)', 'Real aur mukhtalif', 'Complex', 'x = ±3'], w: 'D = 36 − 36 = 0, aur x = 6/2 = 3.' },
+]);
+</script></body></html>

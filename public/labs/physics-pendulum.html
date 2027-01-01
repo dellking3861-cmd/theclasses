@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simple Pendulum Lab: find g | The Classes virtual lab</title><link rel="stylesheet" href="lab.css"></head><body>
+<p><b>The Classes</b> · Virtual Physics Lab</p>
+<p><a href="/learn">&larr; All lessons</a> · <a href="https://wa.me/923363861205?text=Pendulum%20lab%3A%20I%20have%20a%20question" target="_blank" rel="noopener">Ask on WhatsApp</a></p>
+<h1>Simple Pendulum Lab: g ki value nikalein</h1>
+<p><span class="tag">Class IX</span><span class="tag">XI (First Year)</span><span class="tag">O Level</span><span class="tag">A Level</span><span class="tag">MDCAT</span></p>
+
+<div class="card">
+  <p><b>Theory:</b> chhote angle (10° se kam) par <span class="readout">T = 2π√(L/g)</span>. Dono taraf square karein: <span class="readout">T² = (4π²/g)·L</span>. Is liye T² vs L ka graph origin se guzarne wali straight line hai, aur <span class="readout">g = 4π² ÷ slope</span>.</p>
+</div>
+
+<h2>1. Pendulum chalayein</h2>
+<div class="card">
+  <div class="stage"><svg id="pend" viewBox="0 0 360 250" role="img" aria-label="A simple pendulum swinging; its length follows the slider"></svg></div>
+  <label for="len">Length L: <span class="readout" id="lenv"></span></label>
+  <input id="len" type="range" min="0.2" max="1.5" step="0.05" value="0.6" aria-label="Pendulum length in metres">
+  <div class="row" style="margin-top:8px"><button class="primary" id="go">20 oscillations ka time lein</button></div>
+  <p id="watch" class="readout" aria-live="polite">Stopwatch: 0.00 s</p>
+</div>
+
+<h2>2. Readings aur graph</h2>
+<div class="card">
+  <p class="muted">Kam az kam 4 mukhtalif lengths par readings lein. Har baar stopwatch mein thori si reaction-time error hoti hai, bilkul asal lab ki tarah.</p>
+  <div class="tablewrap"><table><thead><tr><th>L (m)</th><th>t for 20 (s)</th><th>T (s)</th><th>T² (s²)</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <svg id="graph" role="img" aria-label="Graph of T squared against length with best-fit line"></svg>
+  <p id="res" aria-live="polite"></p>
+</div>
+
+<h2>3. Conclusion: check karein</h2><div id="q"></div>
+
+<script src="lab.js"></script>
+<script>
+const G = 9.81, $ = id => document.getElementById(id), rows = [];
+const period = L => 2 * Math.PI * Math.sqrt(L / G);
+let t0 = performance.now();
+function draw(t) {
+  const L = +$('len').value, T = period(L), th = 10 * Math.PI / 180 * Math.cos(2 * Math.PI * ((t - t0) / 1000) / T);
+  const px = 180 + Math.sin(th) * L * 140, py = 20 + Math.cos(th) * L * 140;
+  $('pend').innerHTML = `<rect x='90' y='12' width='180' height='8' fill='#475569'/>
+   <path d='M180 20 L${180 + Math.sin(10 * Math.PI / 180) * L * 140} ${20 + Math.cos(10 * Math.PI / 180) * L * 140}' stroke='#cbd5e1' stroke-dasharray='4 4'/>
+   <path d='M180 20 L${px} ${py}' stroke='#14213d' stroke-width='2'/><circle cx='${px}' cy='${py}' r='12' fill='#0f8b8d'/>
+   <text x='12' y='240' font-size='12'>L = ${L.toFixed(2)} m · T = ${T.toFixed(2)} s · amplitude 10°</text>`;
+  requestAnimationFrame(draw);
+}
+$('len').oninput = () => { $('lenv').textContent = (+$('len').value).toFixed(2) + ' m'; t0 = performance.now(); };
+$('len').oninput(); requestAnimationFrame(draw);
+
+$('go').onclick = () => {
+  const L = +$('len').value, real = 20 * period(L), shown = +(real + Lab.noise(0.12)).toFixed(2);
+  $('go').disabled = true; $('len').disabled = true; const start = performance.now(), speed = 8; // stopwatch runs 8x so you don't wait
+  const run = () => {
+    const el = (performance.now() - start) / 1000 * speed;
+    if (el < shown) { $('watch').textContent = `Stopwatch: ${el.toFixed(2)} s (8× fast)`; requestAnimationFrame(run); return; }
+    $('watch').textContent = `Stopwatch: ${shown.toFixed(2)} s for 20 oscillations`;
+    rows.push([L, shown]); $('go').disabled = false; $('len').disabled = false; render();
+  };
+  run();
+};
+function render() {
+  const data = rows.map(([L, t]) => [L, (t / 20) ** 2]);
+  $('tb').innerHTML = rows.map(([L, t]) => `<tr><td>${L.toFixed(2)}</td><td>${t.toFixed(2)}</td><td>${(t / 20).toFixed(3)}</td><td>${((t / 20) ** 2).toFixed(3)}</td></tr>`).join('');
+  const distinct = new Set(rows.map(r => r[0])).size;
+  // best-fit line through the origin: slope = Σ(L·T²) / Σ(L²)
+  const slope = data.reduce((s, [x, y]) => s + x * y, 0) / data.reduce((s, [x]) => s + x * x, 0);
+  Lab.plot($('graph'), data, { xmin: 0, xmax: 1.6, ymin: 0, ymax: 6.5, xl: 'Length L (m)', yl: 'T² (s²)', line: distinct >= 2 ? [[0, 0], [1.6, slope * 1.6]] : null });
+  $('res').innerHTML = distinct < 4 ? `${distinct} length(s) measured. Kam az kam 4 chahiye.`
+    : `<span class='result'>Slope = ${slope.toFixed(3)} s²/m, to g = 4π² ÷ ${slope.toFixed(3)} = <b>${(4 * Math.PI ** 2 / slope).toFixed(2)} m/s²</b> (asal value 9.81 m/s²).</span>`;
+}
+render();
+
+Lab.mcq($('q'), [
+  { q: 'Ek oscillation ke bajaye 20 oscillations ka time kyun lete hain?', o: ['Reaction-time error ka asar 20 guna kam ho jata hai', 'Pendulum tez chalta hai', 'g ki value barh jati hai', 'Stopwatch 20 tak hi ginti hai'], w: 'Error wohi ±0.1 s rehti hai lekin time 20 guna bara hota hai, to percentage error kam.' },
+  { q: 'Length 4 guna karein to period kitna hoga?', o: ['2 guna', '4 guna', '16 guna', 'Same'], w: 'T ∝ √L, aur √4 = 2.' },
+  { q: 'Bob ka mass double karne se T par kya asar?', o: ['Koi asar nahi', 'T double', 'T aadha', 'T √2 guna'], w: 'T = 2π√(L/g) mein mass hai hi nahi.' },
+  { q: 'Angle 10° se kam kyun rakhte hain?', o: ['Formula sirf chhote angle par sahi hai (simple harmonic motion)', 'Dhaga toot jata hai', 'g badal jati hai', 'Time kam lagta hai'], w: 'sin θ ≈ θ sirf chhote angles par sahi hota hai.' },
+]);
+</script></body></html>

@@ -479,27 +479,6 @@
   "title": "Interactive walkthroughs",
   "groups": [
    {
-    "title": "Class XII Maths (Karachi Board)",
-    "links": [
-     [
-      "Unit 3: Differentiation, past-paper questions",
-      "/walkthroughs/XII_MATH_U3_PastPapers.html"
-     ],
-     [
-      "Unit 3: Differentiation, Review Exercise 3 (textbook)",
-      "/walkthroughs/XII_MATH_U3_ReviewExercise.html"
-     ],
-     [
-      "Unit 4: Review Exercise 4 (textbook)",
-      "/walkthroughs/XII_MATH_U4_ReviewExercise.html"
-     ],
-     [
-      "Unit 7: Review Exercise 7 (textbook)",
-      "/walkthroughs/XII_MATH_U7_ReviewExercise.html"
-     ]
-    ]
-   },
-   {
     "title": "Class IX Physics (Sindh Board)",
     "links": [
      [
@@ -562,6 +541,109 @@
      [
       "Chapter 6: Solutions",
       "/walkthroughs/IX_CHE_U6_Walkthrough.html"
+     ]
+    ]
+   },
+   {
+    "title": "Class X Pakistan Studies (Sindh Board)",
+    "links": [
+     [
+      "Chapter 1: Ideology of Pakistan",
+      "/walkthroughs/X_PST_U1_Walkthrough.html"
+     ],
+     [
+      "Chapter 2: Making of Pakistan",
+      "/walkthroughs/X_PST_U2_Walkthrough.html"
+     ],
+     [
+      "Chapter 3: Constitutional Development",
+      "/walkthroughs/X_PST_U3_Walkthrough.html"
+     ]
+    ]
+   },
+   {
+    "title": "Class X Physics (Sindh Board)",
+    "links": [
+     [
+      "Unit 10: General Wave Properties",
+      "/walkthroughs/X_PHY_U10_Walkthrough.html"
+     ],
+     [
+      "Unit 11: Sound",
+      "/walkthroughs/X_PHY_U11_Walkthrough.html"
+     ],
+     [
+      "Unit 12: Electromagnetic Spectrum",
+      "/walkthroughs/X_PHY_U12_Walkthrough.html"
+     ],
+     [
+      "Unit 13: Geometrical Optics",
+      "/walkthroughs/X_PHY_U13_Walkthrough.html"
+     ],
+     [
+      "Unit 14: Electrostatics",
+      "/walkthroughs/X_PHY_U14_Walkthrough.html"
+     ],
+     [
+      "Unit 15: Current Electricity",
+      "/walkthroughs/X_PHY_U15_Walkthrough.html"
+     ],
+     [
+      "Unit 16: Electromagnetism",
+      "/walkthroughs/X_PHY_U16_Walkthrough.html"
+     ],
+     [
+      "Unit 17: Introductory Electronics",
+      "/walkthroughs/X_PHY_U17_Walkthrough.html"
+     ],
+     [
+      "Unit 18: Information and Communication Technology",
+      "/walkthroughs/X_PHY_U18_Walkthrough.html"
+     ],
+     [
+      "Unit 19: Atomic Structure",
+      "/walkthroughs/X_PHY_U19_Walkthrough.html"
+     ],
+     [
+      "Unit 20: Nuclear Structure",
+      "/walkthroughs/X_PHY_U20_Walkthrough.html"
+     ]
+    ]
+   },
+   {
+    "title": "Class X Chemistry (Sindh Board)",
+    "links": [
+     [
+      "Chapter 1: Chemical Equilibrium",
+      "/walkthroughs/X_CHE_U1_Walkthrough.html"
+     ],
+     [
+      "Chapter 2: Acid, Base and Salt",
+      "/walkthroughs/X_CHE_U2_Walkthrough.html"
+     ],
+     [
+      "Chapter 3: Organic Chemistry",
+      "/walkthroughs/X_CHE_U3_Walkthrough.html"
+     ],
+     [
+      "Chapter 4: Biochemistry",
+      "/walkthroughs/X_CHE_U4_Walkthrough.html"
+     ],
+     [
+      "Chapter 5: Environmental Chemistry I: Atmosphere",
+      "/walkthroughs/X_CHE_U5_Walkthrough.html"
+     ],
+     [
+      "Chapter 6: Environmental Chemistry II: Water",
+      "/walkthroughs/X_CHE_U6_Walkthrough.html"
+     ],
+     [
+      "Chapter 7: Analytical Chemistry",
+      "/walkthroughs/X_CHE_U7_Walkthrough.html"
+     ],
+     [
+      "Chapter 8: Industrial Chemistry",
+      "/walkthroughs/X_CHE_U8_Walkthrough.html"
      ]
     ]
    },
@@ -685,6 +767,27 @@
      [
       "T4",
       "/walkthroughs/WPH11_T4_Walkthrough.html"
+     ]
+    ]
+   },
+   {
+    "title": "Class XII Maths (Karachi Board)",
+    "links": [
+     [
+      "Unit 3: Differentiation, past-paper questions",
+      "/walkthroughs/XII_MATH_U3_PastPapers.html"
+     ],
+     [
+      "Unit 3: Differentiation, Review Exercise 3 (textbook)",
+      "/walkthroughs/XII_MATH_U3_ReviewExercise.html"
+     ],
+     [
+      "Unit 4: Review Exercise 4 (textbook)",
+      "/walkthroughs/XII_MATH_U4_ReviewExercise.html"
+     ],
+     [
+      "Unit 7: Review Exercise 7 (textbook)",
+      "/walkthroughs/XII_MATH_U7_ReviewExercise.html"
      ]
     ]
    },

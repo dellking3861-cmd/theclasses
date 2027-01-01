@@ -1,62 +1,37 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quadratic Explorer: y = ax² + bx + c | The Classes maths lab</title><link rel="stylesheet" href="lab.css"></head><body>
-<p><b>The Classes</b> · Maths Lab</p>
-<p><a href="/learn">&larr; All lessons</a> · <a href="https://wa.me/923363861205?text=Quadratic%20explorer%3A%20I%20have%20a%20question" target="_blank" rel="noopener">Ask on WhatsApp</a></p>
-<h1>Quadratic Explorer: y = ax² + bx + c</h1>
-<p><span class="tag">Class X (Unit 20)</span><span class="tag">XI (First Year)</span><span class="tag">O Level</span><span class="tag">A Level</span></p>
-
-<h2>1. Sliders hilayein, graph dekhein</h2>
-<div class="card">
-  <svg id="graph" role="img" aria-label="Graph of the quadratic with its vertex and real roots marked"></svg>
-  <p class="readout" id="eq" style="text-align:center;font-size:1.1rem"></p>
-  <label for="a">a = <span class="readout" id="av"></span></label><input id="a" type="range" min="-3" max="3" step="0.5" value="1" aria-label="Coefficient a">
-  <label for="b">b = <span class="readout" id="bv"></span></label><input id="b" type="range" min="-6" max="6" step="1" value="0" aria-label="Coefficient b">
-  <label for="c">c = <span class="readout" id="cv"></span></label><input id="c" type="range" min="-6" max="6" step="1" value="-4" aria-label="Coefficient c">
-  <div id="facts" class="card" aria-live="polite"></div>
-</div>
-
-<h2>2. Challenges</h2>
-<div class="card"><p class="muted">Sliders se graph banayein. Sahi hone par challenge green ho jayega.</p><div id="ch"></div></div>
-
-<h2>3. Check karein</h2><div id="q"></div>
-
+<title>Class IX Maths Unit 8: Quadratic Equations, solved walkthrough | The Classes</title><link rel="stylesheet" href="lab.css">
+<style>.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em}.frac>span:first-child{border-bottom:1px solid currentColor}.step{margin:6px 0;padding:6px 10px;background:#f8fafc;border-left:3px solid #0f8b8d;border-radius:4px;animation:f .3s}@keyframes f{from{opacity:0}}.count{font-weight:600}</style></head><body>
+<p><b>The Classes</b> · Class IX Maths (Sindh Board)</p>
+<p><a href="/learn">&larr; All lessons</a> · <a href="https://wa.me/923363861205?text=IX%20Maths%20Unit%208%3A%20I%20have%20a%20question" target="_blank" rel="noopener">Ask on WhatsApp</a></p>
+<h1>Unit 8: Quadratic Equations, solved walkthrough</h1>
+<p><span class="tag">Class IX</span><span class="tag">Sindh Board</span></p>
+<p>Har sawal pehle khud copy par hal karein, phir <b>“Agla step dikhayein”</b> dabayein aur apna kaam step by step milayein.</p>
+<h2>Part A: Long questions, hal shuda (<span id="nc"></span>)</h2><div id="n"></div>
+<h2>Part B: Review Exercise 8 MCQs aur True/False (<span id="mc"></span>)</h2>
+<p class="muted">Sindh Textbook Board, Mathematics IX, Review Exercise 8, pages 179–180.</p>
+<p class="count" id="score" aria-live="polite"></p><div id="m"></div>
 <script src="lab.js"></script>
 <script>
-const $ = id => document.getElementById(id);
-const fmt = v => (Math.abs(v - Math.round(v)) < 1e-9 ? Math.round(v) : +v.toFixed(2)).toString();
-const term = (k, s, first) => k === 0 ? '' : (k < 0 ? ' − ' : first ? '' : ' + ') + (Math.abs(k) === 1 && s ? '' : fmt(Math.abs(k))) + s;
-const CH = [
-  { t: 'Roots barabar (equal) banayein', ok: (a, b, c) => a !== 0 && b * b - 4 * a * c === 0 },
-  { t: 'Vertex (1, −4) par le aayein', ok: (a, b, c) => a !== 0 && -b / (2 * a) === 1 && c - b * b / (4 * a) === -4 },
-  { t: 'Graph neeche ki taraf khule aur x-axis ko na chhuye', ok: (a, b, c) => a < 0 && b * b - 4 * a * c < 0 },
-  { t: 'Roots 2 aur −3 banayein', ok: (a, b, c) => a !== 0 && [2, -3].every(r => Math.abs(a * r * r + b * r + c) < 1e-9) },
+const MC=[{"n": "Q1 (i)", "q": "Jis polynomial equation mein variable ki degree ____ ho woh quadratic hai.", "o": ["2", "1", "3", "4"], "w": "Definition."}, {"n": "Q1 (ii)", "q": "Quadratic equation ki standard form ____ hai.", "o": ["ax² + bx + c = 0, a ≠ 0", "ax + b = 0, a ≠ 0", "ax³ + bx + c = 0", "ax² + bx + c = 0, a = 0"], "w": "a zero nahi ho sakta."}, {"n": "Q1 (iii)", "q": "3ˣ + 3²ˣ = 1 ____ equation kehlati hai.", "o": ["exponential", "radical", "reciprocal", "linear"], "w": "Variable power mein hai."}, {"n": "Q1 (iv)", "q": "3ˣ = 9 ka solution ____ hai.", "o": ["x = 2", "x = 3", "x = 6", "x = 9"], "w": "9 = 3²."}, {"n": "Q1 (v)", "q": "ax² + bx + c = 0 ka solution ____ hai.", "o": ["x = <span class='frac'><span>−b ± √(b²−4ac)</span><span>2a</span></span>", "x = <span class='frac'><span>b ± √(b²−4ac)</span><span>2a</span></span>", "x = <span class='frac'><span>−b ± √(b²+4ac)</span><span>2a</span></span>", "x = <span class='frac'><span>−b − √(b²−4ac)</span><span>2</span></span>"], "w": "Quadratic formula."}, {"n": "Q2 (i)", "q": "Quadratic equation ki degree:", "o": ["2", "1", "3", "4"], "w": "Highest power x²."}, {"n": "Q2 (ii)", "q": "Standard form:", "o": ["ax² + bx + c = 0, a ≠ 0", "ax² + c = 0, a ≠ 0", "ax² + bx = 0, a ≠ 0", "ax³ + bx² + c = 0, a ≠ 0"], "w": "Teenon terms."}, {"n": "Q2 (iii)", "q": "Quadratic formula:", "o": ["x = <span class='frac'><span>−b ± √(b²−4ac)</span><span>2a</span></span>", "x = <span class='frac'><span>−b − √(b²−4ac)</span><span>2</span></span>", "x = <span class='frac'><span>b ± √(b²−4ac)</span><span>2a</span></span>", "x = <span class='frac'><span>−b ± √(b²+4ac)</span><span>2a</span></span>"], "w": "−b, ±, neeche 2a."}, {"n": "Q2 (iv)", "q": "x² + 10x + 24 = 0 ka solution set:", "o": ["{−6, −4}", "{−6, 4}", "{6, 4}", "{6, −4}"], "w": "(x+6)(x+4)."}, {"n": "Q2 (v)", "q": "Quadratic equation ke zyada se zyada roots:", "o": ["2", "3", "1", "4"], "w": "Degree 2."}, {"n": "Q2 (vi)", "q": "x² − 15x + 56 ke factors:", "o": ["(x−7)(x−8)", "(x−7)(x+8)", "(x+7)(x−8)", "(x+7)(x+8)"], "w": "7 × 8 = 56, 7 + 8 = 15."}, {"n": "Q2 (vii)", "q": "x ko <span class='frac'><span>1</span><span>x</span></span> se badalne par equation na badle to:", "o": ["Reciprocal equation", "Exponential equation", "Radical equation", "none of these"], "w": "Definition."}, {"n": "Q2 (viii)", "q": "3ˣ + 3²⁻ˣ + 6 = 0 hai:", "o": ["Exponential equation", "Radical equation", "Reciprocal equation", "none of these"], "w": "Variable power mein."}, {"n": "Q2 (ix)", "q": "4x² − 16 = 0 ka solution set:", "o": ["{±2}", "{±4}", "{4}", "none of these"], "w": "x² = 4."}, {"n": "Q2 (x)", "q": "2x⁴ − 3x³ + 7x² − 3x + 2 = 0 hai:", "o": ["Reciprocal equation", "Radical equation", "Exponential equation", "none of these"], "w": "Coefficients aage peeche se barabar."}, {"n": "Q3 (i)", "q": "Har quadratic equation factorization se hal ho sakti hai.", "o": ["False", "True"], "w": "Kuch ke liye formula ya completing square chahiye."}, {"n": "Q3 (ii)", "q": "Har quartic equation ke do roots hote hain.", "o": ["False", "True"], "w": "Quartic ke chaar roots."}, {"n": "Q3 (iii)", "q": "Har quadratic equation aisi ho sakti hai jis ka koi solution na ho.", "o": ["False", "True"], "w": "Complex numbers mein har quadratic ka solution hota hai."}, {"n": "Q3 (iv)", "q": "a = 0 ho to ax² + bx + c = 0 quadratic kehlati hai.", "o": ["False", "True"], "w": "a ≠ 0 zaroori hai."}, {"n": "Q3 (v)", "q": "Extraneous root equation ko satisfy karta hai.", "o": ["False", "True"], "w": "Satisfy nahi karta."}, {"n": "Q3 (vi)", "q": "Extraneous roots equation ko satisfy nahi karte.", "o": ["True", "False"], "w": "Isi liye check karte hain."}, {"n": "Q3 (vii)", "q": "Quadratic equation mein variable ki sab se bari power 2 hai.", "o": ["True", "False"], "w": "Definition."}];
+const NU=[
+{n:'1',q:'Factorization se hal karein: x² − 7x + 12 = 0',s:['Aise do numbers dhoondein jin ka product 12 aur sum −7 ho: −3 aur −4.','x² − 3x − 4x + 12 = 0','x(x − 3) − 4(x − 3) = 0 ⇒ (x − 3)(x − 4) = 0','x − 3 = 0 ya x − 4 = 0','<b>Solution set = {3, 4}</b>']},
+{n:'2',q:'Factorization se hal karein: 2x² + 5x − 3 = 0',s:['a·c = 2 × (−3) = −6. Product −6 aur sum 5: 6 aur −1.','2x² + 6x − x − 3 = 0','2x(x + 3) − 1(x + 3) = 0 ⇒ (2x − 1)(x + 3) = 0','2x − 1 = 0 ⇒ x = <span class="frac"><span>1</span><span>2</span></span>; x + 3 = 0 ⇒ x = −3','<b>Solution set = {<span class="frac"><span>1</span><span>2</span></span>, −3}</b>']},
+{n:'3',q:'Completing the square se hal karein: x² + 6x − 7 = 0',s:['Constant ko right side le jayein: x² + 6x = 7','x ke coefficient ka aadha: 3. Is ka square 9 dono taraf jama karein: x² + 6x + 9 = 16','(x + 3)² = 16','x + 3 = ±4','x = −3 + 4 = 1 ya x = −3 − 4 = −7','<b>Solution set = {1, −7}</b>']},
+{n:'4',q:'Quadratic formula se hal karein: 3x² − 5x − 2 = 0',s:['a = 3, b = −5, c = −2','b² − 4ac = 25 − 4(3)(−2) = 25 + 24 = 49','x = <span class="frac"><span>−b ± √(b² − 4ac)</span><span>2a</span></span> = <span class="frac"><span>5 ± 7</span><span>6</span></span>','x = <span class="frac"><span>12</span><span>6</span></span> = 2 ya x = <span class="frac"><span>−2</span><span>6</span></span> = −<span class="frac"><span>1</span><span>3</span></span>','<b>Solution set = {2, −<span class="frac"><span>1</span><span>3</span></span>}</b>']},
+{n:'5',q:'Quadratic formula se hal karein: x² − 4x + 1 = 0',s:['a = 1, b = −4, c = 1','b² − 4ac = 16 − 4 = 12, aur √12 = 2√3','x = <span class="frac"><span>4 ± 2√3</span><span>2</span></span>','x = 2 ± √3','<b>Solution set = {2 + √3, 2 − √3}</b>']},
+{n:'6',q:'Exponential equation hal karein: 2²ˣ − 5·2ˣ + 4 = 0',s:['2²ˣ = (2ˣ)². Farz karein 2ˣ = y.','y² − 5y + 4 = 0 ⇒ (y − 1)(y − 4) = 0','y = 1 ya y = 4','2ˣ = 1 = 2⁰ ⇒ x = 0;  2ˣ = 4 = 2² ⇒ x = 2','<b>Solution set = {0, 2}</b>']},
+{n:'7',q:'Radical equation hal karein: √(x + 7) = x + 1',s:['Dono taraf square karein: x + 7 = x² + 2x + 1','x² + x − 6 = 0 ⇒ (x + 3)(x − 2) = 0','x = −3 ya x = 2','Check x = 2: √9 = 3 aur 2 + 1 = 3 ✔','Check x = −3: √4 = 2 lekin −3 + 1 = −2 ✘, yeh <b>extraneous root</b> hai','<b>Solution set = {2}</b>']},
+{n:'8',q:'Hal karein: x + <span class="frac"><span>1</span><span>x</span></span> = <span class="frac"><span>5</span><span>2</span></span>',s:['Dono taraf 2x se multiply karein: 2x² + 2 = 5x','2x² − 5x + 2 = 0 ⇒ (2x − 1)(x − 2) = 0','x = <span class="frac"><span>1</span><span>2</span></span> ya x = 2 (dono ek doosre ke reciprocal hain)','<b>Solution set = {2, <span class="frac"><span>1</span><span>2</span></span>}</b>']},
+{n:'9',q:'Quadratic form mein badal kar hal karein: x⁴ − 5x² + 4 = 0',s:['Farz karein x² = y: y² − 5y + 4 = 0','(y − 1)(y − 4) = 0 ⇒ y = 1 ya y = 4','x² = 1 ⇒ x = ±1;  x² = 4 ⇒ x = ±2','<b>Solution set = {±1, ±2}</b>']},
+{n:'10',q:'Hal karein: (x + 1)(x + 2)(x + 3)(x + 4) = 24',s:['Pehle aur aakhri, phir beech wale jorein: (x + 1)(x + 4) = x² + 5x + 4 aur (x + 2)(x + 3) = x² + 5x + 6','Farz karein x² + 5x = y: (y + 4)(y + 6) = 24','y² + 10y + 24 = 24 ⇒ y(y + 10) = 0 ⇒ y = 0 ya y = −10','x² + 5x = 0 ⇒ x(x + 5) = 0 ⇒ x = 0 ya x = −5','x² + 5x + 10 = 0 ka discriminant 25 − 40 = −15 &lt; 0, is liye koi real root nahi','<b>Real solution set = {0, −5}</b>']},
+{n:'11',q:'Do lagataar (consecutive) positive integers ka product 56 hai. Integers maloom karein.',s:['Farz karein integers n aur n + 1 hain: n(n + 1) = 56','n² + n − 56 = 0 ⇒ (n + 8)(n − 7) = 0','n = 7 ya n = −8; positive chahiye, is liye n = 7','<b>Integers 7 aur 8 hain</b> (check: 7 × 8 = 56 ✔)']},
 ];
-$('ch').innerHTML = CH.map((c, i) => `<p id='ch${i}'>☐ ${c.t}</p>`).join('');
-function update() {
-  let a = +$('a').value; const b = +$('b').value, c = +$('c').value;
-  $('av').textContent = fmt(a); $('bv').textContent = fmt(b); $('cv').textContent = fmt(c);
-  $('eq').textContent = 'y = ' + ((term(a, 'x²', true) + term(b, 'x', !a) + term(c, '', !a && !b)).trim() || '0');
-  const D = b * b - 4 * a * c, marks = [];
-  let html;
-  if (a === 0) html = '<b>a = 0</b>: yeh quadratic nahi, straight line hai. a ko 0 ke ilawa rakhein.';
-  else {
-    const h = -b / (2 * a), k = c - b * b / (4 * a); marks.push([h, k, '#f59e0b']);
-    const nature = D > 0 ? 'do <b>real aur mukhtalif</b> roots' : D === 0 ? 'do <b>real aur barabar</b> roots' : '<b>koi real root nahi</b> (complex roots)';
-    let roots = '';
-    if (D >= 0) { const r1 = (-b + Math.sqrt(D)) / (2 * a), r2 = (-b - Math.sqrt(D)) / (2 * a); roots = D === 0 ? `x = ${fmt(r1)}` : `x = ${fmt(Math.min(r1, r2))} ya x = ${fmt(Math.max(r1, r2))}`; marks.push([r1, 0], [r2, 0]); }
-    html = `Discriminant <span class='readout'>D = b² − 4ac = ${fmt(b * b)} − ${fmt(4 * a * c)} = ${fmt(D)}</span> → ${nature}. ${roots ? 'Roots: <span class=readout>' + roots + '</span>.' : ''}<br>
-      Vertex <span class='readout'>(${fmt(h)}, ${fmt(k)})</span>, axis of symmetry <span class='readout'>x = ${fmt(h)}</span>. Graph ${a > 0 ? '<b>upar</b> khulta hai (minimum point)' : '<b>neeche</b> khulta hai (maximum point)'}. y-intercept <span class='readout'>(0, ${fmt(c)})</span>.`;
-  }
-  $('facts').innerHTML = html;
-  Lab.plot($('graph'), [], { xmin: -6, xmax: 6, ymin: -10, ymax: 10, xl: 'x', yl: 'y', fn: x => a * x * x + b * x + c, marks: marks.filter(([x, y]) => Math.abs(x) <= 6 && Math.abs(y) <= 10) });
-  CH.forEach((ch, i) => { const done = ch.ok(a, b, c), p = $('ch' + i); p.textContent = (done ? '✅ ' : '☐ ') + ch.t; p.style.color = done ? '#047857' : ''; });
-}
-['a', 'b', 'c'].forEach(id => $(id).oninput = update); update();
-
-Lab.mcq($('q'), [
-  { q: 'Agar D < 0 ho to graph x-axis ko kitni jagah kaat-ta hai?', o: ['Kahin nahi', 'Ek jagah', 'Do jagah', 'Teen jagah'], w: 'Real roots nahi, is liye graph x-axis ko nahi chhoota.' },
-  { q: 'y = 2x² − 8x + 5 ka axis of symmetry?', o: ['x = 2', 'x = −2', 'x = 4', 'x = 8'], w: 'x = −b/2a = 8/4 = 2.' },
-  { q: 'a ka sign kya batata hai?', o: ['Graph upar khulega ya neeche', 'Roots ki tadaad', 'y-intercept', 'Vertex ka x'], w: 'a > 0 upar (minimum), a < 0 neeche (maximum).' },
-  { q: 'x² − 6x + 9 = 0 ke roots?', o: ['Real aur barabar (x = 3)', 'Real aur mukhtalif', 'Complex', 'x = ±3'], w: 'D = 36 − 36 = 0, aur x = 6/2 = 3.' },
-]);
+const $=id=>document.getElementById(id);
+$('nc').textContent=NU.length+' sawal'; $('mc').textContent=MC.length+' sawal';
+NU.forEach(q=>{const d=document.createElement('div');d.className='card';d.innerHTML='<b>Q'+q.n+'.</b> '+q.q;let k=0;
+ const b=document.createElement('button');b.textContent='Agla step dikhayein';d.appendChild(b);
+ b.onclick=()=>{const p=document.createElement('p');p.className='step';p.innerHTML=q.s[k++];d.insertBefore(p,b);if(k===q.s.length)b.remove();};$('n').appendChild(d);});
+Lab.mcq($('m'),MC.map(q=>({n:'Review Ex 8, '+q.n+'.',q:q.q,o:q.o,w:q.w})));
+// score: first answer per question counts
+let right=0,done=0;$('m').querySelectorAll('.mcq').forEach(c=>{let t=false;c.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(t)return;t=true;done++;if(b.className==='ok')right++;$('score').textContent='Score: '+right+' / '+done+' (kul '+MC.length+')';}));});
 </script></body></html>

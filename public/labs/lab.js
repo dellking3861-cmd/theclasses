@@ -22,7 +22,7 @@ const Lab = {
   // items: [{q, o:[correct, ...wrong], w: why}]
   mcq(box, items) {
     items.forEach((it, i) => {
-      const d = document.createElement('div'); d.className = 'card mcq'; d.innerHTML = `<b>Q${i + 1}.</b> ${it.q}`;
+      const d = document.createElement('div'); d.className = 'card mcq'; d.innerHTML = `<b>${it.n || 'Q' + (i + 1) + '.'}</b> ${it.q}`;
       const fb = document.createElement('p'); fb.setAttribute('aria-live', 'polite');
       it.o.map((_, k) => [Math.random(), k]).sort((a, b) => a[0] - b[0]).map(p => p[1]).forEach(k => {
         const b = document.createElement('button'); b.innerHTML = it.o[k];
